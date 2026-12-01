@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>短剧出海 · 全球小媒体投放清单</title>
+<style>
+:root{
+  --bg:#0f1216; --panel:#171b21; --panel2:#1d222a; --line:#2b323c;
+  --text:#e8edf3; --muted:#9aa5b1; --dim:#6b7684;
+  --accent:#5eead4; --accent2:#60a5fa;
+  --hi:#f87171; --mid:#fbbf24; --lo:#94a3b8; --na:#64748b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1500px;margin:0 auto;padding:28px 24px 60px}
+header h1{font-size:26px;margin:0 0 8px;letter-spacing:.5px}
+header .sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 24px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .n{font-size:24px;font-weight:700;color:var(--accent)}
+.kpi .l{color:var(--muted);font-size:12px;margin-top:2px}
+.controls{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.ctrl{display:flex;flex-direction:column;gap:5px;min-width:130px}
+.ctrl label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+select,input[type=text]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:13px;outline:none}
+select:focus,input:focus{border-color:var(--accent)}
+input[type=text]{min-width:220px}
+.btn{background:var(--accent);color:#06231f;border:none;border-radius:7px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:13px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn:hover{opacity:.88}
+.stat{color:var(--muted);font-size:12px;margin-left:auto}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:1200px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12.5px}
+th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;z-index:2;white-space:nowrap}
+tr:hover td{background:#1a2027}
+td.name{font-weight:600;color:var(--text);white-space:nowrap}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.fit-高{background:rgba(248,113,113,.14);color:var(--hi)}
+.fit-中高{background:rgba(251,191,36,.16);color:var(--mid)}
+.fit-中{background:rgba(251,191,36,.12);color:var(--mid)}
+.fit-中低{background:rgba(148,163,184,.16);color:var(--lo)}
+.fit-低{background:rgba(148,163,184,.1);color:var(--lo)}
+.fit-待核实{background:rgba(100,116,139,.16);color:var(--na)}
+.acc-自助{color:var(--accent)} .acc-需代理{color:var(--mid)} .acc-大客户{color:var(--muted)}
+.yes{color:var(--accent)} .no{color:var(--dim)}
+.reason{color:var(--muted);max-width:330px}
+.src a{color:var(--accent2);text-decoration:none;font-size:11px}
+.src a:hover{text-decoration:underline}
+.region-head td{background:#1a2430;color:var(--accent);font-weight:700;font-size:12px;letter-spacing:1px}
+.note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.8}
+.note b{color:var(--text)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:11px;color:var(--muted)}
+.legend span.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+footer{margin-top:24px;color:var(--dim);font-size:11px;border-top:1px solid var(--line);padding-top:14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 20px}
+.tab{background:transparent;color:var(--muted);border:none;border-bottom:2px solid transparent;padding:11px 18px;font-size:13px;cursor:pointer;font-weight:600}
+.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:hover{color:var(--text)}
+.pane{display:none}
+.pane.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card .meta{color:var(--accent2);font-size:11px;margin-bottom:14px}
+.card .row{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.card .row b{color:var(--muted);font-weight:500}
+.card .row span{color:var(--text)}
+.card .warn{background:rgba(251,191,36,.07);border-left:2px solid var(--mid);padding:8px 10px;margin-top:10px;color:var(--mid);font-size:11.5px;border-radius:0 6px 6px 0}
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.sim-grid{display:grid;grid-template-columns:300px 1fr;gap:24px}
+@media(max-width:900px){.sim-grid{grid-template-columns:1fr}}
+.sim label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin:14px 0 5px}
+.sim input[type=number]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px 10px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer}
+.chip.on{background:rgba(94,234,212,.12);border-color:var(--accent);color:var(--accent)}
+.alloc{display:grid;gap:10px}
+.alloc-row{display:grid;grid-template-columns:120px 1fr 78px;align-items:center;gap:12px;font-size:12.5px}
+.alloc-row .lbl{color:var(--text);font-weight:600}
+.alloc-row .bar{height:22px;background:var(--panel2);border-radius:5px;overflow:hidden}
+.alloc-row .fill{height:100%;background:var(--accent);border-radius:5px;transition:width .25s}
+.alloc-row .fill.g{background:var(--accent2)} .alloc-row .fill.n{background:var(--mid)}
+.alloc-row .val{text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
+.sim-note{background:var(--panel2);border-radius:8px;padding:14px;margin-top:18px;color:var(--muted);font-size:12px;line-height:1.8}
+.sim-note b{color:var(--text)}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:14px}
+.plan h4{margin:0 0 10px;font-size:13px;color:var(--accent)}
+.plan ol{margin:0;padding-left:20px;color:var(--muted);font-size:12.5px;line-height:1.9}
+.contact-tbl{width:100%;min-width:1050px}
+.contact-tbl td{font-size:12px;padding:9px 10px}
+.contact-tbl .plat{font-weight:600;color:var(--text);white-space:nowrap}
+.contact-tbl .plat small{display:block;color:var(--dim);font-weight:400}
+.contact-tbl a{color:var(--accent2);text-decoration:none;word-break:break-all}
+.contact-tbl a:hover{text-decoration:underline}
+.contact-tbl .none{color:var(--dim);font-style:italic}
+.badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-left:5px}
+.badge.direct{background:rgba(94,234,212,.12);color:var(--accent)}
+.badge.agency{background:rgba(251,191,36,.12);color:var(--mid)}
+.badge.short{background:rgba(96,165,250,.12);color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>短剧出海 · 全球小媒体投放清单</h1>
+  <div class="sub">聚焦「全球大媒体之外」的本土信息流 / 原生 / OTT / 社区渠道 · 数据截至 2026-12-01 · 事实与推测已分标</div>
+</header>
+
+<div class="tabs">
+  <button class="tab on" data-p="list">媒体清单 · 80</button>
+  <button class="tab" data-p="cards">开户 / 素材执行卡</button>
+  <button class="tab" data-p="sim">预算分配模拟器</button>
+  <button class="tab" data-p="contact">联系方式 / 代投渠道</button>
+</div>
+
+<div class="pane on" id="p-list">
+<div class="kpis" id="kpis"></div>
+
+<div class="controls">
+  <div class="ctrl"><label>区域</label><select id="fRegion"><option value="">全部</option></select></div>
+  <div class="ctrl"><label>投放方式</label><select id="fAccess"><option value="">全部</option></select></div>
+  <div class="ctrl"><label>媒体类型</label><select id="fType"><option value="">全部</option></select></div>
+  <div class="ctrl"><label>适合度</label><select id="fFit"><option value="">全部</option></select></div>
+  <div class="ctrl"><label>关键词</label><input type="text" id="fSearch" placeholder="平台名 / 受众 / 理由…"></div>
+  <button class="btn ghost" id="reset">重置</button>
+  <button class="btn" id="export">导出 CSV</button>
+  <div class="stat" id="stat"></div>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>平台</th><th>区域</th><th>类型</th><th>规模 / 受众</th><th>投放方式</th><th>视频</th><th>适合度</th><th>判断理由</th><th>来源</th>
+</tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--hi)"></span>高 = 优先小额测试</span>
+  <span><span class="dot" style="background:var(--mid)"></span>中 = 放量补充 / 需验证</span>
+  <span><span class="dot" style="background:var(--lo)"></span>低 = 仅口碑或特定场景</span>
+  <span><span class="dot" style="background:var(--na)"></span>待核实 = 缺公开证据，建议剔除</span>
+</div>
+
+<div class="note">
+<b>口径说明：</b>规模数据来自各平台官方、财报或第三方监测，不同来源口径不同，不可直接横向比较。标注「推测」的行为基于平台属性的判断，非官方承诺。「待核实」表示本轮检索未找到可靠公开证据，建议先排除。<br>
+<b>投放方式：</b>自助 = 可在线开户自己操作；需代理 = 需通过认证代理商开户或代运营；大客户 = 主要走销售 / 品牌订单，无标准自助入口。<br>
+<b>关键提醒：</b>日韩素材必须为母语级本地化（机翻会被直接拒审）；韩国基本无法用海外主体自行开户；小媒体只做「增量补充」，不承担主回收。
+</div>
+
+</div>
+
+<div class="pane" id="p-cards">
+  <div class="note" style="margin-top:0;margin-bottom:16px">
+  <b>执行卡口径：</b>按短剧 App 买量场景整理，聚焦「能不能开、多久开、投什么素材、花多少钱」。所有门槛数字来自平台官方或授权代理公开资料，实际以签约时的刊例为准；标「待核实」处需向官方确认。
+  </div>
+  <div class="cards" id="cardGrid"></div>
+</div>
+
+<div class="pane" id="p-sim">
+  <div class="sim">
+    <div class="sim-grid">
+      <div>
+        <label>月度总预算（USD，含大盘 + 小媒体）</label>
+        <input type="number" id="budget" value="100000" min="1000" step="1000">
+        <label>投放阶段</label>
+        <div class="chips" id="stageChips">
+          <button class="chip on" data-v="test">冷启动测试</button>
+          <button class="chip" data-v="scale">验证放量</button>
+          <button class="chip" data-v="mature">成熟运营</button>
+        </div>
+        <label>目标市场（可多选）</label>
+        <div class="chips" id="mkChips"></div>
+        <label>变现模式</label>
+        <div class="chips" id="modelChips">
+          <button class="chip on" data-v="mixed">混合（IAP+IAA）</button>
+          <button class="chip" data-v="iap">付费为主</button>
+          <button class="chip" data-v="iaa">广告为主</button>
+        </div>
+      </div>
+      <div>
+        <label>预算切分（自动计算）</label>
+        <div class="alloc" id="alloc"></div>
+        <div class="sim-note" id="simNote"></div>
+      </div>
+    </div>
+    <div class="plan" id="plan"></div>
+  </div>
+</div>
+
+<div class="pane" id="p-contact">
+  <div class="note" style="margin-top:0;margin-bottom:16px">
+  <b>联系方式口径：</b>只收录官方页面、官方媒体包或公司官网公开列出的邮箱 / 电话 / 表单。找不到就标「未公开，走表单」——<b>本表不推测、不编造任何邮箱</b>。带「直投」标记的是媒体官方入口，带「代理」的是第三方服务商，带「短剧」的是有明确短剧出海业务的服务商。<br>
+  <b>现实情况：</b>绝大多数本土媒体不放广告商务邮箱，只给表单或销售对接；日韩平台基本必须通过代理。所以真正可执行的路径是「媒体官网确认版位 → 代理开户与代投」，本表把这两端都列出来。
+  </div>
+  <div class="controls">
+    <div class="ctrl"><label>类别</label><select id="cCat"><option value="">全部</option></select></div>
+    <div class="ctrl"><label>区域</label><select id="cRegion"><option value="">全部</option></select></div>
+    <div class="ctrl"><label>关键词</label><input type="text" id="cSearch" placeholder="平台 / 公司 / 邮箱…"></div>
+    <button class="btn ghost" id="cReset">重置</button>
+    <button class="btn" id="cExport">导出 CSV</button>
+    <div class="stat" id="cStat"></div>
+  </div>
+  <div class="tablewrap">
+  <table class="contact-tbl">
+  <thead><tr><th>平台 / 公司</th><th>类别</th><th>区域</th><th>官方网址</th><th>邮箱</th><th>电话 / 表单</th><th>代投 / 代理</th><th>短剧能力</th><th>来源</th></tr></thead>
+  <tbody id="cBody"></tbody>
+  </table>
+  </div>
+</div>
+
+<footer>数据截至 2026-12-01 · 单文件离线可用 · 筛选、计算与导出均在浏览器本地完成，不上传任何数据</footer>
+</div>
+
+<script>
+const D=[
+// ===== 日本 =====
+{name:"LINEヤフー広告（LY Ads）",company:"LY Corporation（LINE×Yahoo! JAPAN）",region:"日本",country:"日本",type:"信息流/原生/搜索/视频",scale:"LINE MAU 9700万–1.05亿；Yahoo! JAPAN MAU 8500万、月PV 830亿",audience:"全年龄；LINE 20–30岁渗透近98%，Yahoo偏30岁以上有消费意图",access:"需代理",video:"支持（LINE VOOM竖版原生位、Yahoo原生视频、in-stream/CTV）",fit:"高",reason:"覆盖面全日本最大、竖版视频原生位齐全，形态与短剧天然契合；注意2026平台迁移（旧LINE Ads已并入LY Ads）与日文审核",source:"https://www.lycbiz.com/sites/default/files/media/jp/download/LY_Corporation_MediaGuide_EN.pdf"},
+{name:"SmartNews Ads",company:"SmartNews, Inc.（独立公司）",region:"日本",country:"日本",type:"新闻信息流/原生",scale:"全球 MAU 7000万+，日本为核心市场；Nielsen 2025 认证日本新闻App用户数No.1",audience:"20–59岁占60%；约40%用户日常不用社媒——触达社媒盲区的高消费人群",access:"自助",video:"支持（原生图文/视频 Display Ads + Video）",fit:"高",reason:"2025-07上线自助开户，CPC无最低消费、最快1天开投；信息流原生视频+社媒盲区人群，性价比高，适合小额快速测素材",source:"https://ads.smartnews.com/"},
+{name:"Gunosy Ads（含LUCRA）",company:"Gunosy Inc.",region:"日本",country:"日本",type:"新闻信息流/原生",scale:"Gunosy累计下载2200万+；旗下LUCRA为女性向美妆社区",audience:"年龄分布均衡；LUCRA聚集女性用户",access:"自助",video:"支持（原生视频广告）",fit:"高",reason:"新闻信息流+女性向LUCRA矩阵，与25–45岁女性目标受众重合；优先测LUCRA版位（推测）",source:"http://gunosyads.zendesk.com/"},
+{name:"MicroAd",company:"MicroAd Inc.（CyberAgent持股44.33%）",region:"日本",country:"日本",type:"DSP/SSP/视频广告网络",scale:"FY2025营收156.7亿日元、日本占84%；视频广告2025同比翻倍",audience:"效果广告主为主，覆盖大量日本媒体资源",access:"需代理",video:"支持（2025接入Google Ad Manager，扩展in-stream与CTV）",fit:"中",reason:"视频库存与CTV能力强，但需通过销售/代理，适合预算放量阶段",source:"https://freakout.net/zh-hans/publishers"},
+{name:"FreakOut",company:"FreakOut Inc.（东京证交所上市）",region:"日本",country:"日本",type:"DSP/DMP/原生/视频/OTT",scale:"业务覆盖11国含日韩；具体规模未公开",audience:"新闻媒体与OTT场景，品牌与效果兼顾",access:"需代理",video:"支持（原生视频、OTT视频、Rich Media）",fit:"中",reason:"视频与OTT解决方案成熟，准入门槛偏代理，适合品牌向补量；支持TTD/DV360程序化",source:"https://freakout.net/zh-hans/advertisers/"},
+{name:"Zucks",company:"Zucks Inc.（电通Dentsu集团）",region:"日本",country:"日本",type:"移动广告联盟/原生/视频",scale:"月展示450亿次；60%来自手机网页、40% App",audience:"偏次核心与泛用户，游戏行业能力强",access:"需代理",video:"支持（原生、视频、插屏；CPI/CPC/CPV）",fit:"中",reason:"量大、视频格式齐全、有中国实体可中文对接；用户偏游戏/泛流量，短剧需测素材匹配",source:"https://zucks.co.jp/cn/"},
+{name:"i-mobile",company:"i-mobile Co., Ltd.",region:"日本",country:"日本",type:"移动广告网络/激励视频",scale:"日本最大广告网络之一；旗下maio为日本最大App内视频广告网络",audience:"手机网页+App用户；游戏/应用下载人群为主",access:"自助",video:"支持（16:9、3–30秒、≤150MB，另有可玩广告）",fit:"中",reason:"视频规格友好、可玩广告强，但最低预算约$5000且偏App下载/游戏，短剧需验证落地承接",source:"https://alladspecs.com/specs/i-mobile/smartphone-video"},
+{name:"nend",company:"F@N Communications",region:"日本",country:"日本",type:"智能手机广告网络/信息流/原生",scale:"nend.net月访问约1210万；日本最大智能手机广告网络之一",audience:"移动端泛用户，可按性别/关键词/设备定向",access:"自助",video:"待核实（公开规格以Banner/原生/插屏为主）",fit:"中",reason:"定向灵活、可按媒体开关，适合效果补量；短剧竖版视频素材能力待确认",source:"https://thalamus.kochava.com/ad_partners/nend"},
+{name:"ABEMA",company:"CyberAgent / AbemaTV",region:"日本",country:"日本",type:"OTT视频",scale:"25个频道（含韩剧/综艺）；规模未公开",audience:"年轻用户为主，长视频追剧人群",access:"大客户",video:"支持（视频贴片）",fit:"中",reason:"OTT贴片适合品牌曝光、高价值付费用户触达；成本高、非效果投放",source:"https://www.lycbiz.com/sites/default/files/media/jp/download/LY_Corporation_MediaGuide_EN.pdf"},
+{name:"Adways（JANet/CHANet）",company:"Adways Inc.",region:"日本",country:"日本",type:"联盟/效果营销网络",scale:"未公开",audience:"效果/联盟流量",access:"需代理",video:"有限",fit:"低",reason:"以CPA/联盟为主，非视频信息流，短剧匹配度低",source:""},
+{name:"Ameba",company:"CyberAgent",region:"日本",country:"日本",type:"博客/社交/明星内容",scale:"注册用户约1890万（历史数据）",audience:"偏女性娱乐内容用户",access:"待核实",video:"待核实",fit:"待核实",reason:"流量老化，广告产品现状待核实；现重心已转ABEMA，不建议作为短剧主投渠道",source:""},
+{name:"note 广告",company:"note Inc.",region:"日本",country:"日本",type:"内容社区/图文长文",scale:"会员1052万（2025-08）、MAU约657万",audience:"创作者与内容消费者",access:"待核实",video:"待核实",fit:"待核实",reason:"偏长文内容与SEO种草，标准付费广告产品待核实，不适合短剧直接效果投放",source:""},
+
+// ===== 韩国 =====
+{name:"Kakao Moment",company:"Kakao Corp.",region:"韩国",country:"韩国",type:"通讯生态信息流/原生/视频/私域",scale:"KakaoTalk MAU 4900万、人口渗透94%、日均打开50+次",audience:"30–55岁女性为主（主妇/职场女性）；Kakao Page网文/网漫付费用户与短剧高度重合",access:"需代理",video:"支持（BizBoard、Display、Video前贴/中插/激励、Channel Message）",fit:"高",reason:"韩国短剧首推：国民级流量+付费内容用户重合+KakaoPay支付闭环，私域召回提升LTV；门槛高但跑通后壁垒强",source:"https://koreanads.com/zh/"},
+{name:"Naver Ads",company:"Naver Corp.",region:"韩国",country:"韩国",type:"搜索+信息流+电商+内容生态",scale:"韩国搜索份额67%（另口径76.3%）；用户4800万+；占韩国数字广告支出约46%",audience:"全龄、高意图搜索人群；Blog/Cafe内容信任度高",access:"需代理",video:"支持（Display DA视频、GFA横幅、品牌搜索页视频）",fit:"高",reason:"韩国公域入口，搜索+展示闭环，短剧品牌认知与转化必投；海外主体无法独立开户，须韩国事业者登录证或认证代理",source:"https://www.kickads.co/zh/naver-advertising"},
+{name:"Daum",company:"Kakao Corp.",region:"韩国",country:"韩国",type:"门户/视频/新闻",scale:"未独立公开",audience:"偏30+用户，门户资讯人群",access:"需代理",video:"支持（作为Kakao Moment版位）",fit:"中高",reason:"作为Kakao Moment的流量版位更有价值，单独开户意义不大",source:""},
+{name:"TVING",company:"CJ ENM",region:"韩国",country:"韩国",type:"OTT视频贴片",scale:"MAU约800万+；与Wavve合并推进中",audience:"追剧人群，品牌曝光",access:"大客户",video:"支持（前贴片不可跳过）",fit:"中",reason:"高注意力品牌曝光；优质剧集贴片CPM 18000–35000韩元，成本昂贵，适合品牌势能而非效果拉新",source:"https://koreanads.com/zh/tag/ott"},
+{name:"Wavve",company:"Wavve（SK/三大台背景）",region:"韩国",country:"韩国",type:"OTT视频/FAST",scale:"2026-07升级FAST，152个直播频道（133免费）",audience:"追剧人群",access:"大客户",video:"支持（前贴片视频广告）",fit:"中",reason:"FAST广告支持增长，适合覆盖追剧人群；同为高成本品牌位",source:"https://research.taicca.tw/article/f372efe7-306c-4a33-9f26-9513bbc294b0"},
+{name:"Mobidoo（Sauce）",company:"Mobidoo Co., Ltd.",region:"韩国",country:"韩国",type:"直播电商/短视频营销SaaS",scale:"服务200+品牌；累计直播4.7万场、观众18亿",audience:"电商购物人群",access:"需代理",video:"支持（Clip Booster短视频加热、SauceClip可购物短视频）",fit:"中低",reason:"短视频能力强但偏电商带货链路，适合短剧衍生品，非纯拉新",source:"https://koreatechdesk.com/?p=25310"},
+{name:"DC Inside",company:"DC Inside",region:"韩国",country:"韩国",type:"社区门户（匿名画廊）",scale:"月访问约1.82亿；96.7%流量来自韩国",audience:"匿名社区用户，对广告排斥强",access:"大客户",video:"有限（以Banner/响应式展示为主）",fit:"低",reason:"社区调性与短剧转化冲突，仅适合话题炒作/口碑，不适合直接买量",source:"https://media-index.kochava.com/ad_partners/dc-inside"},
+{name:"Inven",company:"Inven",region:"韩国",country:"韩国",type:"游戏媒体+社区",scale:"日访问100万+",audience:"游戏人群为主",access:"需代理",video:"支持（2025起通过AnyMind引入in-stream视频）",fit:"低",reason:"游戏人群与25–45岁女性情感短剧受众错位；除非投放泛娱乐题材",source:"https://anymindgroup.com/?p=51391"},
+{name:"TNK",company:"TNK Co., Ltd.",region:"韩国",country:"韩国",type:"移动广告网络（激励流量）",scale:"未公开",audience:"激励流量用户",access:"需代理",video:"待核实",fit:"低",reason:"激励流量为主，用户质量与短剧付费匹配度存疑，建议小额验证",source:""},
+{name:"Coupang Ads",company:"Coupang Corp.（纽交所CPNG）",region:"韩国",country:"韩国",type:"电商站内广告/零售媒体（搜索+展示+品牌视频）",scale:"韩国最大电商，月活用户规模未公开统一口径",audience:"Coupang 内购买意向用户；购物场景为主",access:"需代理",video:"支持（品牌视频广告 CPV，App 内视频版位）",fit:"低",reason:"仅向已入驻 Coupang Marketplace 的卖家开放，需韩国主体+店铺认证+履约率≥98.5%等硬指标；电商购买场景与短剧 App 拉新错位。品牌视频日预算最低5万韩元，适合零售转化而非短剧获客",source:"https://koreanads.com/zh/product/f332f794-b1df-528e-8609-64819156cebc"},
+{name:"WEBTOON Advertising",company:"WEBTOON Entertainment（纳斯达克WBTN）/ NAVER",region:"韩国",country:"韩国/全球150国",type:"漫画内容平台广告（品牌内容+展示/视频+激励任务）",scale:"含 Wattpad 生态 MAU 约1.55亿、150国、10+语言、27M+创作者、50万+故事（截至2026-06-30）",audience:"Gen Z 与 MZ 年轻读者，女性占比高，粉丝互动强；漫画读者与短剧受众高度重合",access:"大客户",video:"支持（Premium Home Ad、Viewer-end Ad 支持图片/视频；Full-screen Video Ad 正片前全屏视频）",fit:"中",reason:"6 种品牌内容包（Storytelling/Branded Banner/Branded Episode/Branded WEBTOON/Branded Contest/内容发行）+ 展示视频广告 + Coin Hunter 激励任务。用户重合度高但本质是品牌内容合作，非效果买量；适合短剧 IP 预热与种草，不承担 CPI 回收。无自助后台，仅官网表单询价",source:"https://advertising.webtoon.com/en/home"},
+
+// ===== 全球原生广告 / 内容推荐 =====
+{name:"Taboola（Realize）",company:"Taboola.com Ltd.（纳斯达克TBLA）",region:"全球原生",country:"全球/欧美",type:"内容推荐流原生广告",scale:"月触达约13–14亿独立设备、9000+媒体（含MSN/Yahoo/BBC/CNN）",audience:"新闻/资讯/生活方式读者，年龄偏大，欧美为主",access:"自助",video:"支持（原生视频/Motion Ads/轮播，6–30秒推荐、≤150MB、VAST）",fit:"高",reason:"视频原生+落地页引流模型成熟；最低充值约$500、建议日预算≥$50；落地页要求严（≤3秒加载、须标Advertorial、禁误导标题）",source:"https://openadlibrary.com/zh-hans/blog/small-business-native-ads-budget"},
+{name:"MGID",company:"MGID Inc.",region:"全球原生",country:"全球/亚太拉美",type:"内容推荐原生广告",scale:"亚太月展示55亿+；全球规模未公开",audience:"中长尾媒体读者，价格敏感市场",access:"自助",video:"支持（原生视频，具体规格待核实）",fit:"高",reason:"最低门槛的主流原生网络之一：最低充值$100、日预算约$5、CPC $0.05–0.25；适合低成本验证素材与落地页",source:"https://openadlibrary.com/zh-hans/blog/small-business-native-ads-budget"},
+{name:"Pinterest Ads",company:"Pinterest（纳斯达克PINS）",region:"全球原生",country:"全球",type:"视觉发现信息流广告",scale:"月活4.5亿+，女性用户约60%",audience:"女性偏多、家居/时尚/美妆/生活方式兴趣",access:"自助",video:"支持（Video Pins，CTR比静态图高约35%、完成率约78%）",fit:"高",reason:"女性用户占比高+竖版2:3素材天然适配短剧，是「小媒体」中人群匹配最好的之一；日预算$5起",source:"https://www.10100.com/encyclopedia/6/29360274"},
+{name:"Snapchat Ads",company:"Snap Inc.",region:"全球原生",country:"全球/欧美",type:"全屏竖屏短视频广告",scale:"MAU未公开；2025平均CPM $8.78",audience:"年轻用户为主，25+占比在提升",access:"自助",video:"原生支持（竖屏全屏视频为核心格式）",fit:"高",reason:"竖屏全屏视频与短剧形态天然匹配；日预算$5起、建议$20–50；核心用户偏年轻需靠定向调整",source:"https://www.sprites.ai/guides/snapchat-ads-cost"},
+{name:"Outbrain（Teads Holding）",company:"Outbrain / Teads Holding Co.",region:"全球原生",country:"全球55+国家",type:"内容推荐流原生广告",scale:"渠道商口径月展示约3150亿次、7000+媒体（待核实）",audience:"优质编辑内容读者（CNN/Time/WSJ/Guardian）",access:"自助",video:"支持（规格较严：标题30字符、5MB、15秒为主）",fit:"中高",reason:"预算门槛低于Taboola：最低日预算$20–25、最低存款约$1000；适合小预算起步，但视频创意空间较小",source:"https://openadlibrary.com/zh-hans/blog/small-business-native-ads-budget"},
+{name:"Microsoft Advertising",company:"微软",region:"全球原生",country:"美/加/英为主",type:"搜索+展示+原生+视频/CTV",scale:"官方称覆盖北美15–20%桌面搜索（渠道口径待核实）",audience:"Bing/Yahoo/Outlook/MSN用户，年龄偏大、办公室人群",access:"自助",video:"支持（Audience Network MP4/MOV、15/30秒、16:9；另有CTV）",fit:"中高",reason:"低成本自助入口、官方称无最低费用；视频以横版16:9为主，竖屏短剧素材需改造",source:"https://ads.microsoft.com/"},
+{name:"Reddit Ads",company:"Reddit Inc.（纽交所RDDT）",region:"全球原生",country:"美/英/加为主",type:"社区信息流广告",scale:"MAU口径冲突（1.7亿 vs 5.2亿，待核实）",audience:"按Subreddit兴趣分群，科技/游戏/生活方式为主",access:"自助",video:"支持（CPV计费，视频CPM $2–20）",fit:"中",reason:"CPM低、可按Subreddit精准定向，日预算$5起；用户对硬广敏感，需找到剧情/女性向社区",source:"https://wordstream.com/blog/reddit-advertising-cost"},
+{name:"Revcontent",company:"Revcontent",region:"全球原生",country:"全球",type:"内容推荐原生广告",scale:"自述7500万+月独立用户、4000+发布商、700+ Apple News发布商",audience:"新闻简报/Apple News读者",access:"自助",video:"待核实",fit:"中",reason:"Apple News/简报版位有独特价值；落地页政策最严（顶部+底部双重广告标识、禁仿新闻标题），日预算$50起",source:"https://openadlibrary.com/zh-hans/blog/taboola-alternatives"},
+{name:"TripleLift",company:"TripleLift",region:"全球原生",country:"全球",type:"原生程序化SSP/交易平台",scale:"未公开",audience:"大型发布商信息流用户",access:"大客户",video:"支持（原生视频、组件化原生创意）",fit:"中",reason:"适合已有DSP席位的团队做程序化放量；无传统原生网络式自助控制台，不适合零基础小预算",source:"https://openadlibrary.com/zh-hans/blog/triplelift-review"},
+{name:"Sharethrough",company:"Sharethrough / Equativ",region:"全球原生",country:"全球",type:"信息流原生SSP",scale:"未公开",audience:"信息流用户",access:"大客户",video:"支持（视频素材原生化增强）",fit:"中",reason:"仅通过DSP/代理商购买，无自助入口；无CPC漏斗工具，不适合效果型小预算",source:"https://openadlibrary.com/zh-hant/blog/sharethrough-review"},
+{name:"Yahoo Advertising",company:"Yahoo（Apollo系）",region:"全球原生",country:"美/加/英",type:"搜索+原生/展示/视频",scale:"第三方口径月活3亿+",audience:"邮箱/财经/体育用户，年龄偏大",access:"大客户",video:"支持（15–30秒MP4）",fit:"中",reason:"购买路径说法冲突（Taboola独家原生 vs Yahoo DSP vs Microsoft Audience Network），实操前须向官方确认；DSP门槛高",source:"https://www.getlandra.com/blog/mgid-alternatives"},
+{name:"Newsletter赞助",company:"Morning Brew / The Skimm / Paved等",region:"全球原生",country:"美国为主",type:"邮件简报赞助",scale:"Morning Brew约400万订阅；垂直简报1k–100k不等",audience:"高信任opt-in受众；女性向简报与短剧人群匹配",access:"大客户",video:"不支持原生视频（静态图文+GIF）",fit:"中",reason:"适合品牌认知和「追剧邮件」导流；CPM $30–200、单篇$500–$5000+，无法直接展示竖屏视频",source:"https://inboxcollective.com/understanding-five-different-ad-pricing-models/"},
+{name:"Content.ad",company:"Content.ad",region:"全球原生",country:"全球",type:"内容推荐原生+推送通知",scale:"未公开（规模小于Taboola/Outbrain）",audience:"中小型媒体读者",access:"自助",video:"待核实（以图文原生为主）",fit:"中低",reason:"广告主门槛低、CPC/CPM计费；流量规模有限，适合极低成本补充测试",source:""},
+{name:"Nativo",company:"Nativo（2026-01被Life360收购）",region:"全球原生",country:"美国为主",type:"品牌赞助内容平台",scale:"未公开",audience:"优质编辑内容读者，品牌调性受众",access:"大客户",video:"支持（Native Video、Scroll故事）",fit:"低",reason:"卖的是内容关注度/阅读时长而非点击转化，适合品牌故事，不适合短剧APP下载/落地页引流",source:"https://openadlibrary.com/zh-hans/blog/nativo-review"},
+{name:"Bumble / Match系",company:"Bumble Inc. / Match Group",region:"全球原生",country:"全球",type:"约会社交APP",scale:"未公开广告库存",audience:"25–45岁、女性比例高，与短剧目标人群契合",access:"大客户",video:"不适用（无公开广告位）",fit:"低",reason:"人群匹配好但缺乏可自助购买的广告库存，仅能BD/品牌赞助，待核实",source:""},
+
+// ===== 拉美 =====
+{name:"UOL ADS",company:"Grupo UOL",region:"拉美",country:"巴西",type:"原生+展示+视频+CTV+推送",scale:"覆盖巴西83%互联网用户，2300万独立用户、2.01亿月访问",audience:"巴西大众互联网用户",access:"自助",video:"支持（前贴片、首页重点位、CTV）",fit:"高",reason:"拉美最值得测试的小媒体：门槛极低（最低充值R$10）、自助、支持视频；唯一障碍是需巴西CNPJ/CPF税号，可找本地代理",source:"https://blog.scroogefrog.com?p=5421/"},
+{name:"Globo",company:"Grupo Globo",region:"拉美",country:"巴西",type:"电视+流媒体+门户",scale:"覆盖97%巴西家庭、收视份额56.7%、周触达69%人口",audience:"巴西全民级受众，telenovela文化浓厚",access:"大客户",video:"强支持（电视/CTV/视频）",fit:"中高",reason:"内容与受众调性契合度极高（肥皂剧文化），但需通过代理、预算门槛高",source:"https://m.10100.com/article/147783135"},
+{name:"Mercado Ads",company:"Mercado Libre（纳斯达克MELI）",region:"拉美",country:"巴西/墨西哥/阿根廷等18国",type:"零售媒体（站内+媒体联盟+CTV）",scale:"月活3.5亿+；占拉美零售媒体约60%份额",audience:"购物意图用户",access:"自助",video:"支持（已接入HBO Max/Roku/Disney+/Mercado Play CTV）",fit:"中低",reason:"零售购买意图与短剧情感引流目标错位；CTV资源可用于品牌曝光，蓝标已为官方代理",source:"https://m.adquan.com/case2/detail-354675"},
+{name:"Clarín",company:"Grupo Clarín",region:"拉美",country:"阿根廷",type:"报纸+数字门户",scale:"数字付费订阅64.7万（2025年底）",audience:"阿根廷中老年、新闻读者",access:"大客户",video:"支持（自研Fake Ad全屏HD视频格式）",fit:"中",reason:"视频创新能力强（据称转化率3–4倍），但需代理且受众偏新闻向",source:"http://vps.inma.org/blogs/ideas/post.cfm/clarin-s-fake-ads-campaign-makes-an-impact-through-innovation"},
+{name:"Infobae",company:"Grupo Infobae",region:"拉美",country:"阿根廷/拉美西语区",type:"数字新闻门户",scale:"未公开（拉美头部新闻门户之一）",audience:"西语新闻读者",access:"需代理",video:"支持（待核实）",fit:"中",reason:"拉美头部西语新闻门户，适合区域覆盖；自助入口待核实",source:""},
+{name:"Terra",company:"Terra Networks（Telefónica系）",region:"拉美",country:"巴西及拉美西语区",type:"门户/内容媒体",scale:"巴西娱乐类搜索可见度第3；MAU未公开",audience:"大众新闻/娱乐读者",access:"需代理",video:"支持（待核实）",fit:"中",reason:"门户流量可观但自助入口待核实，适合代理打包采购",source:""},
+
+// ===== 中东 =====
+{name:"Shahid / MBC",company:"MBC Group（沙特PIF控股）",region:"中东",country:"MENA阿语区",type:"AVOD+SVOD流媒体+54个直播频道",scale:"Shahid 2025营收SAR 14亿，其中广告收入SAR 2.361亿（+27.1%）",audience:"阿拉伯家庭，全年龄段，斋月观看高峰",access:"大客户",video:"强支持（AVOD贴片/信息流视频）",fit:"中高",reason:"阿语用户对情感剧/家庭剧接受度高、AVOD增长快；需通过MBC Media Solutions销售/代理，无自助",source:"https://worldscreen.com/mbc-group-reports-2025-growth/"},
+{name:"Anghami",company:"Anghami Inc.（纳斯达克ANGH）",region:"中东",country:"MENA 16国",type:"音乐/娱乐流媒体（含广告支持层+OSN+视频）",scale:"注册用户1.3亿+、付费订阅350万+；2025营收$9930万",audience:"年轻人、音乐爱好者",access:"需代理",video:"有限（主场景音乐/音频，视频库存待核实）",fit:"中低",reason:"用户量大但音频场景为主，竖屏短剧视频广告位有限，待核实",source:"https://www.prnewswire.com/news-releases/anghami-reports-fy2025-revenue-of-99-3m-up-27-on-3-5m-subscribers-and-landmark-strategic-partnerships-302759534.html"},
+{name:"Yalla",company:"Yalla Group（纽交所YALA）",region:"中东",country:"MENA（沙特/阿联酋）",type:"语音社交+休闲游戏APP",scale:"2025 Q4平均MAU 4484万、付费用户1044万",audience:"MENA本地社交/游戏用户，语音聊天文化",access:"大客户",video:"不适用（语音/游戏场景）",fit:"低",reason:"用户量可观但缺乏可购买的视频广告位，仅BD/品牌合作，待核实",source:"https://www.sec.gov/Archives/edgar/data/1794350/000179435026000002/yala-ex99_1.htm"},
+{name:"Jawaker",company:"Stillfront（瑞典）",region:"中东",country:"MENA",type:"阿语棋牌/卡牌游戏",scale:"未公开",audience:"阿语棋牌用户",access:"大客户",video:"不适用",fit:"低",reason:"未发现公开广告投放入口，归属与产品现状待核实",source:""},
+
+// ===== 东南亚 · 印尼 =====
+{name:"IDN Media",company:"IDN（IDN Times/Popbela/Popmama）",region:"东南亚",country:"印尼",type:"数字媒体矩阵+原生/信息流+OTT",scale:"7000万+ MAU（公司自报）",audience:"千禧一代+Z世代，年轻城市高学历；已上线中文短剧合作频道",access:"需代理",video:"支持",fit:"高",reason:"年轻娱乐受众+已开设中国短剧频道，生态匹配度最高；通过IDN Creative做品牌内容+视频制作",source:"https://www.idn.media/"},
+{name:"Vidio",company:"Emtek Media",region:"东南亚",country:"印尼",type:"OTT视频+AVOD/程序化",scale:"5000万+ MAU，月广告展示20亿+；410万付费订阅",audience:"体育+本土剧+综艺，泛娱乐人群",access:"大客户",video:"支持（VAST视频广告）",fit:"高",reason:"印尼第一OTT、广告变现体系成熟，竖屏短剧可直接贴片/信息流；程序化经Magnite SpringServe",source:"https://www.marketing-interactive.com/"},
+{name:"detik.com",company:"Trans Media（CT Corp）",region:"东南亚",country:"印尼",type:"新闻门户+信息流/原生",scale:"约1.71亿–2.08亿月访问（口径待核实）",audience:"全年龄大众，突发新闻/娱乐/体育，男性略多",access:"需代理",video:"支持（视频广告位）",fit:"中",reason:"流量巨大但受众宽泛、非精准女性向，适合品牌曝光而非效果转化",source:""},
+{name:"Kompas / Grid",company:"Kompas Gramedia",region:"东南亚",country:"印尼",type:"新闻门户矩阵+原生",scale:"Kompas约2亿月访问（口径待核实）",audience:"偏严肃新闻、中高收入、城市为主",access:"需代理",video:"部分支持",fit:"中",reason:"品牌安全高但内容调性偏严肃，爽剧素材需软化处理",source:""},
+{name:"Liputan6",company:"Trans Media",region:"东南亚",country:"印尼",type:"新闻门户+视频新闻",scale:"自然搜索月访问约910万",audience:"大众新闻+视频消费者",access:"需代理",video:"支持（视频新闻位）",fit:"中",reason:"与detik同集团可打包，适合作为补充覆盖",source:""},
+{name:"Tokopedia / Blibli / Bukalapak",company:"GoTo / Blibli Tiket / Bukalapak",region:"东南亚",country:"印尼",type:"电商站内搜索+商品信息流",scale:"Tokopedia 1200万+商家；月访问未公开",audience:"购物意图用户",access:"自助",video:"有限（主图/短视频）",fit:"低",reason:"电商广告以卖货为目标、素材形态受限，非短剧APP安装合适场景",source:""},
+
+// ===== 东南亚 · 泰国 =====
+{name:"LINE Thailand Ads",company:"LINE Thailand（LY Corp）",region:"东南亚",country:"泰国",type:"即时通讯+信息流（Chat列表/VOOM/TODAY）",scale:"5600万+用户（代理商数据）；泰国国民App",audience:"全年龄，女性用户多，私域闭环强",access:"自助",video:"支持（视频/动态广告，2024新增格式）",fit:"高",reason:"泰国覆盖率极高、支持视频与App转化目标，可沉淀LINE OA私域承接",source:""},
+{name:"Sanook",company:"Tencent（2016全资收购）",region:"东南亚",country:"泰国",type:"门户+新闻/娱乐+信息流",scale:"4000万+月独立访客；80%+移动流量",audience:"城市18–44岁，娱乐/新闻/星座",access:"需代理",video:"支持",fit:"高",reason:"泰国第一大门户、年轻娱乐受众，腾讯体系对中文内容接受度高",source:""},
+{name:"Kapook",company:"Bundit Center Co., Ltd.",region:"东南亚",country:"泰国",type:"娱乐门户+信息流",scale:"3000万–5900万月访问",audience:"大众娱乐、生活、女性向内容较多",access:"需代理",video:"支持（官方列Video Advertising）",fit:"中高",reason:"娱乐生活调性+官方视频广告产品，适合情感剧素材",source:""},
+{name:"TrueID",company:"True Corporation",region:"东南亚",country:"泰国",type:"OTT视频+AVOD",scale:"泰国VOD用户份额约12%；MAU未公开",audience:"本土原创+英超+动漫，年轻男性较多",access:"大客户",video:"支持（OTT贴片）",fit:"中高",reason:"本土内容生态成熟，适合视频贴片但受众偏男性",source:""},
+{name:"Pantip",company:"Pantip.com",region:"东南亚",country:"泰国",type:"社区论坛（泰国最大UGC社区）",scale:"月访问量级存疑，待核实",audience:"全年龄，话题讨论深度用户，信任度高",access:"需代理",video:"有限",fit:"中",reason:"社区信任度高适合口碑种草，但硬广易被排斥",source:""},
+{name:"MThai / Thairath",company:"MThai / Thairath",region:"东南亚",country:"泰国",type:"新闻娱乐门户",scale:"约3220万 / 2360万月访问",audience:"大众新闻/娱乐",access:"需代理",video:"部分支持",fit:"中",reason:"流量中等、新闻调性偏严肃，作为补充覆盖",source:""},
+
+// ===== 东南亚 · 越南 =====
+{name:"Zalo Ads",company:"VNG Corporation",region:"东南亚",country:"越南",type:"即时通讯+社交+信息流广告",scale:"6000万–7400万 MAU，占越南网民95%+",audience:"全年龄，国民通讯工具，私域+支付+电商闭环",access:"自助",video:"支持（视频广告、App安装广告）",fit:"高",reason:"覆盖率第一、支持App Install目标、私域承接强，越南短剧投放首选；企业账号需越南营业执照或代理",source:""},
+{name:"Kenh14",company:"VnExpress / FPT",region:"东南亚",country:"越南",type:"娱乐/青少年门户+信息流",scale:"2600万–2900万月访问",audience:"Gen Z+千禧一代，娱乐/时尚/八卦，年轻女性较多",access:"需代理",video:"支持（6–60秒视频广告）",fit:"高",reason:"年轻娱乐调性+明确视频广告产品，最贴短剧受众",source:"https://billionmedia.com/"},
+{name:"VNG（Zing MP3 / Zing News）",company:"VNG Corporation",region:"东南亚",country:"越南",type:"娱乐/音乐/新闻矩阵",scale:"Zing.vn约1.4亿月独立访客（待核实）",audience:"年轻娱乐/音乐用户",access:"需代理",video:"支持",fit:"中高",reason:"Zalo生态延伸，可做音乐/娱乐场景补量",source:""},
+{name:"VnExpress",company:"FPT Online（FPT集团）",region:"东南亚",country:"越南",type:"新闻门户+原生/程序化",scale:"1.51亿月访问；60%男性/40%女性，72%移动",audience:"城市18–45岁，25–34占比最高，偏男性高知",access:"大客户",video:"部分支持",fit:"中",reason:"流量第一但受众偏男性、内容严肃，情感爽剧需测试",source:""},
+{name:"Báo mới",company:"VNG Corporation",region:"东南亚",country:"越南",type:"新闻聚合App+信息流",scale:"约3520万月独立访客",audience:"大众新闻读者，覆盖广",access:"需代理",video:"部分支持",fit:"中",reason:"新闻聚合场景可做泛覆盖，非强娱乐场景",source:""},
+
+// ===== 东南亚 · 菲律宾 =====
+{name:"ABS-CBN（iWantTFC）",company:"ABS-CBN Corporation",region:"东南亚",country:"菲律宾",type:"电视/OTT+新闻娱乐门户+原生",scale:"1240万数字MAU；iWantTFC 310万MAU；54%女性",audience:"25–44岁占约49%，娱乐+新闻，家庭向",access:"大客户",video:"支持（Video Rolls）",fit:"高",reason:"官方媒体包明确女性+25–44主力受众，与短剧目标人群高度重合",source:""},
+{name:"GMA Network",company:"GMA Network Inc.",region:"东南亚",country:"菲律宾",type:"电视/OTT+新闻娱乐门户+视频",scale:"2.49亿页面浏览；视频观看400亿次（本地媒体类第一）",audience:"大众娱乐/新闻，女性向综艺受众强",access:"需代理",video:"支持",fit:"高",reason:"最大本地媒体集团、视频观看量第一，女性娱乐受众匹配",source:"https://www.gmanetwork.com/"},
+{name:"Rappler",company:"Rappler Inc.",region:"东南亚",country:"菲律宾",type:"新闻媒体+社区",scale:"月访问未公开",audience:"都市英文受众，偏中高端",access:"需代理",video:"有限",fit:"中低",reason:"新闻调性严肃、受众偏精英，与下沉女性爽剧受众错位",source:""},
+{name:"Spin.ph / Carousell PH",company:"Spin Media / Carousell",region:"东南亚",country:"菲律宾",type:"体育垂直 / 分类信息App",scale:"Spin约109万月访问；Carousell 230万MAU",audience:"男性体育迷 / 城市购物人群",access:"需代理",video:"有限",fit:"低",reason:"受众与内容场景均与情感爽剧错位，不建议列入",source:""},
+
+// ===== 东南亚 · 马来西亚/新加坡 =====
+{name:"The Star（星报在线）",company:"Star Media Group",region:"东南亚",country:"马来西亚",type:"新闻门户+原生/展示",scale:"1967万MAU（出海媒体口径）；官网1100万+月均在线用户",audience:"英文读者、城市、中高收入；品牌信任度58%",access:"大客户",video:"支持",fit:"中高",reason:"马来西亚第一英文门户，信任度高，适合品牌向情感剧",source:""},
+{name:"Astro（Astro GO/sooka/SYOK）",company:"Astro Malaysia Holdings",region:"东南亚",country:"马来西亚",type:"付费电视+OTT+音频+程序化",scale:"530万家庭（67%电视家庭）；1800万数字月独立访客",audience:"多族群（马来/华人/印度），家庭娱乐，跨屏",access:"大客户",video:"支持（跨屏视频广告）",fit:"中高",reason:"覆盖广+可寻址广告+多语言受众数据，适合大预算品牌曝光",source:""},
+{name:"mStar / Malay Mail",company:"Star Media / Malay Mail",region:"东南亚",country:"马来西亚",type:"马来语新闻门户+娱乐",scale:"Malay Mail约1300万MAU；mStar未公开",audience:"马来语受众、大众娱乐",access:"需代理",video:"支持",fit:"中",reason:"马来语市场覆盖补充，需本地化马来语素材",source:""},
+{name:"Sin Chew Daily（星洲网）",company:"Sin Chew Media",region:"东南亚",country:"马来西亚",type:"中文新闻门户",scale:"约550万MAU",audience:"马来西亚华人，中文受众",access:"需代理",video:"部分支持",fit:"中",reason:"华人垂类，适合中文素材短剧测试",source:""},
+
+// ===== 印度 =====
+{name:"ShareChat",company:"Mohalla Tech",region:"印度",country:"印度",type:"社交网络（15+语言）+信息流",scale:"1.8亿+ MAU（公司自报）；生态合计3.25亿+；日视频播放11亿+",audience:"Tier 2/3下沉市场，18–35岁，地区语言用户",access:"自助",video:"支持（9:16竖屏视频，CPM ₹40–120）",fit:"高",reason:"下沉+地区语言+自助App Install目标，已推出微短剧App QuickTV；最低充值₹5000",source:"https://ads.sharechat.com/"},
+{name:"Moj",company:"Mohalla Tech（ShareChat旗下）",region:"印度",country:"印度",type:"短视频平台",scale:"约1.6亿MAU（公司自报）",audience:"下沉、地区语言、短视频重度用户，日均40分钟",access:"自助",video:"支持（信息流短视频、插屏视频）",fit:"高",reason:"印度最大短视频平台之一，竖屏原生场景与短剧素材无缝适配，与ShareChat共用后台",source:""},
+{name:"Josh",company:"VerSe Innovation",region:"印度",country:"印度",type:"短视频平台",scale:"1.79亿MAU/9100万DAU（公司自报，第三方显著更低待核实）",audience:"12种印度语言，80%方言内容；68%来自Tier 2/3城市",access:"需代理",video:"支持（视频广告）",fit:"高",reason:"下沉+方言+短视频，与短剧目标人群高度重合；2023下半年起开放广告，需销售/代理开户",source:"https://www.entrackr.com/"},
+{name:"Dailyhunt",company:"VerSe Innovation",region:"印度",country:"印度",type:"新闻/本地语言内容聚合+信息流",scale:"3.6亿MAU/1.1亿DAU/370亿月PV（FY2024销售包，公司自报）",audience:"15种语言，800+出版伙伴，下沉+地区语言读者",access:"自助",video:"支持（原生+视频广告）",fit:"高",reason:"流量巨大+自助后台+语言定向，适合地区语言短剧规模化投放",source:"https://direct.dailyhunt.in/"},
+{name:"JioAds",company:"Jio Platforms（Reliance）",region:"印度",country:"印度",type:"跨App广告网络+程序化+零售媒体",scale:"2.67亿+注册用户，生态3亿+MAU，程序化触达4.5亿+",audience:"70%+受众在三线以下城市，跨Jio全生态",access:"自助",video:"支持（Display/Video/Native/Rich Media/PLA）",fit:"高",reason:"下沉覆盖极广+多格式视频+程序化，印度本土最大广告生态之一；GoLocal面向中小企业",source:"https://jioads.jio.com/"},
+{name:"JioHotstar",company:"JioStar（Reliance-Disney合资）",region:"印度",country:"印度",type:"OTT视频+AVOD/SVOD",scale:"5亿+用户，每周触达8亿+观众",audience:"全印度、19种语言，体育+娱乐大众；已内置短剧品牌Tadka",access:"大客户",video:"支持（贴片/分屏/品牌植入）",fit:"高",reason:"印度最大OTT且已自建短剧频道，既是投放渠道也是竞品动向，建议持续跟踪",source:""},
+{name:"Inshorts",company:"Inshorts（Beacon Inside）",region:"印度",country:"印度",type:"短新闻摘要App+信息流",scale:"公司称1亿+活跃，第三方称1000万MAU（待核实）",audience:"82%男性，78%为18–35岁，都市英文读者",access:"需代理",video:"支持（Banner/视频/文章/全天包断）",fit:"中低",reason:"受众偏男性+新闻场景，与下沉女性爽剧受众错位",source:""}
+];
+const cols=["name","region","country","type","scale","audience","access","video","fit","reason","source"];
+function unique(k){return [...new Set(D.map(d=>d[k]).filter(Boolean))]}
+function fillSelect(id,k){const s=document.getElementById(id);unique(k).sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  const rg=document.getElementById("fRegion").value, ac=document.getElementById("fAccess").value,
+        ty=document.getElementById("fType").value, fi=document.getElementById("fFit").value,
+        q=document.getElementById("fSearch").value.trim().toLowerCase();
+  const rows=D.filter(d=>(!rg||d.region===rg)&&(!ac||d.access===ac)&&(!ty||d.type===ty)&&(!fi||d.fit===fi)&&
+    (!q||cols.some(k=>String(d[k]||"").toLowerCase().includes(q))));
+  const groups={};rows.forEach(d=>{(groups[d.region]=groups[d.region]||[]).push(d)});
+  let h="";
+  for(const [region,list] of Object.entries(groups)){
+    h+=`<tr class="region-head"><td colspan="9">${esc(region)} · ${list.length} 个平台</td></tr>`;
+    list.forEach(d=>{
+      const accCls=d.access.includes("自助")?"acc-自助":d.access.includes("大客户")?"acc-大客户":"acc-需代理";
+      h+=`<tr>
+        <td class="name">${esc(d.name)}<div style="color:var(--dim);font-weight:400;font-size:11px">${esc(d.company||"")}</div></td>
+        <td>${esc(d.country||"")}</td>
+        <td>${esc(d.type)}</td>
+        <td>${esc(d.scale)}${d.audience?`<div style="color:var(--dim);font-size:11px">${esc(d.audience)}</div>`:""}</td>
+        <td class="${accCls}">${esc(d.access)}</td>
+        <td class="${d.video&&d.video.startsWith("支持")?"yes":"no"}">${esc(d.video)}</td>
+        <td><span class="tag fit-${esc(d.fit)}">${esc(d.fit)}</span></td>
+        <td class="reason">${esc(d.reason)}</td>
+        <td class="src">${d.source?`<a href="${esc(d.source)}" target="_blank" rel="noopener">来源 ↗</a>`:"—"}</td>
+      </tr>`;
+    });
+  }
+  document.getElementById("tbody").innerHTML=h||`<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px">无匹配结果</td></tr>`;
+  document.getElementById("stat").textContent=`显示 ${rows.length} / ${D.length} 个平台`;
+  const cnt=f=>D.filter(d=>d.fit===f).length;
+  document.getElementById("kpis").innerHTML=`
+    <div class="kpi"><div class="n">${D.length}</div><div class="l">收录平台</div></div>
+    <div class="kpi"><div class="n" style="color:var(--hi)">${cnt("高")+cnt("中高")}</div><div class="l">高适合度（优先测试）</div></div>
+    <div class="kpi"><div class="n" style="color:var(--mid)">${cnt("中")+cnt("中低")}</div><div class="l">中适合度（补充验证）</div></div>
+    <div class="kpi"><div class="n" style="color:var(--accent2)">${D.filter(d=>d.access.includes("自助")).length}</div><div class="l">可自助开户</div></div>
+    <div class="kpi"><div class="n" style="color:var(--lo)">${unique("region").length}</div><div class="l">覆盖区域</div></div>`;
+}
+function exportCSV(){
+  const rg=document.getElementById("fRegion").value, ac=document.getElementById("fAccess").value,
+        ty=document.getElementById("fType").value, fi=document.getElementById("fFit").value,
+        q=document.getElementById("fSearch").value.trim().toLowerCase();
+  const rows=D.filter(d=>(!rg||d.region===rg)&&(!ac||d.access===ac)&&(!ty||d.type===ty)&&(!fi||d.fit===fi)&&
+    (!q||cols.some(k=>String(d[k]||"").toLowerCase().includes(q))));
+  const hdr=["平台","公司","区域","国家/地区","媒体类型","规模","受众","投放方式","视频素材","适合度","理由","来源"];
+  const keys=["name","company","region","country","type","scale","audience","access","video","fit","reason","source"];
+  const csv="\ufeff"+[hdr,...rows.map(r=>keys.map(k=>`"${String(r[k]||"").replace(/"/g,'""')}"`).join(","))].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="短剧出海小媒体清单.csv";a.click();URL.revokeObjectURL(a.href);
+}
+const CARDS=[
+{name:"SmartNews Ads",region:"日本",rows:[["主体要求","海外主体可，2025-07 已开自助后台"],["开户路径","官网在线申请 → 信用卡充值 → 审核通过后投放；代理可选掌慧 HuiiMedia、Madhouse"],["周期","最快 1 天开投；代理通道审核 1–3 工作日"],["最低门槛","CPC 计费，无最低消费（托管/预订位有最低承诺，需询价）"],["素材规格","原生图文 + 视频；9:16 竖版可复用短剧素材，标题与文案必须母语级日文"],["计价","CPC 为主；优质/视频预订位按 CPM 或固定条款"],["归因","支持主流 MMP，建议 AppsFlyer / Adjust"]],warn:"约 40% 用户日常不用社媒——是 Meta/TikTok 覆盖不到的增量人群，值得单独建户验证，不要和 LY Ads 混预算。"},
+{name:"LINEヤフー広告（LY Ads）",region:"日本",rows:[["主体要求","中国主体不能直接开户，需日本法人或认证代理"],["开户路径","选 LY 认证代理（Transcosmos、电通、联蔚数码等）→ 提交营业执照公证 + 法人证件 → 签协议 → 充值"],["周期","代理通道 3–5 天；直客需日本税务登记 7–10 天"],["最低门槛","代理首充常见 30,000 元 / 约 50 万日元；代理服务费 5%–15%"],["素材规格","LINE 视频支持 1:1 / 16:9 / 9:16，MP4/MOV，最大 1GB、最长 600 秒；LY 展示视频 16:9 60 秒；图片文字占比 ≤30%"],["计价","CPM / vCPM / CPC / CPV 均有"],["归因","LY 计测タグ（旧 LINE Tag 已失效，必须换新）"]],warn:"2026-04-01 已合并为 LY Ads，旧 LINE Ads 2026-10 停投、2027-03-31 关停。新建户直接开 LY Ads，别再找旧后台。禁用「最安値」等绝对化用语。"},
+{name:"Gunosy Ads / LUCRA",region:"日本",rows:[["主体要求","有自助后台；海外主体走代理更稳"],["开户路径","Gunosy Ads 管理画面自助开户，或经代理"],["周期","待核实（官方 FAQ 未给明确时效）"],["最低门槛","未公开，建议按 $1,000–3,000 测试预算沟通"],["素材规格","原生图文 + 原生视频；LUCRA 版位女性向，建议重做封面与文案"],["计价","CPC / CPM"],["归因","需向官方确认 MMP 支持清单"]],warn:"LUCRA 是女性向美妆社区，与短剧 25–45 岁女性受众重合度高于 Gunosy 新闻流。建议分版位建户，别合并看数据。"},
+{name:"Kakao Moment",region:"韩国",rows:[["主体要求","必须有韩国事业者登录证 + 韩国银行账户，或走认证代理"],["开户路径","选 Kakao 官方代理 → 提交公证材料 → 韩文落地页合规审查 → 预存 → 建户"],["周期","代理 3–5 天；自行申请 14 天以上且成功率低"],["最低门槛","代理服务费常见月费 1,500–3,000 元 + 消耗佣金 5%–15%（部分代理报 20%–30%，需比价）"],["素材规格","BizBoard 封面按韩剧海报标准；视频需高清，韩语母语校对敬语/半语；剧名按韩式审美重包装"],["计价","CPM / CPC / CPV，Channel Message 按条计费"],["归因","通过代理开通 Kakao Analytics / GA4 对齐"]],warn:"2026 起广告型「친구톡」终止，改为品牌消息；非好友发送需频道好友 5 万+ 且有 알림톡 记录。私域召回是 LTV 关键，别只做拉新。"},
+{name:"Naver Ads",region:"韩国",rows:[["主体要求","不接受海外主体自助，必须 Naver Certified Agency（优先 Gold Partner）"],["开户路径","选 Naver 官网可查的一级代理 → 提交中英文营业执照 + 法人证件 → 签协议 → 预存"],["周期","7–10 工作日；代理可压缩至 3–5 天"],["最低门槛","预存常见 50 万–100 万韩元（约 2,700–5,400 元）；一级代理佣金 5%–8%，二级代理 15%–20%"],["素材规格","Display DA 支持视频；落地页必须有韩语隐私政策与消费者标识；禁用「최고」「최저가보장」等绝对化用语"],["计价","搜索 CPC 起价 70 韩元；展示 CPC 约 80–150 韩元"],["归因","Naver Analytics 4（GA4 对齐版），设 목표 전환값 追踪 ROAS"]],warn:"全球仅约 137 家国际代理，中国大陆合规代理不足 20 家。避开「低价包过」代理——伪造韩国主体一旦查实，账户永久冻结且保证金不退。"},
+{name:"Zalo Ads",region:"越南",rows:[["主体要求","企业账号需越南营业执照或代理资质"],["开户路径","Zalo Ads 后台自助开户，或经本地代理（如 DPS Media）"],["周期","企业资质齐全约 3–7 天"],["最低门槛","未公开统一门槛，建议按 $500–1,000 起测"],["素材规格","视频广告 + App 安装广告；越南语母语文案，避免机翻"],["计价","CPC / CPM，App Install 目标可优化"],["归因","支持主流 MMP，需提前打通 Postback"]],warn:"覆盖越南网民 95%+，是短剧投放首选本土平台。但企业账号资质是硬门槛，没有本地主体就直接找代理，不要卡在开户上。"},
+{name:"ShareChat / Moj",region:"印度",rows:[["主体要求","海外主体可，需印度收款通道（Payoneer / PingPong）"],["开户路径","ShareChat Ads Manager 自助开户，Moj 共用后台"],["周期","资料齐全约 3–5 天"],["最低门槛","最低充值 ₹5,000（约 $60）"],["素材规格","9:16 竖屏原生 + 地区语言字幕；印地语/泰米尔语/泰卢固语需分别出素材"],["计价","CPM ₹40–120，CPC ₹3–15"],["归因","需 GSTIN（非强制但影响收款与发票）"]],warn:"下沉 + 方言 + App Install 目标，是印度最匹配短剧的本土生态。ShareChat 已自建短剧 App QuickTV，既是渠道也是竞品，注意投放策略。"},
+{name:"JioAds",region:"印度",rows:[["主体要求","支持海外广告主，GoLocal 面向中小企业"],["开户路径","JioAds 官网自助开户或 DSP 接入"],["周期","待核实"],["最低门槛","GoLocal 门槛低，具体充值以后台为准"],["素材规格","Display / Video / Native / Rich Media / PLA 多格式；需按语言出版本"],["计价","CPC / CPM，程序化竞价"],["归因","支持程序化 MMP 回传"]],warn:"70%+ 受众在三线以下城市，程序化触达 4.5 亿+。印度下沉市场建议 ShareChat/Moj + JioAds 双渠道并行，单渠道拿不到足够信号。"},
+{name:"Taboola（Realize）",region:"全球原生",rows:[["主体要求","海外主体可自助开户"],["开户路径","Realize 后台在线注册 → 充值 → 建活动"],["周期","审核通过后即可投"],["最低门槛","最低充值约 $500；建议日预算 ≥$50 或 CPA 目标的 10 倍"],["素材规格","原生视频 / Motion Ads / 轮播，MP4/MOV，6–30 秒推荐（最长 90 秒），≤150MB，支持 VAST"],["计价","CPC 为主，逐步转 oCPX"],["归因","Pixel + UTM 全链路；Target CPA 需连续 7 天 50 次转化后才启用"]],warn:"落地页 ≤3 秒加载、顶部显著标注 Advertorial、禁误导标题与虚假倒计时。原生广告 CPA 初期高、随数据积累才下降，$500 试 3 天下结论必然误判。"},
+{name:"MGID",region:"全球原生",rows:[["主体要求","海外主体可自助开户"],["开户路径","官网注册 → 预付充值 → 建活动"],["周期","充值到账即可投"],["最低门槛","最低充值 $100（建议 $650 解锁 CPA Tune）；活动预算限 ≥$50，日预算可低至 $5"],["素材规格","原生视频，具体规格待核实；建议 15–30 秒竖版切片 + 静音字幕"],["计价","预付 CPC，约 $0.05–0.25（娱乐类 $0.03–0.12）"],["归因","Pixel + Postback，按 Widget 做排除"]],warn:"最低门槛的主流原生网络之一，适合低成本验证素材与落地页。预算主要花在买黑名单上——务必按站点/Widget 做排除，早期就要开始。"},
+{name:"Outbrain（Teads Holding）",region:"全球原生",rows:[["主体要求","海外主体可自助开户"],["开户路径","自助注册或经代理，最低存款约 $1,000"],["周期","审核通过后投放"],["最低门槛","月预算 ≥$600（日均 $20，2025-11 起新活动 $25）；允许单日超支 20%"],["素材规格","视频规格较严：标题 30 字符、文件 5MB、15 秒为主"],["计价","CPC"],["归因","conversion tracking + UTM"]],warn:"预算门槛低于 Taboola，但视频创意空间小。公司主体已变更为 Teads Holding，产品名仍为 Outbrain Direct Response，签约前确认合同主体。"},
+{name:"Pinterest / Snapchat",region:"全球原生",rows:[["主体要求","均可自助开户"],["开户路径","Pinterest Ads / Snap Ads Manager 在线注册"],["周期","审核通过后即可投"],["最低门槛","两者日预算均 $5 起；建议 $20–50/天"],["素材规格","Pinterest 竖版 2:3 Video Pins；Snapchat 原生全屏竖版视频——两者都可直接复用短剧 9:16 素材"],["计价","CPC / CPM / CPV；Snap 2025 平均 CPM $8.78"],["归因","官方 Pixel + MMP"]],warn:"Pinterest 女性约 60%、Snapchat 核心用户偏年轻。竖屏匹配度是小媒体里最好的两档，但 Snap 需靠定向把 25–45 人群拉回来。"},
+{name:"UOL ADS",region:"拉美",rows:[["主体要求","需巴西 CNPJ（企业税号）或 CPF（个人税号）"],["开户路径","UOL ADS 自助后台注册，填本地税号；无税号走本地代理/挂靠合规主体"],["周期","资料齐全约数天"],["最低门槛","最低充值 R$10（约 $2），CPC 起 R$0.10；原生建议日预算 R$50 起，展示/视频 R$100 起"],["素材规格","视频广告（前贴片、首页重点位）+ CTV；葡语母语素材"],["计价","CPC / CPM"],["归因","需自行搭建转化追踪"]],warn:"拉美最值得测的小媒体：门槛极低、自助、支持视频，覆盖巴西 83% 网民。唯一障碍是本地税号——这是优先级最高的「需代理」渠道。"},
+{name:"Shahid / MBC",region:"中东",rows:[["主体要求","无自助入口，走 MBC Media Solutions（mms.net）销售或代理"],["开户路径","联系 MBC Media Solutions → 提案 → 排期 → 素材审核"],["周期","按刊期，通常数周"],["最低门槛","大客户制，预算门槛高，需询价"],["素材规格","AVOD 贴片 / 信息流视频；阿语文案母语化，避开斋月内容敏感期，男女演员肢体接触需合规处理"],["计价","CPM / 固定条款"],["归因","需与 MBC 对齐Reporting口径"]],warn:"阿语用户对情感剧/家庭剧接受度高，Shahid 广告收入 2025 同比 +27.1%。但这是品牌曝光位，不适合承担效果回收。"},
+{name:"Coupang Ads",region:"韩国",rows:[["主体要求","仅向已入驻 Coupang Marketplace 的卖家开放；境外主体需韩国事业者登录证 + 本地代理"],["开户路径","先完成 Seller Center 店铺认证 → Ads 模块申请；2024-03 起新增广告资质预审"],["周期","预审通过后约 2 工作日；完整流程更长"],["最低门槛","品牌视频广告日预算最低 50,000 韩元；首充门槛约 100 万韩元（渠道资料）"],["素材规格","品牌视频广告投 Coupang App 内视频版位；购物场景素材，需韩文"],["计价","CPV（按观看计费）；站内搜索/展示另有 CPC/CPM"],["归因","站内 ROAS、VTR、品牌认知度"]],warn:"预审硬指标：近30天订单履约率≥98.5%、退货率≤3.2%、客服响应≤12小时，任一不达标冻结开户。这是零售媒体，不是短剧 App 拉新渠道——除非你已经有 Coupang 店铺且卖实体商品。"},
+{name:"WEBTOON Advertising",region:"韩国/全球",rows:[["主体要求","无自助后台；品牌内容合作走官方销售，仅官网表单询价"],["开户路径","Contact Us 表单 → 商务沟通 → 选广告包 → 创作者匹配 → 素材制作审核"],["周期","品牌内容制作周期长，按项目排期"],["最低门槛","未公开统一门槛，按广告包与创作者层级计价，需询价"],["素材规格","Premium Home Ad（图片/视频）、Viewer-end Ad（图片/视频）、Full-screen Video Ad（正片前全屏）、Series Home Ad（图片）；Branded WEBTOON 为4或8集连载"],["计价","按广告包固定费用；Rate Card 需向官方索取"],["归因","品牌认知与互动指标为主；Coin Hunter 激励任务可做转化"]],warn:"受众重合度高（漫画读者≈短剧受众）但产品本质是品牌内容合作，不是 CPI 买量。适合短剧 IP 预热、漫画联动改编、种草，不适合承担回收。多国投放用 KR 创作者有额外折扣，支持8语言翻译。"}
+];
+const CONTACTS=[
+{cat:"媒体·直投",region:"日本",name:"SmartNews Ads",site:"https://ads.smartnews.com/",siteLabel:"ads.smartnews.com",mail:"ads-promotion@smartnews.com",mailLabel:"ads-promotion@smartnews.com",phone:"开户 https://ads.smartnews.com/bm/signup；表单 https://business.smartnews.com/advertising/get-started-ads",agency:"掌慧 HuiiMedia 自称官方代理（未在 SmartNews 官网核实）；中文媒体包 http://static.smartnews.com/smartnews-ads/key_mediaguide_smartnews_chinese.pdf",short:"",src:"http://about.smartnews.com/en/upload/Press_Release__SmartNews_Ads_Self-serve_-_JP_Comms_-_Q3_2025__Eng_.docx.pdf"},
+{cat:"媒体·直投",region:"日本",name:"LINEヤフー広告（LY Ads）",site:"https://www.lycbiz.jp/",siteLabel:"lycbiz.jp",mail:"ml-lyads-support@lycorp.co.jp",mailLabel:"ml-lyads-support@lycorp.co.jp",phone:"表单 https://www.lycbiz.jp/en/contact（官方注明无法用表单时才发此邮箱）",agency:"Transcosmos、电通等；中文代理未公开",short:"",src:"https://www.lycbiz.jp/en/contact"},
+{cat:"媒体·直投",region:"日本",name:"Gunosy Ads",site:"https://gunosy.co.jp/ad/",siteLabel:"gunosy.co.jp/ad",mail:"",mailLabel:"未公开（官网媒体资料下载页咨询）",phone:"—",agency:"未公开",short:"",src:"https://gunosy.co.jp/ad/"},
+{cat:"媒体·直投",region:"日本",name:"MicroAd",site:"https://www.microad.co.jp/",siteLabel:"microad.co.jp",mail:"",mailLabel:"未公开（仅表单）",phone:"咨询 https://www.microad.co.jp/contact/；资料 https://www.microad.co.jp/contact/brochure/",agency:"微告（上海）广告有限公司，+86 21-3250-6622，microad-cn.com（邮箱 contact@microad-cn.com 仅第三方目录，未在官网核实）",short:"",src:"https://www.microad.co.jp/contact/"},
+{cat:"媒体·直投",region:"日本",name:"FreakOut",site:"https://freakout.net/",siteLabel:"freakout.net",mail:"",mailLabel:"未公开（仅表单）",phone:"表单 https://freakout.net/contact/",agency:"FreakOut China 上海徐汇区复兴中路1237号4楼168室（官网仅列地址）",short:"",src:"https://freakout.net/contact/"},
+{cat:"媒体·直投",region:"日本",name:"Zucks / CARTA MARKETING FIRM",site:"https://zucks.co.jp/cn/",siteLabel:"zucks.co.jp/cn",mail:"",mailLabel:"未公开（zucks_china@cartahd.com 仅第三方展会资料，未在官网核实）",phone:"日本总部 +81-3-4577-1456；中文表单 https://zucks.co.jp/cn/contact/",agency:"Zucks China（上海掌酷思），上海静安区南京西路1728号608室",short:"",src:"http://zucks.co.jp/cn"},
+{cat:"媒体·直投",region:"日本",name:"i-mobile",site:"https://adpf-info.i-mobile.co.jp/",siteLabel:"adpf-info.i-mobile.co.jp",mail:"",mailLabel:"未公开（imir@ 是 IR 邮箱，勿用）",phone:"广告主表单 https://adpf-info.i-mobile.co.jp/form.html",agency:"未公开",short:"maio 已于 2020-12 并入 i-mobile Ad Network",src:"https://adpf-info.i-mobile.co.jp/"},
+{cat:"媒体·直投",region:"日本",name:"ABEMA（CyberAgent）",site:"https://www.cyberagent.co.jp/en/contact/ad",siteLabel:"cyberagent.co.jp/contact/ad",mail:"",mailLabel:"未公开（info@support.abema.tv 是客服邮箱，勿用）",phone:"CyberAgent 广告表单；in-stream 需经 LY Ads 销售申请",agency:"未公开",short:"",src:"https://www.cyberagent.co.jp/en/contact/ad"},
+{cat:"代理·中国",region:"日本",name:"Madhouse",site:"https://www.madhouse.cn/",siteLabel:"madhouse.cn",mail:"info@madhouse-inc.com",mailLabel:"info@madhouse-inc.com",phone:"上海/北京/广州/深圳均有办公室",agency:"Naver 官方列为 Global Growth Partner（China-to-Global specialist）；SmartNews 代理为第三方资料",short:"官网未提及短剧，需确认",src:"https://ads.naver.com/sub/ggp/en"},
+{cat:"代理·韩国",region:"韩国",name:"KoreanAds",site:"https://www.koreanads.com/zh/inquiry",siteLabel:"koreanads.com/zh/inquiry",mail:"sales@koreanads.com",mailLabel:"sales@koreanads.com",phone:"24h 询价表单 https://www.koreanads.com/zh/inquiry",agency:"Naver / Kakao / Olive Young / Toss / TVING / KOBACO 一站式采买",short:"无需韩国主体，支持美元/韩元对公结算",src:"https://koreanads.com/zh/inquiry"},
+{cat:"媒体·直投",region:"韩国",name:"Naver Ads",site:"https://ads.naver.com/sub/ggp/en",siteLabel:"ads.naver.com/sub/ggp/en",mail:"dl_adpartner_global@navercorp.com",mailLabel:"dl_adpartner_global@navercorp.com",phone:"Global Growth Partner 计划；不接受海外主体自助开户",agency:"Madhouse（Naver 官方 Global Growth Partner）",short:"",src:"https://ads.naver.com/sub/ggp/en"},
+{cat:"媒体·直投",region:"韩国",name:"Kakao Moment / Daum",site:"https://moment.kakao.com/",siteLabel:"moment.kakao.com",mail:"support_ads@kakaocorp.com",mailLabel:"support_ads@kakaocorp.com",phone:"官方代理列表 https://kakaobusiness.gitbook.io/global/partner-support/official-kakao-ads-agencies",agency:"官方全球代理列表中无中国代理；Kakao 中国代理说法未在官网核实",short:"需韩国本地公司登记号 + 韩国手机号验证",src:"https://kakaobusiness.gitbook.io/global/partnersupport-1/agencylist"},
+{cat:"媒体·直投",region:"韩国",name:"TVING（CJ ENM）",site:"https://www.tving.com/",siteLabel:"tving.com",mail:"global_ad_sales@cj.net",mailLabel:"global_ad_sales@cj.net",phone:"CJ ENM Contact Us 选 Ad Sales；tving@cj.net 是客服邮箱勿用",agency:"未公开",short:"",src:"https://tvndrama.tving.com/en/faq"},
+{cat:"媒体·直投",region:"韩国",name:"Mobidoo（Sauce）",site:"https://mobidoo.co.kr/en/solution/ad",siteLabel:"mobidoo.co.kr/en/solution/ad",mail:"contact@mobidoo.co.kr",mailLabel:"contact@mobidoo.co.kr",phone:"官网同页表单",agency:"未公开",short:"",src:"https://mobidoo.co.kr/en/solution/ad"},
+{cat:"媒体·直投",region:"韩国",name:"Wavve",site:"https://www.contentwavve.com/",siteLabel:"contentwavve.com",mail:"",mailLabel:"未公开（help@wavve.com 是客服邮箱，勿用）",phone:"可经 KoreanAds 询价",agency:"KoreanAds",short:"",src:"https://koreanads.com/zh/product/d2c0d137-3790-554e-8095-b688a6f0102d"},
+{cat:"媒体·直投",region:"东南亚",name:"IDN Media（IDN Ads）",site:"https://ads.idn.media/",siteLabel:"ads.idn.media",mail:"",mailLabel:"未公开（官网无广告邮箱）",phone:"WhatsApp +62 838-4387-0483（官网 Tanya via WhatsApp）",agency:"IDN Creative（品牌内容+视频制作）",short:"已上线中文短剧合作频道",src:"https://ads.idn.media/"},
+{cat:"媒体·直投",region:"东南亚",name:"detik.com（Adsmart）",site:"https://adsmart.detik.com/",siteLabel:"adsmart.detik.com",mail:"salesadsmart@detik.com / kerjasama@detik.com",mailLabel:"salesadsmart@detik.com（广告销售）",phone:"021-79187722 ext 58062；WhatsApp 087874894730（09:00–18:00 WIB）",agency:"与 Liputan6 同属 Trans Media 可打包",short:"",src:"https://adsmart.detik.com/"},
+{cat:"媒体·直投",region:"东南亚",name:"Kompas / Grid",site:"https://dummy.kompas.com/repo/new-kompasgramedia/en/contact.html",siteLabel:"kompasgramedia 联系表单",mail:"iklangrid@gridnetwork.id",mailLabel:"iklangrid@gridnetwork.id",phone:"部分 Grid 站用 iklangrid@gramedia-majalah.com",agency:"—",short:"",src:"https://intisari.grid.id/contact"},
+{cat:"媒体·直投",region:"东南亚",name:"Vidio",site:"https://www.vidio.com/",siteLabel:"vidio.com",mail:"",mailLabel:"未公开（官网销售页表单）",phone:"Emtek 集团广告销售；Magnite SpringServe 程序化",agency:"未公开",short:"",src:"https://www.vidio.com/"},
+{cat:"媒体·直投",region:"东南亚",name:"LINE Thailand Ads",site:"https://www.lineads.co.th/",siteLabel:"lineads.co.th",mail:"",mailLabel:"未公开（仅表单，无官方邮箱）",phone:"LINE OA 私域承接；代理商开户",agency:"本地代理",short:"",src:"https://www.lineads.co.th/"},
+{cat:"媒体·直投",region:"东南亚",name:"Sanook（腾讯）",site:"https://www.sanook.com/",siteLabel:"sanook.com",mail:"Ads_TTH@nicehit.co.th",mailLabel:"Ads_TTH@nicehit.co.th（销售代理 Nice Hit）",phone:"+66 02-657-0300",agency:"Nice Hit（Sanook 销售代理）；腾讯广告海外销售",short:"",src:"https://www.nicehit.co.th/"},
+{cat:"媒体·直投",region:"东南亚",name:"Kapook",site:"https://www.kapook.com/",siteLabel:"kapook.com",mail:"Ads_TTH@nicehit.co.th",mailLabel:"Ads_TTH@nicehit.co.th（销售代理 Nice Hit）",phone:"+66 02-657-0300",agency:"Nice Hit（同时代理 Sanook / Kapook / MThai / Thairath）",short:"",src:"https://www.nicehit.co.th/"},
+{cat:"媒体·直投",region:"东南亚",name:"Zalo Ads",site:"https://ads.zalo.me/",siteLabel:"ads.zalo.me",mail:"",mailLabel:"未公开（自助后台）",phone:"企业账号需越南营业执照或代理资质",agency:"DPS Media 等本地代理",short:"",src:"https://ads.zalo.me/"},
+{cat:"媒体·直投",region:"东南亚",name:"Kenh14",site:"https://kenh14.vn/",siteLabel:"kenh14.vn",mail:"",mailLabel:"未公开（VnExpress 广告销售表单）",phone:"代理 Billion Media 等",agency:"Billion Media（明确列 Kenh14 视频广告 6–60 秒）",short:"",src:"https://billionmedia.com/"},
+{cat:"媒体·直投",region:"东南亚",name:"ABS-CBN",site:"https://www.abs-cbn.com/advertising",siteLabel:"abs-cbn.com/advertising",mail:"advertising@abs-cbn.com",mailLabel:"advertising@abs-cbn.com（另 advertising.sales@abs-cbn.com）",phone:"+63 2 8820 1111 loc 3005 / 3006",agency:"—",short:"官方媒体包 54% 女性 / 25–44 岁占 49%",src:"https://www.abs-cbn.com/advertising"},
+{cat:"媒体·直投",region:"东南亚",name:"GMA Network",site:"https://www.gmanetwork.com/",siteLabel:"gmanetwork.com",mail:"",mailLabel:"未公开（广告销售表单）",phone:"—",agency:"未公开",short:"",src:"https://www.gmanetwork.com/"},
+{cat:"媒体·直投",region:"东南亚",name:"The Star / Astro",site:"https://www.thestar.com.my/",siteLabel:"thestar.com.my",mail:"",mailLabel:"未公开（媒体包表单）",phone:"—",agency:"未公开",short:"",src:"https://www.thestar.com.my/"},
+{cat:"媒体·直投",region:"印度",name:"ShareChat Ads / Moj",site:"https://ads.sharechat.com/",siteLabel:"ads.sharechat.com",mail:"business@sharechat.co（第三方目录，官网未列；优先用表单）",mailLabel:"business@sharechat.co（未在官网核实）",phone:"ShareChat Ads Manager 自助，最低充值 ₹5,000",agency:"—",short:"已自建短剧 App QuickTV（5000万+下载）",src:"https://ads.sharechat.com/"},
+{cat:"媒体·直投",region:"印度",name:"Josh / Dailyhunt（VerSe）",site:"https://direct.dailyhunt.in/",siteLabel:"direct.dailyhunt.in",mail:"",mailLabel:"未公开（官网表单）",phone:"media@dailyhunt.in（第三方目录，未在官网核实）",agency:"—",short:"Josh 需销售/代理开户",src:"https://direct.dailyhunt.in/"},
+{cat:"媒体·直投",region:"印度",name:"JioAds",site:"https://jioads.jio.com/",siteLabel:"jioads.jio.com",mail:"",mailLabel:"未公开（官网表单）",phone:"GoLocal 面向中小企业",agency:"—",short:"生态已内置短剧品牌 Tadka",src:"https://jioads.jio.com/"},
+{cat:"媒体·直投",region:"印度",name:"JioHotstar",site:"https://www.jiohotstar.com/",siteLabel:"jiohotstar.com",mail:"",mailLabel:"未公开（大客户销售）",phone:"—",agency:"—",short:"2026-04 内置短剧品牌 Tadka",src:"https://www.jiohotstar.com/"},
+{cat:"代理·全球",region:"全球原生",name:"MGID",site:"https://www.mgid.com/",siteLabel:"mgid.com",mail:"support@mgid.com（官方支持）",mailLabel:"support@mgid.com（支持，非销售）",phone:"自助后台最低充值 $100；表单 https://www.mgid.com/contacts",agency:"—",short:"",src:"https://www.mgid.com/contacts"},
+{cat:"媒体·直投",region:"全球原生",name:"Outbrain / Teads",site:"https://www.outbrain.com/",siteLabel:"outbrain.com",mail:"",mailLabel:"未公开（仅表单）",phone:"最低月预算 $600；表单 https://www.outbrain.com/how-to-buy/",agency:"—",short:"公司主体已变更为 Teads Holding",src:"https://www.outbrain.com/how-to-buy/"},
+{cat:"媒体·直投",region:"全球原生",name:"Revcontent",site:"https://www.revcontent.com/",siteLabel:"revcontent.com",mail:"",mailLabel:"未公开（仅表单）",phone:"日预算 $50 起",agency:"—",short:"",src:"https://www.revcontent.com/"},
+{cat:"媒体·直投",region:"全球原生",name:"Reddit Ads",site:"https://ads.reddit.com/",siteLabel:"ads.reddit.com",mail:"",mailLabel:"未公开（自助后台）",phone:"日预算 $5 起",agency:"—",short:"",src:"https://ads.reddit.com/"},
+{cat:"媒体·直投",region:"全球原生",name:"Pinterest Ads",site:"https://ads.pinterest.com/",siteLabel:"ads.pinterest.com",mail:"",mailLabel:"未公开（自助后台）",phone:"日预算 $5 起",agency:"—",short:"",src:"https://ads.pinterest.com/"},
+{cat:"媒体·直投",region:"全球原生",name:"Snapchat Ads",site:"https://ads.snapchat.com/",siteLabel:"ads.snapchat.com",mail:"",mailLabel:"未公开（自助后台）",phone:"日预算 $5 起",agency:"—",short:"",src:"https://ads.snapchat.com/"},
+{cat:"代理·中国",region:"全球",name:"易点天下 Cyberklick",site:"https://www.eclicktech.com.cn/html/contact",siteLabel:"eclicktech.com.cn/contact",mail:"",mailLabel:"未公开（官网表单）",phone:"表单含「本地化媒体营销」选项——直接对应小媒体代投",agency:"Google/Meta/TikTok/微软/Apple 官方代理；旗下 Yeahmobi 聚焦中长尾媒体",short:"TikTok 官方出海短剧营销合作伙伴，服务 ReelShort / Dreame",src:"https://www.eclicktech.com.cn/html/contact"},
+{cat:"代理·中国",region:"全球",name:"钛动科技 Tec-Do",site:"https://www.tec-do.com/",siteLabel:"tec-do.com",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"聚合约 700 万数字媒体资源；覆盖游戏/电商/品牌出海",short:"服务芒果TV / Bilibili 等泛娱乐出海，短剧需确认",src:"https://www.tec-do.com/"},
+{cat:"代理·中国",region:"全球",name:"蓝色光标",site:"https://www.bluefocusgroup.com/",siteLabel:"bluefocusgroup.com",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"Meta / Google / TikTok for Business 核心代理，体量最大",short:"短剧出海核心投放服务商，覆盖账户代投+AI素材+多语种本地化",src:"https://www.bluefocusgroup.com/"},
+{cat:"代理·中国",region:"全球",name:"省广集团 / 引力传媒",site:"https://www.gimc.cn/",siteLabel:"gimc.cn",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"省广：Meta/TikTok 核心代理；引力：TikTok TSP/TAP、字节生态头部",short:"省广深度参与短剧出海；引力短剧业务尚在早期",src:"https://www.gimc.cn/"},
+{cat:"代理·中国",region:"日本",name:"掌慧科技 HuiiMedia",site:"https://www.huiimedia.com/",siteLabel:"huiimedia.com",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"自称 SmartNews 官方中文代理（未在 SmartNews 官网核实，签前需索要授权书）",short:"",src:"https://www.huiimedia.com/"},
+{cat:"代理·中国",region:"全球",name:"汇量科技 Mobvista / 飞书深诺",site:"https://www.mobvista.com/",siteLabel:"mobvista.com",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"程序化 + 全球媒体代理；飞书深诺有 Zucks 等日本媒体中文对接资料",short:"",src:"https://www.mobvista.com/"},
+{cat:"代理·中东",region:"中东",name:"MBC Media Solutions",site:"https://mms.net/",siteLabel:"mms.net",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"Shahid / MBC 广告销售独家代理",short:"阿语区品牌曝光位，非效果投放",src:"https://campaignme.com/agency/shahid-2/"},
+{cat:"媒体·直投",region:"韩国",name:"Coupang Ads / Coupang Play",site:"https://ads.coupang.com/cn",siteLabel:"ads.coupang.com/cn",mail:"coupang_ads@coupang.com",mailLabel:"coupang_ads@coupang.com（官方广告咨询）",phone:"广告经理微信 Coupang_Ads；中国站 gs.coupang.cn；playhelp@coupang.com 是客服勿用",agency:"Nasmedia 为 Coupang Play 广告销售（第三方平台列示，是否独家待核实）；中国区代理未公开",short:"零售媒体，需已入驻卖家；无 App 安装目标，不适合短剧拉新",src:"https://gs.coupang.cn/?p=9601/"},
+{cat:"媒体·直投",region:"韩国/全球",name:"WEBTOON Advertising",site:"https://advertising.webtoon.com/en/home",siteLabel:"advertising.webtoon.com",mail:"",mailLabel:"未公开（官网 Contact Us 表单，含地区/预算/产品选项）",phone:"Global Offices 7 个；表单 https://advertising.webtoon.com/en/contact-us",agency:"cacaFly（台湾/东南亚代理，有 Viewer-Top 与 Branded Episode 产品资料）",short:"漫画读者与短剧受众高度重合，适合 IP 预热与种草，非效果买量",src:"https://advertising.webtoon.com/en/contact-us"}
+];
+const CARDCOLS=["name","region","rows","warn"];
+function renderCards(){
+  document.getElementById("cardGrid").innerHTML=CARDS.map(c=>{
+    const rows=c.rows.map(r=>`<div class="row"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("");
+    return `<div class="card"><h3>${esc(c.name)}</h3><div class="meta">${esc(c.region)} · 短剧 App 买量执行卡</div>${rows}${c.warn?`<div class="warn">${esc(c.warn)}</div>`:""}</div>`;
+  }).join("");
+}
+const MARKETS=[
+{k:"us",n:"欧美",w:1.0},{k:"jp",n:"日本",w:0.9},{k:"kr",n:"韩国",w:0.9},
+{k:"sea",n:"东南亚",w:0.7},{k:"in",n:"印度",w:0.6},{k:"latam",n:"拉美",w:0.7},{k:"mena",n:"中东",w:0.8}
+];
+let stateStage="test",stateModel="mixed",stateMk=new Set(["us","jp","kr","sea"]);
+function chipInit(id,init,cb){
+  document.getElementById(id).querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+    document.getElementById(id).querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");cb(b.dataset.v);renderSim();
+  }));
+}
+function renderSim(){
+  const total=Math.max(0,Number(document.getElementById("budget").value)||0);
+  const mk=[...stateMk].map(k=>MARKETS.find(m=>m.k===k)).filter(Boolean);
+  if(!mk.length){document.getElementById("alloc").innerHTML=`<div style="color:var(--muted)">请至少选择一个市场</div>`;document.getElementById("simNote").innerHTML="";document.getElementById("plan").innerHTML="";return}
+  const smallPct={test:0.15,scale:0.22,mature:0.30}[stateStage];
+  const modelAdj=stateModel==="iaa"?1.15:stateModel==="iap"?0.9:1;
+  const small=total*smallPct*modelAdj, big=total-small;
+  const wsum=mk.reduce((s,m)=>s+m.w,0);
+  let h=`<div class="alloc-row"><span class="lbl">全球大盘</span><div class="bar"><div class="fill g" style="width:${(big/total*100).toFixed(1)}%"></div></div><span class="val">$${Math.round(big).toLocaleString()}</span></div>`;
+  mk.forEach(m=>{
+    const amt=small*m.w/wsum;
+    h+=`<div class="alloc-row"><span class="lbl">${m.n}小媒体</span><div class="bar"><div class="fill" style="width:${(amt/total*100).toFixed(1)}%"></div></div><span class="val">$${Math.round(amt).toLocaleString()}</span></div>`;
+  });
+  document.getElementById("alloc").innerHTML=h;
+  const perPlatform=small/(mk.length*2.5);
+  document.getElementById("simNote").innerHTML=`
+    <b>小媒体占比 ${(small/total*100).toFixed(1)}%</b> · 阶段系数：${stateStage==="test"?"冷启动 15%":stateStage==="scale"?"放量 22%":"成熟 30%"}${stateModel!=="mixed"?` · 变现调整 ${modelAdj>1?"×1.15（IAA 需更广覆盖）":"×0.90（IAP 聚焦高价值人群）"}`:""}。权重按市场本地化难度与替代品丰富度设定（欧美 1.0 / 日韩 0.9 / 中东 0.8 / 拉美东南亚 0.7 / 印度 0.6），是经验值不是实测值。<br>
+    按每市场测 2–3 个平台折算，<b>单平台约 $${Math.round(perPlatform).toLocaleString()}/月</b>；行业建议单平台不低于 $1,500–3,000、跑满 <b>14–21 天</b>再判断。若折算值低于 $1,500，说明市场铺得太散，应减少市场数而非平摊。小媒体预算从大盘增量里出，不要削减已跑正的大盘计划。`;
+  const picks=[];
+  if(stateMk.has("jp"))picks.push("日本：SmartNews（自助）+ LY Ads（代理）；二次测 Gunosy/LUCRA");
+  if(stateMk.has("kr"))picks.push("韩国：Kakao Moment（首推）+ Naver；必须走认证代理");
+  if(stateMk.has("sea"))picks.push("东南亚：Zalo（越南）/ LINE TH（泰国）/ IDN+Vidio（印尼）/ ABS-CBN+GMA（菲律宾）");
+  if(stateMk.has("in"))picks.push("印度：ShareChat+Moj（自助）+ JioAds；按语言分别建活动");
+  if(stateMk.has("us"))picks.push("欧美：Pinterest + Snapchat（竖屏适配）+ MGID/Taboola 二选一");
+  if(stateMk.has("latam"))picks.push("拉美：UOL ADS（需巴西税号）；Globo 走代理做品牌位");
+  if(stateMk.has("mena"))picks.push("中东：Shahid/MBC 走代理，仅作品牌曝光");
+  document.getElementById("plan").innerHTML=`<h4>建议测试组合</h4><ol>${picks.map(p=>`<li>${esc(p)}</li>`).join("")}<li>所有小媒体用独立账户与独立像素，测试户与放量户分离，避免污染大盘算法</li></ol>`;
+}
+["fRegion","fAccess","fType","fFit"].forEach((id,i)=>fillSelect(id,["region","access","type","fit"][i]));
+["fRegion","fAccess","fType","fFit"].forEach(id=>document.getElementById(id).addEventListener("change",render));
+document.getElementById("fSearch").addEventListener("input",render);
+document.getElementById("reset").addEventListener("click",()=>{["fRegion","fAccess","fType","fFit"].forEach(id=>document.getElementById(id).value="");document.getElementById("fSearch").value="";render()});
+document.getElementById("export").addEventListener("click",exportCSV);
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll(".pane").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");document.getElementById("p-"+b.dataset.p).classList.add("on");
+}));
+renderCards();
+function cUniq(k){return [...new Set(CONTACTS.map(x=>x[k]).filter(Boolean))]}
+function cFill(id,k){const s=document.getElementById(id);cUniq(k).sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)})}
+function cRows(){
+  const c=document.getElementById("cCat").value,r=document.getElementById("cRegion").value,q=document.getElementById("cSearch").value.trim().toLowerCase();
+  return CONTACTS.filter(x=>(!c||x.cat===c)&&(!r||x.region===r)&&(!q||Object.values(x).some(v=>String(v).toLowerCase().includes(q))));
+}
+function cRender(){
+  const rows=cRows();
+  document.getElementById("cBody").innerHTML=rows.map(x=>{
+    const badge=x.cat.includes("代理")?"<span class='badge agency'>代理</span>":"<span class='badge direct'>官方</span>";
+    const sb=x.short?"<span class='badge short'>短剧</span>":"";
+    const link=(u,l)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l||u)}</a>`:`<span class="none">—</span>`;
+    return `<tr>
+      <td class="plat">${esc(x.name)}${badge}${sb}</td>
+      <td>${esc(x.cat)}</td><td>${esc(x.region)}</td>
+      <td>${link(x.site,x.siteLabel)}</td>
+      <td>${x.mail?esc(x.mail):`<span class="none">${esc(x.mailLabel||"未公开")}</span>`}</td>
+      <td>${esc(x.phone||"—")}</td>
+      <td>${esc(x.agency||"—")}</td>
+      <td>${esc(x.short||"—")}</td>
+      <td>${link(x.src,"来源 ↗")}</td>
+    </tr>`;
+  }).join("")||`<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px">无匹配结果</td></tr>`;
+  document.getElementById("cStat").textContent=`显示 ${rows.length} / ${CONTACTS.length} 条`;
+}
+function cExport(){
+  const rows=cRows();
+  const hdr=["名称","类别","区域","官网","邮箱","电话/表单","代理","短剧能力","来源"];
+  const keys=["name","cat","region","site","mail","phone","agency","short","src"];
+  const csv="\ufeff"+[hdr,...rows.map(r=>keys.map(k=>`"${String(r[k]||"").replace(/"/g,'""')}"`).join(","))].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="短剧出海联系方式与代投渠道.csv";a.click();URL.revokeObjectURL(a.href);
+}
+cFill("cCat","cat");cFill("cRegion","region");
+["cCat","cRegion"].forEach(id=>document.getElementById(id).addEventListener("change",cRender));
+document.getElementById("cSearch").addEventListener("input",cRender);
+document.getElementById("cReset").addEventListener("click",()=>{document.getElementById("cCat").value="";document.getElementById("cRegion").value="";document.getElementById("cSearch").value="";cRender()});
+document.getElementById("cExport").addEventListener("click",cExport);
+cRender();
+document.getElementById("mkChips").innerHTML=MARKETS.map(m=>`<button class="chip ${stateMk.has(m.k)?"on":""}" data-v="${m.k}">${m.n}</button>`).join("");
+document.getElementById("mkChips").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
+  const k=b.dataset.v;if(stateMk.has(k))stateMk.delete(k);else stateMk.add(k);
+  b.classList.toggle("on");renderSim();
+}));
+chipInit("stageChips","test",v=>{stateStage=v});
+chipInit("modelChips","mixed",v=>{stateModel=v});
+document.getElementById("budget").addEventListener("input",renderSim);
+renderSim();
+render();
+</script>
+</body>
+</html>
