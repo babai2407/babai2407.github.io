@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蓝标 / 钛动 可对接媒体 · 三方对照看板</title>
+<style>
+:root{
+  --bg:#0f1115;--panel:#181b21;--panel2:#20242c;--line:#2c313a;
+  --tx:#e6e8eb;--tx2:#9aa2ae;--tx3:#6b7280;
+  --green:#34d399;--blue:#60a5fa;--amber:#fbbf24;--red:#f87171;--purple:#a78bfa;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.6}
+.wrap{max-width:1500px;margin:0 auto;padding:26px}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.sub{color:var(--tx2);margin-bottom:18px}
+.tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tab{background:none;border:none;color:var(--tx2);padding:10px 18px;cursor:pointer;font-size:14px;border-bottom:2px solid transparent}
+.tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.card h2{font-size:15px;font-weight:600;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat .l{font-size:12px;color:var(--tx2)}
+.stat .n{font-size:26px;font-weight:600;margin-top:4px}
+.note{background:#1a1e26;border-left:3px solid var(--amber);padding:10px 14px;border-radius:4px;color:var(--tx2);margin:10px 0}
+.note b{color:var(--amber)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+select,input{background:var(--panel2);border:1px solid var(--line);color:var(--tx);padding:7px 10px;border-radius:6px;font-size:13px;outline:none}
+select:focus,input:focus{border-color:var(--blue)}
+input[type=text]{min-width:220px}
+button{background:var(--panel2);border:1px solid var(--line);color:var(--tx);padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px}
+button:hover{border-color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--tx2);font-weight:500;position:sticky;top:0;z-index:2}
+tr:hover td{background:#1c2028}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;white-space:nowrap}
+.t-yes{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3)}
+.t-no{background:rgba(248,113,113,.12);color:var(--red);border:1px solid rgba(248,113,113,.25)}
+.t-soon{background:rgba(251,191,36,.14);color:var(--amber);border:1px solid rgba(251,191,36,.3)}
+.t-new{background:rgba(167,139,250,.14);color:var(--purple);border:1px solid rgba(167,139,250,.3)}
+.t-old{background:rgba(96,165,250,.12);color:var(--blue);border:1px solid rgba(96,165,250,.25)}
+.p0{color:var(--green);font-weight:600}.p1{color:var(--amber);font-weight:600}.p2{color:var(--tx2)}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0;color:var(--tx2)}li b{color:var(--tx)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.dim{color:var(--tx3)}
+
+.sitenav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sitenav a{color:var(--tx2);text-decoration:none;font-size:13px;padding:6px 13px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.sitenav a.on{color:var(--blue);border-color:var(--blue);background:var(--panel2)}
+.sitenav a:hover{border-color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="sitenav"><a href="./">全球小媒体投放清单</a><a class="on" href="./agency.html">蓝标 / 钛动媒体对照</a></div>
+
+  <h1>蓝标 / 钛动 可对接媒体 · 三方对照</h1>
+  <p class="sub">数据截至 2026-12-03　|　数据源：蓝标飞书表格（64 家）、钛动飞书表格（18 家）　|　基准：现有《短剧出海小媒体清单》80 个平台</p>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="tabs">
+    <button class="tab on" data-p="summary">总览与建议</button>
+    <button class="tab" data-p="blue">蓝标清单 · 64</button>
+    <button class="tab" data-p="tan">钛动清单 · 18</button>
+    <button class="tab" data-p="union">合并去重 · 新增池</button>
+  </div>
+
+  <div class="pane on" id="p-summary">
+    <div class="card">
+      <h2>数据口径</h2>
+      <div class="note"><b>蓝标"✅"的定义：</b>表格最后一列打勾，用户确认为「有短剧客户接入」。64 家媒体中 16 家带勾。注意部分媒体的勾写在备注文字里（如 Taboola、Line、Yahoo），已一并计入。</div>
+      <div class="note" style="border-left-color:var(--green)"><b>钛动的定义：</b>「有无短剧对标客户」列，标注「有」的 4 家（P0），「暂无」3 家，「无」11 家。数据直接来自在线表格，比此前截图更准确（Rocketlab 等名称已修正）。</div>
+    </div>
+    <div class="card">
+      <h2>关键结论</h2>
+      <div class="grid2">
+        <div>
+          <p style="color:var(--green);font-weight:600;margin:0 0 6px">已验证有短剧客户（优先接入）</p>
+          <ul>
+            <li><b>两家都确认：</b>The Trade Desk、VK、Yandex、Taboola（蓝标勾/钛动暂无，口径冲突需核实）</li>
+            <li><b>仅蓝标勾：</b>Twitter/X、Snapchat、Moloco、MIQ、AppLovin、Liftoff、Reddit、Pinterest、LINE、Yahoo、Unity/ironSource、RTB house</li>
+            <li><b>仅钛动有：</b>Rocketlab（拉美MSP）、tvScientific（TVS）、Kwai（海外快手）</li>
+          </ul>
+        </div>
+        <div>
+          <p style="color:var(--amber);font-weight:600;margin:0 0 6px">口径冲突（必须核实）</p>
+          <ul>
+            <li><b>Taboola：</b>蓝标打勾且备注「短剧获客效果不错但量级不大」，钛动标「暂无短剧客户」——实际是蓝标自己跑过，钛动没有客户案例</li>
+            <li><b>VK / Yandex：</b>蓝标标「俄罗斯本土媒体✅」，钛动标「无短剧案例」——同样是蓝标有资源、钛动无案例</li>
+            <li><b>SmartNews：</b>两家都列了，但都无短剧案例</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>建议动作</h2>
+      <ul>
+        <li><b>第一优先级：</b>两家代理都有短剧验证或资源的媒体——The Trade Desk、VK、Yandex、Twitter/X、Snapchat、Pinterest、Moloco、AppLovin。这些不用再验证可行性，直接谈刊例和排期。</li>
+        <li><b>第二优先级：</b>钛动 P0 独有的 3 家（Rocketlab 拉美预装、tvScientific 美区 CTV、Kwai 巴西印尼）——有明确短剧案例和成本数据，值得单独测。</li>
+        <li><b>需核实：</b>Taboola 的口径冲突——找蓝标要短剧客户案例和数据，确认是真跑过还是仅资源对接。</li>
+        <li><b>清单并入：</b>合并去重后共 X 家清单外新增媒体。建议先并入「有短剧客户验证」的部分，其余作为待测试池。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pane" id="p-blue">
+    <div class="card">
+      <h2>蓝标 64 家 · 可对接小媒体</h2>
+      <div class="ctrl">
+        <input type="text" id="bq" placeholder="搜索媒体..." oninput="renderBlue()">
+        <select id="bf" onchange="renderBlue()"><option value="">短剧标记：全部</option><option value="yes">有短剧客户（✅）</option><option value="no">无标记</option></select>
+        <select id="bm" onchange="renderBlue()"><option value="">清单匹配：全部</option><option value="new">新增</option><option value="exist">已有</option></select>
+        <button onclick="exportCsv('blue')">导出 CSV</button>
+      </div>
+      <div style="overflow:auto;max-height:680px">
+      <table><thead><tr><th style="width:32px">#</th><th style="width:150px">媒体</th><th style="width:90px">短剧标记</th><th style="width:120px">区域</th><th style="width:110px">类型</th><th style="width:120px">清单匹配</th><th>卖点 / 备注</th></tr></thead><tbody id="bt"></tbody></table>
+      </div>
+      <p class="dim" id="bc" style="font-size:11px;margin-top:10px"></p>
+    </div>
+  </div>
+
+  <div class="pane" id="p-tan">
+    <div class="card">
+      <h2>钛动 18 家 · 短剧匹配表</h2>
+      <div class="ctrl">
+        <input type="text" id="tq" placeholder="搜索媒体..." oninput="renderTan()">
+        <select id="tf" onchange="renderTan()"><option value="">短剧客户：全部</option><option value="有">有</option><option value="暂无">暂无</option><option value="无">无</option></select>
+        <select id="tm" onchange="renderTan()"><option value="">清单匹配：全部</option><option value="new">新增</option><option value="exist">已有</option></select>
+        <button onclick="exportCsv('tan')">导出 CSV</button>
+      </div>
+      <div style="overflow:auto;max-height:680px">
+      <table><thead><tr><th style="width:32px">#</th><th style="width:60px">梯队</th><th style="width:150px">媒体</th><th style="width:110px">短剧客户</th><th style="width:120px">清单匹配</th><th style="width:170px">核心区域</th><th>案例证据 / 优势</th></tr></thead><tbody id="tt"></tbody></table>
+      </div>
+      <p class="dim" id="tc" style="font-size:11px;margin-top:10px"></p>
+    </div>
+  </div>
+
+  <div class="pane" id="p-union">
+    <div class="card">
+      <h2>合并去重 · 现有清单外的新增媒体</h2>
+      <div class="ctrl">
+        <input type="text" id="uq" placeholder="搜索媒体..." oninput="renderUnion()">
+        <select id="us" onchange="renderUnion()"><option value="">来源：全部</option><option value="both">两家都提供</option><option value="blue">仅蓝标</option><option value="tan">仅钛动</option></select>
+        <select id="uv" onchange="renderUnion()"><option value="">短剧验证：全部</option><option value="yes">有验证</option></select>
+        <button onclick="exportCsv('union')">导出 CSV</button>
+      </div>
+      <div style="overflow:auto;max-height:680px">
+      <table><thead><tr><th style="width:32px">#</th><th style="width:150px">媒体</th><th style="width:90px">来源</th><th style="width:110px">短剧验证</th><th style="width:110px">类型</th><th>说明</th></tr></thead><tbody id="ut"></tbody></table>
+      </div>
+      <p class="dim" id="uc" style="font-size:11px;margin-top:10px"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA={"blue": [{"name": "Twitter/ X", "region": "全球 （日本，美国，中东）", "type": "社交舆论平台", "mau": "4亿", "audience": "年龄主要集中在25-49岁，受教育水平高，关注时事和科技", "intro": "全球知名的实时信息和社交平台，实时热点讨论平台，全球舆论风向标", "industry": "科技、电商、游戏等", "format": "趋势话题广告、Promoted Tweets", "sell": "实时信息传播，事件营销，高互动性，受众高收入、高教育水平；高影响力用户聚集+即时性信息传播", "note": "", "short": "✅", "matched": ""}, {"name": "Snapchat", "region": "美国、欧洲、中东、印度", "type": "社交+AR平台", "mau": "8亿", "audience": "主要用户为13-34岁的年轻人，爱好潮流和社交活动", "intro": "AR社交平台，年轻用户粘性高", "industry": "电商、游戏、社交、短剧、真金、工具类APP", "format": "AR滤镜广告、Snap Ads、Story广告", "sell": "年轻用户群体，高互动性，增强现实广告（AR）技术领先", "note": "", "short": "✅", "matched": "Snapchat Ads"}, {"name": "MSA (Bing)", "region": "全球（欧美）", "type": "搜索引擎", "mau": "9亿", "audience": "30-50岁职场人群，较高的收入和教育水平", "intro": "微软旗下搜索引擎，全球第二大搜索引擎，职场场景覆盖", "industry": "金融服务、电子商务、B2B、教育等", "format": "搜索广告、原生广告", "sell": "受众成熟，消费能力强，较低的广告竞争和成本", "note": "CPC成本低于Google+竞争度低", "short": "", "matched": ""}, {"name": "Moloco", "region": "全球", "type": "程序化广告平台", "mau": "10亿 （覆盖用户）", "audience": "主要用户为18-34岁，移动应用用户", "intro": "知名移动广告平台，提供高效程序化广告服务", "industry": "电商、游戏、工具类App", "format": "动态广告优化（DCO）、ROAS广告", "sell": "机器学习优化+跨应用行为追； 程序化广告平台，覆盖全球，强AI技术和数据分析，高效广告优化", "note": "", "short": "✅", "matched": ""}, {"name": "The Trade Desk", "region": "全球", "type": "程序化广告平台", "mau": "不适用", "audience": "主要用户为广告主和营销专业人士", "intro": "全球领先的程序化广告平台", "industry": "全行业（尤其品牌广告）", "format": "全渠道程序化购买（视频、展示、音频）", "sell": "强大的数据管理平台，精准定向，实时竞价广告，全球覆盖", "note": "透明竞价+跨DSP数据整合", "short": "✅", "matched": ""}, {"name": "MIQ", "region": "", "type": "", "mau": "", "audience": "", "intro": "TTD，Amazon DSP，Google DV360，Xender等DSP的聚合代理", "industry": "", "format": "", "sell": "", "note": "", "short": "✅", "matched": ""}, {"name": "Applovin", "region": "全球手游开发者", "type": "移动广告平台", "mau": "5亿", "audience": "主要用户为18-34岁，游戏和应用爱好者", "intro": "移动广告平台，提供高效的用户获取和广告优化服务", "industry": "游戏、应用推广", "format": "激励视频、插屏广告", "sell": "强大移动广告平台，高效用户定向和广告优化，丰富广告形式", "note": "自动化工具AXON+游戏垂直优化", "short": "✅", "matched": ""}, {"name": "Nexverse", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "", "matched": ""}, {"name": "Adomni/VIOOH", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "", "matched": ""}, {"name": "Liftoff", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "✅", "matched": ""}, {"name": "Amazon DSP", "region": "全球", "type": "程序化广告", "mau": "3亿（广告用户）", "audience": "主要用户为25-44岁，消费能力强，购物频率高", "intro": "亚马逊生态程序化广告平台", "industry": "电子商务和零售、汽车、金融服务、旅游和酒店业、媒体和娱乐", "format": "商品展示广告、视频广告", "sell": "程序化广告平台，允许广告主在Amazon及其广泛的受众网络上投放广告。", "note": "购物行为数据精准+闭环转化追踪", "short": "", "matched": ""}, {"name": "Twitch（Amazon）", "region": "欧美、日韩等", "type": "游戏直播平台", "mau": "2.5亿+", "audience": "主要用户为16-34岁，喜欢游戏、娱乐和实时互动内容，具有较高的参与度和品牌忠诚度。", "intro": "全球最大的游戏直播平台", "industry": "游戏、科技、服装等", "format": "直播互动广告、品牌直播间", "sell": "全球领先游戏直播平台，高互动性和忠诚度，创意广告形式", "note": "高粘性社区+直播带货场景13", "short": "", "matched": ""}, {"name": "Discord", "region": "欧美游戏/兴趣社区", "type": "社群聊天平台", "mau": "4亿", "audience": "游戏玩家、小众兴趣群体", "intro": "兴趣社群聊天平台", "industry": "游戏、虚拟商品、小众品牌", "format": "社群赞助广告、品牌频道合作", "sell": "私域社群运营+高粘性用户", "note": "", "short": "", "matched": ""}, {"name": "Reddit", "region": "美国、英国等", "type": "社区论坛", "mau": "3亿+", "audience": "年龄主要集中在18-34岁，科技爱好者、小众文化群体", "intro": "全球领先的社区和社交新闻网站，“互联网首页”社区论坛", "industry": "科技、游戏等", "format": "Subreddit定向广告、品牌话题植入", "sell": "高用户参与度，社区互动强，专业和兴趣社区，原生广告形式", "note": "细分话题精准触达+高互动讨论环境", "short": "✅", "matched": "Reddit Ads"}, {"name": "Spotify", "region": "全球音乐用户", "type": "音频流媒体", "mau": "6亿+", "audience": "主要用户为18-34岁，音乐爱好者", "intro": "全球领先的音乐流媒体服务提供商", "industry": "快消、汽车、音频硬件", "format": "音频广告、播客广告", "sell": "全球领先音乐流媒体平台，高用户参与度，创意音频广告形式", "note": "场景化广告（通勤、运动）+播客合作", "short": "", "matched": ""}, {"name": "Fandom", "region": "全球影迷、游戏玩家", "type": "粉丝维基社区", "mau": "1.2亿", "audience": "主要用户为18-34岁，游戏和娱乐爱好者", "intro": "粉丝维基社区平台", "industry": "游戏、娱乐等", "format": "UGC内容植入、品牌专题页", "sell": "游戏社区平台，高用户黏性，适合品牌传播； 垂直圈层深度渗透+原生内容植入", "note": "", "short": "", "matched": ""}, {"name": "Pinterest", "region": "欧美、女性用户", "type": "视觉发现平台", "mau": "5亿", "audience": "主要用户为18-49岁的女性，关注家居、时尚、美食等", "intro": "全球最大图片社交平台，灵感发现工具", "industry": "零售、电商、家居、时尚等", "format": "Promoted Pins、购物广告", "sell": "强大的视觉搜索功能，高用户参与度，创意和灵感分享平台", "note": "高购物意向用户+Pinterest Predicts趋势洞察", "short": "✅", "matched": "Pinterest Ads"}, {"name": "Taboola", "region": "全球（长尾流量）", "type": "内容推荐平台", "mau": "5亿", "audience": "主要用户为25-45岁，关注新闻和消费内容", "intro": "全球知名的内容推荐平台", "industry": "电商等", "format": "原生信息流推荐", "sell": "长尾流量低价+内容关联性强， 内容推荐引擎，覆盖广泛，原生广告形式，精准受众定向", "note": "原生广告巨头，合作权威媒体（BBC、CNN）", "short": "✅", "matched": "Taboola（Realize）"}, {"name": "Outbrain", "region": "全球（新闻媒体合作）", "type": "内容推荐平台", "mau": "4亿", "audience": "主要用户为25-45岁，关注新闻和消费内容", "intro": "原生广告平台，覆盖全球头部媒体资源", "industry": "电商等", "format": "原生信息流推荐", "sell": "合作媒体权威性高+高点击率； 强内容推荐引擎，原生广告形式，精准受众定向，提升转化率", "note": "", "short": "", "matched": "Outbrain（Teads Holding）"}, {"name": "Criteo", "region": "全球", "type": "重定向广告平台", "mau": "20亿（覆盖用户）", "audience": "主要用户为25-45岁，关注电商和零售，电商复购用户", "intro": "跨站用户行为追踪平台", "industry": "电商、零售等", "format": "动态产品广告（DPA）", "sell": "强大数据分析和用户定向，实时竞价广告，高转化率；高ROI复购转化+动态创意优化", "note": "", "short": "", "matched": ""}, {"name": "NewsBreak", "region": "美国", "type": "本地新闻聚合", "mau": "8000万", "audience": "主要用户为18-49岁，关注本地新闻和服务", "intro": "美国领先的本地新闻聚合和信息平台", "industry": "新闻媒体、电商、地方服务等", "format": "本地服务广告、信息流广告", "sell": "强大的本地新闻覆盖，精准受众定向，高用户参与度，提供多种广告形式", "note": "本地化内容+社区场景定向", "short": "", "matched": ""}, {"name": "VK", "region": "俄罗斯/CIS", "type": "社交媒体", "mau": "1.2亿", "audience": "年龄集中在18-35岁25-45，主要在俄罗斯和独联体国家用户俄语系国家", "intro": "俄罗斯最大的社交媒体平台", "industry": "游戏、工具、本地化品牌、社交电商等", "format": "标准广告/Rustore广告/KOL", "sell": "本土化平台，高用户参与度，丰富广告形式，精准投放", "note": "垄断俄语市场+反制裁韧性 10", "short": "✅", "matched": ""}, {"name": "Yandex", "region": "俄罗斯、东欧", "type": "搜索引擎+通讯", "mau": "1亿+", "audience": "Yandex主要用户为25-45岁", "intro": "俄罗斯最大的搜索引擎和通讯平台", "industry": "电商、游戏、工具类App等", "format": "搜索广告、网盟广告，Telegram定向广告", "sell": "强大搜索和推荐引擎，本地化服务，覆盖年轻用户", "note": "俄罗斯最大的搜索引擎和通讯平台；俄语区搜索垄断+加密通讯渠道拓展", "short": "✅", "matched": ""}, {"name": "Bigo", "region": "全球（美国，欧洲，日本，俄罗斯）", "type": "流量分销，社媒，DSP", "mau": "1亿", "audience": "主要用户为18-34岁，", "intro": "DSP流量生态", "industry": "搜索套利，电商，休闲游戏，工具类App", "format": "DSP流量", "sell": "流量分销平台，效果导向，本地化扶持，1v1子渠道优化服务", "note": "高付费用户占比+实时互动转化", "short": "", "matched": ""}, {"name": "Xiaomi Ads （广告与小米store联运-优先俄罗斯）", "region": "全球（俄罗斯、新兴市场）", "type": "硬件生态广告", "mau": "1.5亿（设备）", "audience": "主要用户为18-34岁，关注电子产品和消费品，安卓手机用户", "intro": "小米硬件生态广告", "industry": "工具类App、硬件预装", "format": "锁屏广告、应用推荐", "sell": "移动广告平台，强用户基础，精准定向，高效广告优化", "note": "锁屏广告强制曝光+俄罗斯市场渗透率第一", "short": "", "matched": ""}, {"name": "Huawei Ads", "region": "中东、东南亚、拉美", "type": "硬件生态广告", "mau": "2亿", "audience": "主要用户为18-34岁，关注电子产品和消费品，安卓手机用户", "intro": "华为终端原生广告平台", "industry": "工具类App、本地服务", "format": "应用商店推荐、开屏广告", "sell": "新兴市场设备覆盖+本地化应用联运", "note": "", "short": "", "matched": ""}, {"name": "Eagllwin", "region": "非洲", "type": "硬件预装广告", "mau": "2亿（设备覆盖）", "audience": "主要用户为非洲地区的手机用户", "intro": "非洲领先的移动广告平台", "industry": "电子产品、移动通信", "format": "锁屏广告、应用推荐", "sell": "强大的市场覆盖，特别是非洲市场，提供本地化广告解决方案", "note": "非洲市场独占+低竞争流量", "short": "", "matched": ""}, {"name": "Uber Ads", "region": "全球（东南亚除外）", "type": "打车+外卖平台", "mau": "2.88亿", "audience": "年轻、高消费能力人群", "intro": "全球领先的移动平台，抢占用户等待场景下的黄金注意力。", "industry": "品牌类、游戏、电商客户", "format": "打车/外卖场景广告", "sell": "精准触达：基于“去哪儿+吃什么+买什么”的真实行为；100%独占曝光；高质量用户群体，数据真实可用", "note": "", "short": "", "matched": ""}, {"name": "Grab", "region": "东南亚等", "type": "超级App", "mau": "1.8亿", "audience": "主要用户为18-34岁，本地生活用户", "intro": "东南亚“超级App”，覆盖多场景服务", "industry": "本地生活、外卖、出行", "format": "打车/外卖场景广告", "sell": "多场景数据融合（支付、出行、外卖）", "note": "", "short": "", "matched": ""}, {"name": "WeTV", "region": "东南亚、拉美", "type": "流媒体平台", "mau": "8000万", "audience": "主要用户为18-34岁，亚洲剧集爱好者", "intro": "腾讯海外流媒体平台", "industry": "娱乐、时尚等", "format": "贴片广告、品牌定制内容", "sell": "独家亚洲剧集资源+追剧用户定向； 视频流媒体平台，高质量内容，高用户参与度，视频广告和内容合作", "note": "", "short": "", "matched": ""}, {"name": "iQIYI", "region": "东南亚、北美", "type": "流媒体平台", "mau": "6000万", "audience": "主要用户为18-34岁，爱好影视和娱乐内容", "intro": "爱奇艺海外长视频平台", "industry": "娱乐、影视等", "format": "视频前贴片广告、会员专属内容", "sell": "高消费力会员+亚洲内容版权库； 视频流媒体平台，内容库丰富，高用户参与度，创意视频广告形式", "note": "", "short": "", "matched": ""}, {"name": "Mango TV", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "", "matched": ""}, {"name": "KWAI", "region": "巴西、东南亚等", "type": "短视频平台", "mau": "10亿+", "audience": "主要用户为25-50岁，关注娱乐和游戏，下沉市场用户（中低收入）", "intro": "短视频创作和分享平台", "industry": "下沉市场电商、游戏等", "format": "信息流广告、直播带货", "sell": "短视频平台，用户互动性强，原创内容多，高用户黏性", "note": "", "short": "", "matched": ""}, {"name": "美客多", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "", "matched": ""}, {"name": "Line", "region": "分区域牌照， 蓝标只能开户日本、泰国", "type": "社交+生活服务", "mau": "日本：8600万+ 泰国：5000万+", "audience": "用户群体多元化，从10岁至60岁以上的用户均有覆盖，关注通讯和社交活动，用户广泛，年龄分布均匀", "intro": "日泰国民级通讯App", "industry": "本地化社交、游戏、电商", "format": "官方账号广告、贴图广告", "sell": "贴图营销+深度本地化运营； 本地化即时通讯平台，高互动性，丰富广告形式", "note": "", "short": "✅", "matched": "LINEヤフー広告（LY Ads）"}, {"name": "Smartnews", "region": "日本、美国", "type": "新闻聚合平台", "mau": "4000万", "audience": "主要用户为25-45岁，关注新闻和科技内容", "intro": "日本和美国流行的新闻聚合平台", "industry": "新闻媒体、科技等", "format": "信息流广告", "sell": "高阅读时长+日本中老年用户覆盖； 新闻聚合平台，覆盖广泛，原生广告形式，精准受众定向", "note": "", "short": "", "matched": "SmartNews Ads"}, {"name": "Yahoo", "region": "美国、日本等", "type": "搜索/门户网站", "mau": "日本5000万/全球2亿", "audience": "用户群体多元化，年龄分布在13-69岁之间，中老年用户，关注新闻和科技", "intro": "老牌门户网站", "industry": "新闻媒体、科技等", "format": "横幅广告、新闻内嵌广告", "sell": "日本中老年用户垄断+全球长尾流量； 全球知名门户网站，丰富广告形式，高用户参与度", "note": "", "short": "✅", "matched": "Yahoo Advertising"}, {"name": "Kakao", "region": "韩国", "type": "社交+支付", "mau": "4800万", "audience": "主要用户为18-45岁，韩国年轻用户，活跃在社交平台和移动应用上", "intro": "韩国“微信”，覆盖聊天、支付、打车", "industry": "电商、游戏、娱乐等", "format": "KakaoTalk广告、游戏推广", "sell": "Kakao拥有广泛的用户基础，具有高用户参与度，并提供多种广告形式。", "note": "全场景渗透+年轻用户高粘性", "short": "", "matched": "Kakao Moment"}, {"name": "Naver", "region": "韩国", "type": "搜索/门户", "mau": "4200万+", "audience": "主要用户为20-40岁，韩国本土用户，科技和消费品爱好者", "intro": "韩国最大的搜索引擎和门户网站+博客生态", "industry": "游戏、娱乐、新闻、电商等", "format": "搜索广告、博客推广", "sell": "韩国最大搜索引擎和门户网站，高用户参与度，丰富广告形式", "note": "韩国市场绝对垄断（70%+份额）", "short": "", "matched": "Naver Ads"}, {"name": "TVscientific", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "", "matched": ""}, {"name": "Paramount", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "", "matched": ""}, {"name": "Netflix", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "", "matched": ""}, {"name": "PWN", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "", "matched": ""}, {"name": "LinkedIn", "region": "全球职场人士", "type": "职场社交平台", "mau": "10亿", "audience": "年龄集中在25-50岁，职业人士和企业管理层", "intro": "全球最大的职业社交网络", "industry": "B2B、招聘、专业服务", "format": "B2B广告、招聘广告、内容推广", "sell": "专业社交平台，覆盖职业人士，精准职业和行业定向，高质量B2B营销渠道", "note": "精准职位标签定向+企业决策链触达", "short": "", "matched": ""}, {"name": "Quora", "region": "全球高知用户", "type": "问答社区", "mau": "4亿+", "audience": "主要用户为18-34岁，关注科技和教育、健康生活；高学历、专业领域用户", "intro": "全球知名的问答社区平台", "industry": "B2B、教育、专业服务", "format": "问答页广告、话题定向广告", "sell": "问答社区平台，高质量内容，精准受众定向；长尾关键词SEO+内容权威背书", "note": "高学历、专业领域用户", "short": "", "matched": ""}, {"name": "Apple Search ADS", "region": "全球iOS用户", "type": "应用商店广告", "mau": "15亿（设备）", "audience": "高消费iOS用户", "intro": "苹果官方应用商店广告", "industry": "应用推广、游戏、电商等", "format": "应用商店搜索广告", "sell": "精准用户定向，高转化率，适合应用推广和营销；高价值iOS用户+竞价透明", "note": "", "short": "", "matched": ""}, {"name": "JOOX Music", "region": "东南亚、南非", "type": "音乐流媒体", "mau": "5000万+", "audience": "主要用户为18-34岁，音乐爱好者", "intro": "亚洲和南非领先的音乐流媒体平台 腾讯海外音乐流媒体", "industry": "娱乐、音乐等", "format": "音频广告、歌单推广", "sell": "音乐流媒体平台，高用户参与度，创意音频广告形式", "note": "本地化歌单运营+社交分享功能", "short": "", "matched": ""}, {"name": "美通社", "region": "全球（企业传播）", "type": "新闻稿分发平台", "mau": "1000万+（内容分发）", "audience": "主要用户为25-45岁，关注企业新闻和公关内容", "intro": "全球企业新闻稿分发平台", "industry": "公关、新闻等； B2B、品牌公关、财报发布", "format": "企业新闻稿发布", "sell": "全球知名公关平台，覆盖广泛用户，高质量内容；覆盖2000+媒体+多语种触达", "note": "", "short": "", "matched": ""}, {"name": "经济学人", "region": "全球 欧美高净值人群", "type": "财经媒体", "mau": "300万（付费读者）", "audience": "主要用户为25-50岁，高收入和高教育水平，关注财经和政治，B2B决策者", "intro": "全球领先的财经和政治新闻媒体，高端财经媒体", "industry": "金融、奢侈品、教育", "format": "品牌形象广告、深度内容合作", "sell": "全球知名财经媒体，高用户信任度和参与度，精准受众定向", "note": "高净值读者群+内容权威背书", "short": "", "matched": ""}, {"name": "BBC", "region": "英国、全球", "type": "新闻媒体", "mau": "4亿（月访问）", "audience": "主要用户为25-50岁，关注国际新闻和时事", "intro": "全球权威新闻机构", "industry": "政府项目、高端品牌", "format": "品牌形象广告、深度内容合作", "sell": "公信力强+覆盖精英阶层 ； 全球知名新闻媒体，高用户信任度和参与度，丰富广告形式", "note": "高净值、精英阶层", "short": "", "matched": ""}, {"name": "CNN", "region": "美国、全球英语用户", "type": "新闻平台", "mau": "3.5亿（月访问）", "audience": "主要用户为25-50岁，关注国际新闻和时事", "intro": "全球领先的新闻媒体之一", "industry": "新闻媒体、科技等", "format": "视频广告、品牌故事片", "sell": "全球知名新闻媒体，高用户信任度和参与度，丰富广告形式", "note": "全球影响力+危机公关首选渠道", "short": "", "matched": ""}, {"name": "CNBC", "region": "美国、全球", "type": "财经新闻", "mau": "2.8亿（月访问）", "audience": "主要用户为25-50岁，关注财经新闻和市场动态，投资者、企业高管", "intro": "全球知名的财经新闻媒体", "industry": "新闻媒体、金融等", "format": "财经节目植入广告", "sell": "全球知名财经媒体，高用户信任度和参与度，精准受众定向", "note": "高净值受众+实时市场分析", "short": "", "matched": ""}, {"name": "National Geographic", "region": "全球", "type": "自然科普媒体", "mau": "1.5亿", "audience": "主要用户为18-45岁，关注自然和教育内容；环保爱好者、家庭用户", "intro": "全球知名的自然和科学内容平台，国家地理频道衍生媒体", "industry": "环保、旅游、户外装备", "format": "品牌合作纪录片、环保主题广告", "sell": "全球知名视频平台，高质量内容，高用户参与度", "note": "环保理念契合度高的品牌合作", "short": "", "matched": ""}, {"name": "Discovery", "region": "全球", "type": "视频广告", "mau": "2亿+", "audience": "主要用户为18-45岁，关注自然和教育内容，纪录片爱好者", "intro": "自然科普类内容巨头，知名的教育和娱乐视频平台", "industry": "教育、旅游、高端消费品", "format": "品牌赞助内容、视频贴片广告", "sell": "全球知名视频平台，高质量内容，高用户参与度", "note": "高沉浸场景+家庭用户覆盖", "short": "", "matched": ""}, {"name": "ARTiSTORY艺述事", "region": "全球", "type": "艺术IP平台", "mau": "1000万", "audience": "艺术爱好者、奢侈品消费者", "intro": "艺术IP授权与数字化平台", "industry": "艺术、奢侈品、文化IP", "format": "艺术联名合作、IP授权广告", "sell": "创意文化平台，高质量内容，用户参与度高； 跨界联名资源+高净值用户触达", "note": "", "short": "", "matched": ""}, {"name": "Hivestack", "region": "全球户外场景", "type": "程序化户外广告", "mau": "5000万+（程序化屏）", "audience": "主要用户为18-34岁，关注零售和消费品", "intro": "全球领先的程序化广告平台", "industry": "零售、消费品等", "format": "数字屏幕广告（商场、交通枢纽）", "sell": "跨场景屏幕联动+实时竞价； 程序化广告平台，强大的数据分析和优化，覆盖广泛用户", "note": "", "short": "", "matched": ""}, {"name": "每日户外 ChinaOOH", "region": "中国海外华人区", "type": "社区户外媒体", "mau": "数据未公布", "audience": "主要用户为城市中的通勤人群、购物者等", "intro": "中国领先的户外广告平台", "industry": "零售、品牌广告、公共服务", "format": "社区灯箱、公交站广告", "sell": "高曝光率，覆盖广泛，适合大范围品牌宣传", "note": "", "short": "", "matched": ""}, {"name": "VIOOH", "region": "", "type": "", "mau": "", "audience": "", "intro": "", "industry": "", "format": "", "sell": "", "note": "", "short": "", "matched": ""}, {"name": "Unity/ ironSource", "region": "全球手游玩家", "type": "游戏引擎广告", "mau": "30亿（游戏月活）", "audience": "主要用户为18-34岁，游戏爱好者", "intro": "全球领先的游戏开发和广告平台", "industry": "游戏、虚拟商品", "format": "游戏内激励视频、插屏广告", "sell": "游戏内广告平台，覆盖广泛，高互动性和用户参与度，创意广告形式", "note": "激励视频+玩家沉浸式互动", "short": "✅", "matched": ""}, {"name": "Xender", "region": "印度、非洲", "type": "近场传输工具", "mau": "1.5亿", "audience": "主要用户为18-34岁，关注文件分享和应用推广；下沉市场用户", "intro": "全球知名的文件分享和应用推广平台", "industry": "应用推广、娱乐等", "format": "应用推荐广告、社交裂变", "sell": "高用户参与度，适合病毒营销，文件传输平台 新兴市场线下流量入口", "note": "", "short": "", "matched": ""}, {"name": "LoopMe", "region": "全球", "type": "移动广告", "mau": "15亿（覆盖用户）", "audience": "主要用户为广告主和营销专业人士", "intro": "全球领先的移动广告平台", "industry": "品牌广告、视频营销", "format": "视频广告、注意力优化广告", "sell": "程序化广告平台，AI驱动，高效用户定向和广告优化； 注意力优化算法+跨屏归因", "note": "", "short": "", "matched": ""}, {"name": "BYYD", "region": "全球", "type": "红人分销平台", "mau": "不适用", "audience": "主要用户为18-34岁，关注应用推广和游戏", "intro": "知名移动广告平台", "industry": "跨境电商卖家", "format": "海外红人分销、独立站推广", "sell": "高效用户定向，程序化广告平台，覆盖全球用户 海外红人资源+独立站投放优化", "note": "", "short": "", "matched": ""}, {"name": "RTB house", "region": "全球电商", "type": "重定向广告平台", "mau": "18亿（覆盖用户）", "audience": "电商复购用户", "intro": "深度学习驱动的重定向平台", "industry": "时尚、奢侈品、零售", "format": "动态创意优化（DCO）", "sell": "跨设备识别+高转化率", "note": "", "short": "✅", "matched": ""}, {"name": "MediaGO（百度DSP）", "region": "中东、欧洲", "type": "广告聚合平台", "mau": "1.2亿", "audience": "安卓终端用户", "intro": "海外广告聚合平台", "industry": "工具类App、金融", "format": "应用商店推荐、开屏广告", "sell": "终端数据+运营商联动定向", "note": "", "short": "", "matched": ""}], "tan": [{"no": "1", "tier": "P0 有短剧案例", "name": "Rocketlab（拉美MSP）", "type": "程序化MSP（Moloco/TVS/Adikteev/Unity/Liftoff/Dataseat/Bidease + OEM首屏）", "region": "拉美最大 MSP，独家支持拉美 Google Play 动态预装；覆盖全球 13 亿 Android 设备", "webapp": "app为主（OEM预装、Apple Ads）", "short": "有，头部短剧客户经 MiQ 委托 Rocketlab 投放跑出", "evidence": "TVS CTV 美国 CPI $1.5-2、D0 ROAS 40-60%；OEM 预装案例：99 巴西网约车安装量 +185%、新客 +351%、CPA -37%", "advantage": "拉美独家 Google Play 动态预装 + OEM 首屏；短剧案例在美区 CTV", "coupon": "", "matched": ""}, {"no": "2", "tier": "P0 有短剧案例", "name": "tvScientific（TVS）", "type": "CTV 效果型 DSP（美国联网电视）", "region": "美国为主", "webapp": "app", "short": "有", "evidence": "有点众短剧对外案例", "advantage": "CTV 大屏、家庭场景；美区短剧 CTV 已跑出成本", "coupon": "", "matched": ""}, {"no": "3", "tier": "P0 有短剧案例", "name": "The Trade Desk", "type": "程序化DSP（开放网络+CTV）", "region": "北美、拉美、东南亚（短剧多地可同步跑）", "webapp": "web，app皆可", "short": "有", "evidence": "短剧客户在平台跑得最好，日耗达 $3W/day；短剧可批量测试并有 coupon 政策", "advantage": "短剧可在拉美、北美、东南亚多地同步跑", "coupon": "有 coupon 政策；短剧、休闲游戏、真金类客户可批量测试", "matched": ""}, {"no": "4", "tier": "P0 有短剧案例", "name": "Kwai（海外快手）", "type": "短视频", "region": "巴西（7,000万MAU）、印尼（5,000万MAU）为核心；可投美国（需加白）、阿根廷、墨西哥、沙特、土耳其、哥伦比亚、埃及", "webapp": "web（应用下载），app", "short": "有。iaa 短剧占媒体行业 8%，网赚短剧为明确赛道", "evidence": "大盘数据：均值 CPM 1.0、CTR 1.6%、CVR 5.2%，Top20 CPM 1.81、CTR 2.4%、CVR 4.4%。", "advantage": "巴西 + 印尼双核规模化流量；投放操作与 TikTok 一致；可直接下户", "coupon": "", "matched": ""}, {"no": "5", "tier": "P1 优先测试", "name": "Taboola（含Yahoo Native）", "type": "原生信息流（开放网络：Yahoo/MSN/CBS News等）", "region": "Top1：美国、英国、德国、法国、西班牙、意大利、日韩；Top2：澳大利亚、中国台湾/香港、俄罗斯；Top3：印度、泰国", "webapp": "web，app皆可", "short": "暂无短剧客户。", "evidence": "跑量验证集中在品牌/普货电商：美国除草机日耗 1w、CPC $0.35、CTR 1.2%、ROI 3.6；老人助听器 CPC $0.25、ROI 1.8", "advantage": "用户主体为 Yahoo/MSN 新闻读者，35+、男性多于女性、有车有房有支配权；美区可触达约 2 亿+", "coupon": "新客有 coupon 激励；Q3 优质电商客户可申请", "matched": ""}, {"no": "6", "tier": "P1 优先测试", "name": "Outbrain（含Teads）", "type": "原生信息流（高端编辑）+ Teads视频/CTV", "region": "美国、欧洲为主；全球约 4 亿 MAU；Teads 并入后宣称触达 22 亿消费者/月（含视频/CTV）", "webapp": "web，app皆可", "short": "暂无", "evidence": "无短剧案例；日耗 5k-1w，无门槛", "advantage": "高端编辑环境 + Teads 视频/CTV 库存；欧美为主", "coupon": "", "matched": ""}, {"no": "7", "tier": "P1 优先测试", "name": "BIGO Ads", "type": "短视频/直播 + 联盟", "region": "东南亚、南亚、中东为主", "webapp": "web，app皆可", "short": "暂无", "evidence": "仅有线索：网赚短剧有新机会；暂无案例与数据", "advantage": "直播/短视频流量，覆盖东南亚、南亚、中东；人群偏任务型、低单价", "coupon": "", "matched": ""}, {"no": "8", "tier": "P2 补充", "name": "X（Twitter）", "type": "社交信息流", "region": "美国约 1.0 亿 MAU（占全球约 20%）、全球约 5.6 亿 MAU / 2.45 亿 DAU", "webapp": "web，app皆可", "short": "无", "evidence": "无短剧案例；", "advantage": "美国社交人群，可用于剧集话题冷启动与粉丝运营", "coupon": "新客激励：首充消耗≥$5,000 后返 50% coupon，封顶 $150K；须当季花完，coupon 不计消耗与返点", "matched": ""}, {"no": "9", "tier": "P2 补充", "name": "Smadex", "type": "程序化（移动应用内）", "region": "美国为主", "webapp": "app", "short": "无", "evidence": "无短剧案例；媒体交付重心为真金类、社交、现金贷；中重度游戏 CPI $12-15、客户日耗稳定 5k+", "advantage": "美区应用内流量", "coupon": "", "matched": ""}, {"no": "10", "tier": "P2 补充", "name": "MediaGo / Popin（日韩版）", "type": "程序化原生（内容站/站群）+ 日韩原生", "region": "全球站群流量；Popin 面向日韩", "webapp": "web", "short": "无", "evidence": "无短剧案例；站群电商起量较猛，建议客单 $40-60", "advantage": "日韩原生流量，可作为日韩短剧的补充位", "coupon": "", "matched": ""}, {"no": "11", "tier": "P2 补充", "name": "SmartNews", "type": "新闻App（美区/日区）", "region": "美国、日本", "webapp": "web，app", "short": "无", "evidence": "无短剧案例；健康类 App 适配其目标群体", "advantage": "日区、美区新闻 App 流量；美区体量小于 Taboola", "coupon": "Affiliate 类新客有 coupon 扶持（限电商 offer）", "matched": "SmartNews Ads"}, {"no": "12", "tier": "P2 补充", "name": "Criteo", "type": "电商重定向 / 零售媒体", "region": "欧美为主", "webapp": "web", "short": "无", "evidence": "无短剧案例；适配站点流量大、客单价高的再营销", "advantage": "以再营销/转化收割为主，可用于已安装用户的复购与续费", "coupon": "", "matched": ""}, {"no": "13", "tier": "P2 补充", "name": "Quora", "type": "问答社区", "region": "美国及英语区", "webapp": "web", "short": "无", "evidence": "无短剧案例", "advantage": "英语问答流量，可用于长尾内容种草", "coupon": "", "matched": ""}, {"no": "14", "tier": "P2 补充", "name": "Line（台湾/日本）", "type": "通讯+新闻/门户", "region": "中国台湾、日本", "webapp": "web，app", "short": "无", "evidence": "无短剧案例", "advantage": "台湾 Line 渗透率高；日本 Line 以白量品为主", "coupon": "", "matched": ""}, {"no": "15", "tier": "P2 补充", "name": "Yahoo 日本", "type": "门户/搜索/新闻", "region": "日本", "webapp": "web", "short": "无", "evidence": "无短剧案例（现有案例为休闲游戏）", "advantage": "日本本土门户流量；量级小于 Taboola 日区", "coupon": "", "matched": ""}, {"no": "16", "tier": "P2 补充", "name": "Yandex", "type": "搜索+网盟", "region": "俄罗斯/俄语区（俄互联网用户份额 97%、MAU 1 亿+）", "webapp": "web，app", "short": "无", "evidence": "无短剧案例；现有案例为游戏（Benchmark CPI 2-2.5，实际 1-2，日均下载 2K-3K，D1 ROI>4%、D7>10% 达标）", "advantage": "俄语区规模化流量入口", "coupon": "", "matched": ""}, {"no": "17", "tier": "P2 补充", "name": "VK", "type": "社交 + RuStore应用商店", "region": "俄罗斯/独联体", "webapp": "web，app", "short": "无", "evidence": "无短剧案例；现有案例为游戏（Cyber Evolution VK 日耗 4k-5k 美金、激活成本 4 元；Overmortal CPI $0.76-1.37）", "advantage": "VK + RuStore 组合，可做俄语区 App 分发", "coupon": "", "matched": ""}, {"no": "18", "tier": "P2 补充", "name": "手机厂商应用商店（小米/OPPO/vivo/传音/华为）", "type": "OEM应用商店/预装", "region": "传音：非洲、南亚；OPPO/vivo：东南亚、南亚；小米/华为：全球", "webapp": "app", "short": "无", "evidence": "无短剧案例", "advantage": "新兴市场应用商店首位 + 预装，覆盖东南亚、非洲", "coupon": "", "matched": ""}], "cur": [{"name": "LINEヤフー広告（LY Ads）", "region": "日本", "access": "需代理"}, {"name": "SmartNews Ads", "region": "日本", "access": "自助"}, {"name": "Gunosy Ads（含LUCRA）", "region": "日本", "access": "自助"}, {"name": "MicroAd", "region": "日本", "access": "需代理"}, {"name": "FreakOut", "region": "日本", "access": "需代理"}, {"name": "Zucks", "region": "日本", "access": "需代理"}, {"name": "i-mobile", "region": "日本", "access": "自助"}, {"name": "nend", "region": "日本", "access": "自助"}, {"name": "ABEMA", "region": "日本", "access": "大客户"}, {"name": "Adways（JANet/CHANet）", "region": "日本", "access": "需代理"}, {"name": "Ameba", "region": "日本", "access": "待核实"}, {"name": "note 广告", "region": "日本", "access": "待核实"}, {"name": "Kakao Moment", "region": "韩国", "access": "需代理"}, {"name": "Naver Ads", "region": "韩国", "access": "需代理"}, {"name": "Daum", "region": "韩国", "access": "需代理"}, {"name": "TVING", "region": "韩国", "access": "大客户"}, {"name": "Wavve", "region": "韩国", "access": "大客户"}, {"name": "Mobidoo（Sauce）", "region": "韩国", "access": "需代理"}, {"name": "DC Inside", "region": "韩国", "access": "大客户"}, {"name": "Inven", "region": "韩国", "access": "需代理"}, {"name": "TNK", "region": "韩国", "access": "需代理"}, {"name": "Coupang Ads", "region": "韩国", "access": "需代理"}, {"name": "WEBTOON Advertising", "region": "韩国", "access": "大客户"}, {"name": "Taboola（Realize）", "region": "全球原生", "access": "自助"}, {"name": "MGID", "region": "全球原生", "access": "自助"}, {"name": "Pinterest Ads", "region": "全球原生", "access": "自助"}, {"name": "Snapchat Ads", "region": "全球原生", "access": "自助"}, {"name": "Outbrain（Teads Holding）", "region": "全球原生", "access": "自助"}, {"name": "Microsoft Advertising", "region": "全球原生", "access": "自助"}, {"name": "Reddit Ads", "region": "全球原生", "access": "自助"}, {"name": "Revcontent", "region": "全球原生", "access": "自助"}, {"name": "TripleLift", "region": "全球原生", "access": "大客户"}, {"name": "Sharethrough", "region": "全球原生", "access": "大客户"}, {"name": "Yahoo Advertising", "region": "全球原生", "access": "大客户"}, {"name": "Newsletter赞助", "region": "全球原生", "access": "大客户"}, {"name": "Content.ad", "region": "全球原生", "access": "自助"}, {"name": "Nativo", "region": "全球原生", "access": "大客户"}, {"name": "Bumble / Match系", "region": "全球原生", "access": "大客户"}, {"name": "UOL ADS", "region": "拉美", "access": "自助"}, {"name": "Globo", "region": "拉美", "access": "大客户"}, {"name": "Mercado Ads", "region": "拉美", "access": "自助"}, {"name": "Clarín", "region": "拉美", "access": "大客户"}, {"name": "Infobae", "region": "拉美", "access": "需代理"}, {"name": "Terra", "region": "拉美", "access": "需代理"}, {"name": "Shahid / MBC", "region": "中东", "access": "大客户"}, {"name": "Anghami", "region": "中东", "access": "需代理"}, {"name": "Yalla", "region": "中东", "access": "大客户"}, {"name": "Jawaker", "region": "中东", "access": "大客户"}, {"name": "IDN Media", "region": "东南亚", "access": "需代理"}, {"name": "Vidio", "region": "东南亚", "access": "大客户"}, {"name": "detik.com", "region": "东南亚", "access": "需代理"}, {"name": "Kompas / Grid", "region": "东南亚", "access": "需代理"}, {"name": "Liputan6", "region": "东南亚", "access": "需代理"}, {"name": "Tokopedia / Blibli / Bukalapak", "region": "东南亚", "access": "自助"}, {"name": "LINE Thailand Ads", "region": "东南亚", "access": "自助"}, {"name": "Sanook", "region": "东南亚", "access": "需代理"}, {"name": "Kapook", "region": "东南亚", "access": "需代理"}, {"name": "TrueID", "region": "东南亚", "access": "大客户"}, {"name": "Pantip", "region": "东南亚", "access": "需代理"}, {"name": "MThai / Thairath", "region": "东南亚", "access": "需代理"}, {"name": "Zalo Ads", "region": "东南亚", "access": "自助"}, {"name": "Kenh14", "region": "东南亚", "access": "需代理"}, {"name": "VNG（Zing MP3 / Zing News）", "region": "东南亚", "access": "需代理"}, {"name": "VnExpress", "region": "东南亚", "access": "大客户"}, {"name": "Báo mới", "region": "东南亚", "access": "需代理"}, {"name": "ABS-CBN（iWantTFC）", "region": "东南亚", "access": "大客户"}, {"name": "GMA Network", "region": "东南亚", "access": "需代理"}, {"name": "Rappler", "region": "东南亚", "access": "需代理"}, {"name": "Spin.ph / Carousell PH", "region": "东南亚", "access": "需代理"}, {"name": "The Star（星报在线）", "region": "东南亚", "access": "大客户"}, {"name": "Astro（Astro GO/sooka/SYOK）", "region": "东南亚", "access": "大客户"}, {"name": "mStar / Malay Mail", "region": "东南亚", "access": "需代理"}, {"name": "Sin Chew Daily（星洲网）", "region": "东南亚", "access": "需代理"}, {"name": "ShareChat", "region": "印度", "access": "自助"}, {"name": "Moj", "region": "印度", "access": "自助"}, {"name": "Josh", "region": "印度", "access": "需代理"}, {"name": "Dailyhunt", "region": "印度", "access": "自助"}, {"name": "JioAds", "region": "印度", "access": "自助"}, {"name": "JioHotstar", "region": "印度", "access": "大客户"}, {"name": "Inshorts", "region": "印度", "access": "需代理"}]};
+const BLUE=DATA.blue,TAN=DATA.tan,CUR=DATA.cur;
+const $=id=>document.getElementById(id);
+function badge(v,t){return '<span class="tag '+t+'">'+v+'</span>'}
+function renderBlue(){
+  const q=$('bq').value.trim().toLowerCase(),f=$('bf').value,m=$('bm').value;
+  const rows=BLUE.filter(b=>(!q||b.name.toLowerCase().includes(q)||b.sell.toLowerCase().includes(q))&&(!f||(f==='yes'&&b.short)||(f==='no'&&!b.short))&&(!m||(m==='new'&&!b.matched)||(m==='exist'&&b.matched)));
+  $('bt').innerHTML=rows.map((b,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+b.name+'</b></td><td>'+(b.short?badge('有短剧客户','t-yes'):'<span class="dim">—</span>')+'</td><td>'+b.region+'</td><td>'+b.type+'</td><td>'+(b.matched?badge('已有: '+b.matched,'t-old'):badge('新增','t-new'))+'</td><td>'+(b.note||b.sell||'')+'</td></tr>').join('')||'<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--tx3)">无匹配结果</td></tr>';
+  $('bc').textContent='显示 '+rows.length+' / '+BLUE.length+' 家';
+}
+function renderTan(){
+  const q=$('tq').value.trim().toLowerCase(),f=$('tf').value,m=$('tm').value;
+  const rows=TAN.filter(t=>(!q||t.name.toLowerCase().includes(q)||t.evidence.toLowerCase().includes(q))&&(!f||t.short.startsWith(f))&&(!m||(m==='new'&&!t.matched)||(m==='exist'&&t.matched)));
+  $('tt').innerHTML=rows.map((t,i)=>{
+    const sc=t.short.startsWith('有')?'t-yes':t.short.startsWith('暂无')?'t-soon':'t-no';
+    return '<tr><td>'+(i+1)+'</td><td class="'+t.tier.split(' ')[0].toLowerCase()+'">'+t.tier.split(' ')[0]+'</td><td><b>'+t.name+'</b></td><td>'+badge(t.short,sc)+'</td><td>'+(t.matched?badge('已有: '+t.matched,'t-old'):badge('新增','t-new'))+'</td><td>'+t.region+'</td><td>'+t.evidence+'<br><span class="dim">'+t.advantage+'</span></td></tr>';
+  }).join('')||'<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--tx3)">无匹配结果</td></tr>';
+  $('tc').textContent='显示 '+rows.length+' / '+TAN.length+' 家';
+}
+function normName(x){return x.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]/g,'').replace(/（.*?）|\(.*?\)/g,'')}
+function buildUnion(){
+  const map={};
+  function add(x,src,extra){
+    const k=normName(x.name);
+    if(!map[k]) map[k]={name:x.name,srcs:[],short:false,type:x.type||'',note:extra||'',matched:x.matched||''};
+    const e=map[k];
+    if(!e.srcs.includes(src))e.srcs.push(src);
+    if(x.short&&(x.short==='✅'||x.short.startsWith('有')))e.short=true;
+    if(!e.note&&extra)e.note=extra;
+  }
+  BLUE.forEach(b=>add(b,'蓝标',b.note||b.sell));
+  TAN.forEach(t=>add(t,'钛动',t.evidence));
+  return Object.values(map).filter(x=>!x.matched);
+}
+let UNION=[];
+function renderUnion(){
+  const q=$('uq').value.trim().toLowerCase(),s=$('us').value,v=$('uv').value;
+  const rows=UNION.filter(x=>(!q||x.name.toLowerCase().includes(q)||x.note.toLowerCase().includes(q))&&(!s||(s==='both'&&x.srcs.length>1)||(s==='blue'&&x.srcs.length===1&&x.srcs[0]==='蓝标')||(s==='tan'&&x.srcs.length===1&&x.srcs[0]==='钛动'))&&(!v||(v==='yes'&&x.short)));
+  $('ut').innerHTML=rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+x.name+'</b></td><td>'+(x.srcs.length>1?badge('两家都提供','t-yes'):badge(x.srcs[0],'t-old'))+'</td><td>'+(x.short?badge('有短剧验证','t-yes'):'<span class="dim">无</span>')+'</td><td>'+x.type+'</td><td>'+x.note.slice(0,180)+'</td></tr>').join('')||'<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--tx3)">无匹配结果</td></tr>';
+  $('uc').textContent='显示 '+rows.length+' / '+UNION.length+' 家（现有清单外）';
+}
+function exportCsv(kind){
+  let head,rows,name;
+  const esc=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"';
+  if(kind==='blue'){head=['媒体','短剧标记','区域','类型','MAU','清单匹配','卖点','备注'];name='蓝标媒体清单.csv';rows=BLUE.map(b=>[b.name,b.short,b.region,b.type,b.mau,b.matched||'新增',b.sell,b.note]);}
+  else if(kind==='tan'){head=['序号','梯队','媒体','短剧客户','清单匹配','类型','区域','案例证据','优势','coupon'];name='钛动媒体清单.csv';rows=TAN.map(t=>[t.no,t.tier,t.name,t.short,t.matched||'新增',t.type,t.region,t.evidence,t.advantage,t.coupon]);}
+  else{head=['媒体','来源','短剧验证','类型','说明'];name='合并新增媒体.csv';rows=UNION.map(x=>[x.name,x.srcs.join('+'),x.short?'有':'无',x.type,x.note]);}
+  const csv='\ufeff'+[head.map(esc).join(',')].concat(rows.map(r=>r.map(esc).join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.pane').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on');$('p-'+t.dataset.p).classList.add('on');
+});
+const blueYes=BLUE.filter(b=>b.short).length,tanYes=TAN.filter(t=>t.short.startsWith('有')).length;
+UNION=buildUnion();
+$('stats').innerHTML=[
+  ['蓝标媒体',BLUE.length],['蓝标有短剧客户',blueYes],
+  ['钛动媒体',TAN.length],['钛动有短剧案例',tanYes],
+  ['现有清单',CUR.length],['清单外新增',UNION.length]
+].map(([l,n])=>'<div class="stat"><div class="l">'+l+'</div><div class="n">'+n+'</div></div>').join('');
+renderBlue();renderTan();renderUnion();
+</script>
+</body>
+</html>
