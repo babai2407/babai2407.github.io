@@ -2,553 +2,376 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>短剧出海 · 全球小媒体投放清单</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSAPP · Meta IAP 像素消耗与新回占比看板</title>
 <style>
 :root{
-  --bg:#0f1216; --panel:#171b21; --panel2:#1d222a; --line:#2b323c;
-  --text:#e8edf3; --muted:#9aa5b1; --dim:#6b7684;
-  --accent:#5eead4; --accent2:#60a5fa;
-  --hi:#f87171; --mid:#fbbf24; --lo:#94a3b8; --na:#64748b;
+  --bg:#0a0e1a; --panel:#111a2e; --panel2:#16213a; --line:#243354;
+  --text:#e8eefb; --muted:#8fa3c8; --accent:#4dd4ff; --accent2:#7c8cff;
+  --good:#3ddc97; --warn:#ffb86b; --bad:#ff6b81;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:1500px;margin:0 auto;padding:28px 24px 60px}
-header h1{font-size:26px;margin:0 0 8px;letter-spacing:.5px}
-header .sub{color:var(--muted);font-size:13px;margin-bottom:20px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 24px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.kpi .n{font-size:24px;font-weight:700;color:var(--accent)}
-.kpi .l{color:var(--muted);font-size:12px;margin-top:2px}
-.controls{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
-.ctrl{display:flex;flex-direction:column;gap:5px;min-width:130px}
-.ctrl label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
-select,input[type=text]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-size:13px;outline:none}
-select:focus,input:focus{border-color:var(--accent)}
-input[type=text]{min-width:220px}
-.btn{background:var(--accent);color:#06231f;border:none;border-radius:7px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:13px}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn:hover{opacity:.88}
-.stat{color:var(--muted);font-size:12px;margin-left:auto}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
-table{border-collapse:collapse;width:100%;min-width:1200px}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12.5px}
-th{background:var(--panel2);color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;position:sticky;top:0;z-index:2;white-space:nowrap}
-tr:hover td{background:#1a2027}
-td.name{font-weight:600;color:var(--text);white-space:nowrap}
-.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
-.fit-高{background:rgba(248,113,113,.14);color:var(--hi)}
-.fit-中高{background:rgba(251,191,36,.16);color:var(--mid)}
-.fit-中{background:rgba(251,191,36,.12);color:var(--mid)}
-.fit-中低{background:rgba(148,163,184,.16);color:var(--lo)}
-.fit-低{background:rgba(148,163,184,.1);color:var(--lo)}
-.fit-待核实{background:rgba(100,116,139,.16);color:var(--na)}
-.acc-自助{color:var(--accent)} .acc-需代理{color:var(--mid)} .acc-大客户{color:var(--muted)}
-.yes{color:var(--accent)} .no{color:var(--dim)}
-.reason{color:var(--muted);max-width:330px}
-.src a{color:var(--accent2);text-decoration:none;font-size:11px}
-.src a:hover{text-decoration:underline}
-.region-head td{background:#1a2430;color:var(--accent);font-weight:700;font-size:12px;letter-spacing:1px}
-.note{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.8}
-.note b{color:var(--text)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:11px;color:var(--muted)}
-.legend span.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-footer{margin-top:24px;color:var(--dim);font-size:11px;border-top:1px solid var(--line);padding-top:14px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 20px}
-.tab{background:transparent;color:var(--muted);border:none;border-bottom:2px solid transparent;padding:11px 18px;font-size:13px;cursor:pointer;font-weight:600}
-.tab.on{color:var(--accent);border-bottom-color:var(--accent)}
-.tab:hover{color:var(--text)}
-.pane{display:none}
-.pane.on{display:block}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
-.card h3{margin:0 0 4px;font-size:16px}
-.card .meta{color:var(--accent2);font-size:11px;margin-bottom:14px}
-.card .row{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
-.card .row b{color:var(--muted);font-weight:500}
-.card .row span{color:var(--text)}
-.card .warn{background:rgba(251,191,36,.07);border-left:2px solid var(--mid);padding:8px 10px;margin-top:10px;color:var(--mid);font-size:11.5px;border-radius:0 6px 6px 0}
-.sim{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
-.sim-grid{display:grid;grid-template-columns:300px 1fr;gap:24px}
-@media(max-width:900px){.sim-grid{grid-template-columns:1fr}}
-.sim label{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin:14px 0 5px}
-.sim input[type=number]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:9px 10px;font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer}
-.chip.on{background:rgba(94,234,212,.12);border-color:var(--accent);color:var(--accent)}
-.alloc{display:grid;gap:10px}
-.alloc-row{display:grid;grid-template-columns:120px 1fr 78px;align-items:center;gap:12px;font-size:12.5px}
-.alloc-row .lbl{color:var(--text);font-weight:600}
-.alloc-row .bar{height:22px;background:var(--panel2);border-radius:5px;overflow:hidden}
-.alloc-row .fill{height:100%;background:var(--accent);border-radius:5px;transition:width .25s}
-.alloc-row .fill.g{background:var(--accent2)} .alloc-row .fill.n{background:var(--mid)}
-.alloc-row .val{text-align:right;color:var(--text);font-variant-numeric:tabular-nums}
-.sim-note{background:var(--panel2);border-radius:8px;padding:14px;margin-top:18px;color:var(--muted);font-size:12px;line-height:1.8}
-.sim-note b{color:var(--text)}
-.plan{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:14px}
-.plan h4{margin:0 0 10px;font-size:13px;color:var(--accent)}
-.plan ol{margin:0;padding-left:20px;color:var(--muted);font-size:12.5px;line-height:1.9}
-.contact-tbl{width:100%;min-width:1050px}
-.contact-tbl td{font-size:12px;padding:9px 10px}
-.contact-tbl .plat{font-weight:600;color:var(--text);white-space:nowrap}
-.contact-tbl .plat small{display:block;color:var(--dim);font-weight:400}
-.contact-tbl a{color:var(--accent2);text-decoration:none;word-break:break-all}
-.contact-tbl a:hover{text-decoration:underline}
-.contact-tbl .none{color:var(--dim);font-style:italic}
-.badge{display:inline-block;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600;margin-left:5px}
-.badge.direct{background:rgba(94,234,212,.12);color:var(--accent)}
-.badge.agency{background:rgba(251,191,36,.12);color:var(--mid)}
-.badge.short{background:rgba(96,165,250,.12);color:var(--accent2)}
-
-.sitenav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.sitenav a{color:var(--tx2);text-decoration:none;font-size:13px;padding:6px 13px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
-.sitenav a.on{color:var(--blue);border-color:var(--blue);background:var(--panel2)}
-.sitenav a:hover{border-color:var(--blue)}
+body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#172850 0%,transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5}
+.wrap{max-width:1440px;margin:0 auto;padding:28px 26px 60px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+h1{margin:0;font-size:26px;letter-spacing:.3px}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.badge{display:inline-block;border:1px solid var(--line);background:#0f1930;color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12px;margin-left:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.4px}
+.kpi .v{font-size:24px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:11px;color:var(--muted);margin-top:4px}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:18px}
+.insight{background:#101a2e;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:14px 16px;font-size:13px;color:#c9d7f0}
+.insight b{color:var(--text)}
+.insight:nth-child(2){border-left-color:var(--warn)}
+.insight:nth-child(3){border-left-color:var(--good)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.panel h2{margin:0 0 4px;font-size:16px;font-weight:650}
+.panel .hint{color:var(--muted);font-size:12px;margin-bottom:14px}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ctrl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+select,button{background:#0d172b;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;font-family:inherit;outline:none}
+button{cursor:pointer;transition:.15s}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:linear-gradient(90deg,#1d5f8c,#274a8e);border-color:#3a7bb0;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:#0d172b;color:var(--muted);border-radius:20px;padding:6px 11px;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip.on{color:var(--text);border-color:#3d5c96;background:#152244}
+.chip.off{opacity:.42}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.chartbox{position:relative;width:100%}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;z-index:9;background:#0b1426;border:1px solid #37518a;border-radius:10px;padding:10px 12px;font-size:12px;color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.45);min-width:180px;display:none}
+.tip .th{font-weight:700;margin-bottom:6px;color:var(--accent)}
+.tip .row{display:flex;justify-content:space-between;gap:16px;color:#c5d4ef}
+.tip .row i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.barlist{display:flex;flex-direction:column;gap:10px}
+.barrow{display:grid;grid-template-columns:190px 1fr 112px;gap:10px;align-items:center;font-size:12px}
+.barrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9d7f0}
+.bartrack{height:12px;background:#0c1529;border-radius:6px;overflow:hidden}
+.barfill{height:100%;border-radius:6px;background:var(--c)}
+.barrow .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.barrow .val b{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #1e2c49;white-space:nowrap}
+th{color:var(--muted);font-weight:500;position:sticky;top:0;background:var(--panel);z-index:1}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#16223b}
+.tablewrap{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px}
+.pill.hi{background:rgba(61,220,151,.12);color:var(--good)}
+.pill.lo{background:rgba(255,107,129,.12);color:var(--bad)}
+.notes{font-size:12px;color:var(--muted)}
+.notes ul{margin:8px 0 0;padding-left:20px}
+.notes li{margin-bottom:5px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);margin-top:8px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.volgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+@media(max-width:1000px){.volgrid{grid-template-columns:1fr}}
+table.stat{font-size:11px}
+table.stat td,table.stat th{padding:6px 8px}
+table.stat td{font-variant-numeric:tabular-nums}
+.heatwrap{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.heat{display:grid;gap:2px;min-width:max-content}
+.heat .hlabel{font-size:10px;color:#c9d7f0;display:flex;align-items:center;height:16px;white-space:nowrap;padding-right:8px;overflow:hidden;text-overflow:ellipsis}
+.heat .hdate{font-size:9px;color:#8fa3c8;height:16px;overflow:hidden;text-align:center;line-height:16px}
+.heat .hcell{height:16px;border-radius:2px}
+.scale{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted);margin-top:10px}
+.scalebar{height:8px;width:150px;border-radius:4px;background:linear-gradient(90deg,#172a45,#2f7d8c,#3ddc97)}
+.volnote{margin-top:12px;font-size:12px;color:#c9d7f0;background:#101a2e;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:12px 14px}
+footer{color:var(--muted);font-size:11px;text-align:center;margin-top:24px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="sitenav"><a class="on" href="./">全球小媒体投放清单</a><a href="./agency.html">蓝标 / 钛动媒体对照</a></div>
-
 <header>
-  <h1>短剧出海 · 全球小媒体投放清单</h1>
-  <div class="sub">聚焦「全球大媒体之外」的本土信息流 / 原生 / OTT / 社区渠道 · 数据截至 2026-12-01 · 事实与推测已分标</div>
+  <div>
+    <h1><span>NSAPP</span> · Meta IAP 像素消耗与新回占比</h1>
+    <div class="sub" id="subtitle"></div>
+  </div>
+  <div>
+    <span class="badge">单文件 · 可离线</span>
+    <span class="badge">GitHub Pages 就绪</span>
+  </div>
 </header>
 
-<div class="tabs">
-  <button class="tab on" data-p="list">媒体清单 · 80</button>
-  <button class="tab" data-p="cards">开户 / 素材执行卡</button>
-  <button class="tab" data-p="sim">预算分配模拟器</button>
-  <button class="tab" data-p="contact">联系方式 / 代投渠道</button>
-</div>
-
-<div class="pane on" id="p-list">
 <div class="kpis" id="kpis"></div>
-
-<div class="controls">
-  <div class="ctrl"><label>区域</label><select id="fRegion"><option value="">全部</option></select></div>
-  <div class="ctrl"><label>投放方式</label><select id="fAccess"><option value="">全部</option></select></div>
-  <div class="ctrl"><label>媒体类型</label><select id="fType"><option value="">全部</option></select></div>
-  <div class="ctrl"><label>适合度</label><select id="fFit"><option value="">全部</option></select></div>
-  <div class="ctrl"><label>关键词</label><input type="text" id="fSearch" placeholder="平台名 / 受众 / 理由…"></div>
-  <button class="btn ghost" id="reset">重置</button>
-  <button class="btn" id="export">导出 CSV</button>
-  <div class="stat" id="stat"></div>
+<div class="insights">
+  <div class="insight"><b>消耗高度集中：</b>两个主像素 FB-M31-1204-TEST 与 IAP-FB-WY-2026-NEW 全周期合计占 <b>95.0%</b> 消耗，但各自新用户占比仅 <b>27.4%</b> / <b>29.5%</b>。</div>
+  <div class="insight"><b>新回结构明显下滑：</b>整体新用户占比从 11/04–11/10 的 <b>55.0%</b> 降到 11/25–12/01 的 <b>25.2%</b>；主像素内部同样下降（49.6%→14.5%、54.4%→18.7%），不是单纯由像素增减造成。</div>
+  <div class="insight"><b>拉新像素效率低：</b>IAP-H5-NS-2026-A1 新用户占比高达 <b>89.9%</b>，但消耗占比仅 <b>3.2%</b> 且末周降至 <b>0.68%</b>；其 D0 ROI 加权 <b>0.355</b>，低于两个主像素。</div>
 </div>
 
-<div class="tablewrap">
-<table>
-<thead><tr>
-<th>平台</th><th>区域</th><th>类型</th><th>规模 / 受众</th><th>投放方式</th><th>视频</th><th>适合度</th><th>判断理由</th><th>来源</th>
-</tr></thead>
-<tbody id="tbody"></tbody>
-</table>
-</div>
-
-<div class="legend">
-  <span><span class="dot" style="background:var(--hi)"></span>高 = 优先小额测试</span>
-  <span><span class="dot" style="background:var(--mid)"></span>中 = 放量补充 / 需验证</span>
-  <span><span class="dot" style="background:var(--lo)"></span>低 = 仅口碑或特定场景</span>
-  <span><span class="dot" style="background:var(--na)"></span>待核实 = 缺公开证据，建议剔除</span>
-</div>
-
-<div class="note">
-<b>口径说明：</b>规模数据来自各平台官方、财报或第三方监测，不同来源口径不同，不可直接横向比较。标注「推测」的行为基于平台属性的判断，非官方承诺。「待核实」表示本轮检索未找到可靠公开证据，建议先排除。<br>
-<b>投放方式：</b>自助 = 可在线开户自己操作；需代理 = 需通过认证代理商开户或代运营；大客户 = 主要走销售 / 品牌订单，无标准自助入口。<br>
-<b>关键提醒：</b>日韩素材必须为母语级本地化（机翻会被直接拒审）；韩国基本无法用海外主体自行开户；小媒体只做「增量补充」，不承担主回收。
-</div>
-
-</div>
-
-<div class="pane" id="p-cards">
-  <div class="note" style="margin-top:0;margin-bottom:16px">
-  <b>执行卡口径：</b>按短剧 App 买量场景整理，聚焦「能不能开、多久开、投什么素材、花多少钱」。所有门槛数字来自平台官方或授权代理公开资料，实际以签约时的刊例为准；标「待核实」处需向官方确认。
-  </div>
-  <div class="cards" id="cardGrid"></div>
-</div>
-
-<div class="pane" id="p-sim">
-  <div class="sim">
-    <div class="sim-grid">
-      <div>
-        <label>月度总预算（USD，含大盘 + 小媒体）</label>
-        <input type="number" id="budget" value="100000" min="1000" step="1000">
-        <label>投放阶段</label>
-        <div class="chips" id="stageChips">
-          <button class="chip on" data-v="test">冷启动测试</button>
-          <button class="chip" data-v="scale">验证放量</button>
-          <button class="chip" data-v="mature">成熟运营</button>
-        </div>
-        <label>目标市场（可多选）</label>
-        <div class="chips" id="mkChips"></div>
-        <label>变现模式</label>
-        <div class="chips" id="modelChips">
-          <button class="chip on" data-v="mixed">混合（IAP+IAA）</button>
-          <button class="chip" data-v="iap">付费为主</button>
-          <button class="chip" data-v="iaa">广告为主</button>
-        </div>
-      </div>
-      <div>
-        <label>预算切分（自动计算）</label>
-        <div class="alloc" id="alloc"></div>
-        <div class="sim-note" id="simNote"></div>
-      </div>
-    </div>
-    <div class="plan" id="plan"></div>
-  </div>
-</div>
-
-<div class="pane" id="p-contact">
-  <div class="note" style="margin-top:0;margin-bottom:16px">
-  <b>联系方式口径：</b>只收录官方页面、官方媒体包或公司官网公开列出的邮箱 / 电话 / 表单。找不到就标「未公开，走表单」——<b>本表不推测、不编造任何邮箱</b>。带「直投」标记的是媒体官方入口，带「代理」的是第三方服务商，带「短剧」的是有明确短剧出海业务的服务商。<br>
-  <b>现实情况：</b>绝大多数本土媒体不放广告商务邮箱，只给表单或销售对接；日韩平台基本必须通过代理。所以真正可执行的路径是「媒体官网确认版位 → 代理开户与代投」，本表把这两端都列出来。
-  </div>
+<div class="panel">
+  <h2>筛选与口径</h2>
   <div class="controls">
-    <div class="ctrl"><label>类别</label><select id="cCat"><option value="">全部</option></select></div>
-    <div class="ctrl"><label>区域</label><select id="cRegion"><option value="">全部</option></select></div>
-    <div class="ctrl"><label>关键词</label><input type="text" id="cSearch" placeholder="平台 / 公司 / 邮箱…"></div>
-    <button class="btn ghost" id="cReset">重置</button>
-    <button class="btn" id="cExport">导出 CSV</button>
-    <div class="stat" id="cStat"></div>
+    <label class="ctrl">起始日期 <select id="start"></select></label>
+    <label class="ctrl">结束日期 <select id="end"></select></label>
+    <button class="primary" id="reset">重置</button>
+    <button id="csv">导出当前明细 CSV</button>
+    <span class="ctrl">占比 = 当前勾选像素内的结构占比</span>
   </div>
-  <div class="tablewrap">
-  <table class="contact-tbl">
-  <thead><tr><th>平台 / 公司</th><th>类别</th><th>区域</th><th>官方网址</th><th>邮箱</th><th>电话 / 表单</th><th>代投 / 代理</th><th>短剧能力</th><th>来源</th></tr></thead>
-  <tbody id="cBody"></tbody>
-  </table>
+  <div class="chips" id="chips"></div>
+</div>
+
+<div class="panel">
+  <h2>每日消耗占比结构（100% 堆叠）</h2>
+  <div class="hint">显示各像素当日消耗占当日勾选像素总消耗的比例；鼠标悬停查看明细。</div>
+  <div class="chartbox" id="stackWrap"><svg id="stack"></svg><div class="tip" id="tip1"></div></div>
+  <div class="legend" id="legend1"></div>
+</div>
+
+<div class="panel grid2">
+  <div>
+    <h2>每日消耗与新用户占比</h2>
+    <div class="hint">柱：当日总消耗（USD，左轴）；线：新用户占比（右轴）。</div>
+    <div class="chartbox" id="trendWrap"><svg id="trend"></svg><div class="tip" id="tip2"></div></div>
+  </div>
+  <div>
+    <h2>像素定位：消耗占比 × 新用户占比</h2>
+    <div class="hint">气泡大小代表累计消耗；越靠左上是「低消耗、高拉新」像素。</div>
+    <div class="chartbox" id="scatterWrap"><svg id="scatter"></svg><div class="tip" id="tip3"></div></div>
   </div>
 </div>
 
-<footer>数据截至 2026-12-01 · 单文件离线可用 · 筛选、计算与导出均在浏览器本地完成，不上传任何数据</footer>
+<div class="panel">
+  <h2>各像素逐日新回比例波动</h2>
+  <div class="hint">新用户占比 = 新增 /（新增+回流）。白色虚线为整体加权占比；无有效用户数的像素当日留空。随日期与像素筛选联动。</div>
+  <div class="volgrid">
+    <div>
+      <div class="chartbox" id="volWrap"><svg id="vol"></svg><div class="tip" id="tip4"></div></div>
+      <div class="legend" id="legendVol"></div>
+    </div>
+    <div>
+      <div class="tablewrap" style="max-height:340px"><table class="stat" id="volStats"></table></div>
+      <div class="scale">低 <span class="scalebar"></span> 高（新用户占比）</div>
+    </div>
+  </div>
+  <div class="heatwrap" id="heatWrap"></div>
+  <div class="volnote"><b>波动特征（全周期）：</b>两个主像素波动最大（σ = 10.0 / 11.6pp），且在 11/17→11/18 同步下挫约 8.4 / 8.6pp；IAP-H5-NS-2026-A1 与 IAP-FB-NS-M12-0922-A 占比高但极稳（σ = 3.1 / 1.5pp）。表中「均值」为逐日占比的简单平均，与上方汇总表的人数加权占比口径不同。</div>
 </div>
 
+<div class="panel">
+  <h2>像素汇总（全周期）</h2>
+  <div class="hint">条形为累计消耗占比，右侧为新用户占比；按累计消耗降序。</div>
+  <div class="barlist" id="bars"></div>
+</div>
+
+<div class="panel">
+  <h2>逐日明细</h2>
+  <div class="hint">表格随上方日期与像素筛选联动；CSV 导出包含逐像素明细。</div>
+  <div class="tablewrap"><table id="tbl"></table></div>
+</div>
+
+<div class="panel notes">
+  <h2>口径与数据说明</h2>
+  <div id="notes"></div>
+</div>
+<footer>数据来源：NSAPP-Meta-IAP-分像素数据.xlsx · 生成时间 <span id="gen"></span></footer>
+</div>
+
+<script type="application/json" id="payload">{"meta":{"source":"NSAPP-Meta-IAP-分像素数据.xlsx","sheet":"Result 1","generated_at":"2026-12-04 14:52:53","date_start":"2026-11-04","date_end":"2026-12-03","days":30,"pixels":10,"currency":"USD","spend_share_def":"像素当日消耗 / 当日全部像素消耗合计","new_share_def":"新增用户数 / (新增用户数 + 回流用户数)，按用户数加权；分像素与整体同口径","quality":["共 212 行、10 个像素、30 天，日期+像素无重复；消耗与用户数无缺失。","2 行“FB-IAP-NS-1110-H5-A1”在 12-02、12-03 新增/回流均为 0，原表新回占比为空，本看板按“无有效用户”处理，不参与分子分母。","D0 ROI 有 18 行缺失；像素加权 ROI 仅基于非空行，未做补值。","4 个像素为期中上线，覆盖天数不足 30 天；占比按当日实际在投像素计算，跨像素累计对比需注意上线时间差。"]},"dates":["2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03"],"pixels":[{"name":"FB-IAP-NS-1110-H5-A1","id":"4678340602492164","first_date":"2026-12-02","last_date":"2026-12-03","days":2,"total_spend":42.52,"total_new":0,"total_return":0,"new_share":null,"roi_weighted":0.0},{"name":"FB-IAP-NS-1122-NSAPP新像素-A1","id":"2375718743186274","first_date":"2026-11-24","last_date":"2026-12-03","days":10,"total_spend":5478.75,"total_new":191,"total_return":1415,"new_share":0.118929,"roi_weighted":0.214693},{"name":"FB-IAp-NS-1130-QS","id":"1152533983834115","first_date":"2026-11-30","last_date":"2026-12-03","days":4,"total_spend":818.12,"total_new":42,"total_return":153,"new_share":0.215385,"roi_weighted":0.059743},{"name":"FB-M31-1204-TEST","id":"1048893256918258","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":15364844.82,"total_new":1103399,"total_return":2930056,"new_share":0.273562,"roi_weighted":0.428173},{"name":"IAP-FB-NS-M12-0922-A","id":"1842181893891388","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":36791.57,"total_new":100764,"total_return":2705,"new_share":0.973857,"roi_weighted":0.248464},{"name":"IAP-FB-WY-2026-NEW","id":"1111671243818950","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":11039726.73,"total_new":692460,"total_return":1656879,"new_share":0.294747,"roi_weighted":0.418032},{"name":"IAP-H5-NS-2026-A1","id":"27384759434528463","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":889142.7,"total_new":2080893,"total_return":234749,"new_share":0.898625,"roi_weighted":0.354673},{"name":"IAP-NS-11.17-KS新","id":"40016005008047739","first_date":"2026-11-18","last_date":"2026-12-03","days":16,"total_spend":152099.53,"total_new":7277,"total_return":32734,"new_share":0.181875,"roi_weighted":0.390651},{"name":"IAP-NS-COPY1204-AA","id":"1756134565637358","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":227586.85,"total_new":15746,"total_return":44307,"new_share":0.262202,"roi_weighted":0.301364},{"name":"IAP-NS-M12-0911-WY","id":"1036054625925704","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":79088.6,"total_new":7554,"total_return":11222,"new_share":0.402322,"roi_weighted":0.423898}],"daily":{"2026-11-04":{"total_spend":647904.65,"total_new":228977,"total_return":117777,"new_share":0.660344,"pixels":{"FB-M31-1204-TEST":{"spend":309879.77,"spend_share":0.47828,"new":70165,"returning":71311,"new_share":0.49595,"roi":0.41695716657140924},"IAP-FB-WY-2026-NEW":{"spend":305242.51,"spend_share":0.471123,"new":51912,"returning":43476,"new_share":0.544219,"roi":0.4024594081538643},"IAP-H5-NS-2026-A1":{"spend":29534.36,"spend_share":0.045584,"new":105563,"returning":2492,"new_share":0.976938,"roi":0.38468197665363324},"IAP-NS-M12-0911-WY":{"spend":1832.04,"spend_share":0.002828,"new":240,"returning":229,"new_share":0.511727,"roi":0.5950165345734809},"IAP-NS-COPY1204-AA":{"spend":1285.71,"spend_share":0.001984,"new":173,"returning":268,"new_share":0.39229,"roi":0.22214025713419044},"IAP-FB-NS-M12-0922-A":{"spend":130.26,"spend_share":0.000201,"new":924,"returning":1,"new_share":0.998919,"roi":0.15346230615691694}}},"2026-11-05":{"total_spend":508686.72,"total_new":164842,"total_return":84779,"new_share":0.660369,"pixels":{"FB-M31-1204-TEST":{"spend":252008.51,"spend_share":0.49541,"new":50822,"returning":53255,"new_share":0.488312,"roi":0.42799792697079947},"IAP-FB-WY-2026-NEW":{"spend":225465.91,"spend_share":0.443231,"new":40044,"returning":28698,"new_share":0.582526,"roi":0.4218642386735982},"IAP-H5-NS-2026-A1":{"spend":28352.81,"spend_share":0.055737,"new":72349,"returning":2505,"new_share":0.966535,"roi":0.3902439933819611},"IAP-NS-M12-0911-WY":{"spend":1603.01,"spend_share":0.003151,"new":305,"returning":176,"new_share":0.634096,"roi":0.5667714973705716},"IAP-NS-COPY1204-AA":{"spend":804.98,"spend_share":0.001582,"new":116,"returning":140,"new_share":0.453125,"roi":0.21211258913264924},"IAP-FB-NS-M12-0922-A":{"spend":451.5,"spend_share":0.000888,"new":1206,"returning":5,"new_share":0.995871,"roi":0.1770764119601329}}},"2026-11-06":{"total_spend":567504.34,"total_new":174448,"total_return":97804,"new_share":0.640759,"pixels":{"FB-M31-1204-TEST":{"spend":284217.59,"spend_share":0.50082,"new":46699,"returning":60639,"new_share":0.435065,"roi":0.48862556119415407},"IAP-FB-WY-2026-NEW":{"spend":237900.61,"spend_share":0.419205,"new":32846,"returning":32101,"new_share":0.505735,"roi":0.4218288264204115},"IAP-H5-NS-2026-A1":{"spend":41222.78,"spend_share":0.072639,"new":91431,"returning":4532,"new_share":0.952773,"roi":0.38712653103453964},"IAP-NS-M12-0911-WY":{"spend":2271.99,"spend_share":0.004003,"new":351,"returning":256,"new_share":0.578254,"roi":0.6070244653365552},"IAP-NS-COPY1204-AA":{"spend":1427.44,"spend_share":0.002515,"new":73,"returning":191,"new_share":0.276515,"roi":0.1334318416185619},"IAP-FB-NS-M12-0922-A":{"spend":463.93,"spend_share":0.000817,"new":3048,"returning":85,"new_share":0.972869,"roi":0.3790226973896924}}},"2026-11-07":{"total_spend":982478.48,"total_new":199756,"total_return":178509,"new_share":0.528085,"pixels":{"FB-M31-1204-TEST":{"spend":569578.68,"spend_share":0.579737,"new":63944,"returning":119890,"new_share":0.347836,"roi":0.5219849120844902},"IAP-FB-WY-2026-NEW":{"spend":357255.53,"spend_share":0.363627,"new":36157,"returning":50838,"new_share":0.415622,"roi":0.5050923541561414},"IAP-H5-NS-2026-A1":{"spend":41927.54,"spend_share":0.042675,"new":88718,"returning":6060,"new_share":0.936061,"roi":0.3349007475993106},"IAP-FB-NS-M12-0922-A":{"spend":5604.22,"spend_share":0.005704,"new":9951,"returning":460,"new_share":0.955816,"roi":0.2721081295880604},"IAP-NS-M12-0911-WY":{"spend":4572.31,"spend_share":0.004654,"new":723,"returning":546,"new_share":0.56974,"roi":0.4921270909015355},"IAP-NS-COPY1204-AA":{"spend":3540.2,"spend_share":0.003603,"new":263,"returning":715,"new_share":0.268916,"roi":0.44884561154737024}}},"2026-11-08":{"total_spend":1441380.01,"total_new":237858,"total_return":235934,"new_share":0.50203,"pixels":{"FB-M31-1204-TEST":{"spend":885191.82,"spend_share":0.614128,"new":86240,"returning":159978,"new_share":0.350259,"roi":0.4334401667595618},"IAP-FB-WY-2026-NEW":{"spend":481936.89,"spend_share":0.334358,"new":41373,"returning":65452,"new_share":0.387297,"roi":0.45200841073195286},"IAP-H5-NS-2026-A1":{"spend":51650.09,"spend_share":0.035834,"new":92572,"returning":6921,"new_share":0.930437,"roi":0.37985257899841035},"IAP-FB-NS-M12-0922-A":{"spend":10752.31,"spend_share":0.00746,"new":16000,"returning":776,"new_share":0.953743,"roi":0.3195346607380182},"IAP-NS-M12-0911-WY":{"spend":6119.95,"spend_share":0.004246,"new":1027,"returning":995,"new_share":0.507913,"roi":0.5248627395648657},"IAP-NS-COPY1204-AA":{"spend":5728.95,"spend_share":0.003975,"new":646,"returning":1812,"new_share":0.262815,"roi":0.32420677645990975}}},"2026-11-09":{"total_spend":1235219.7,"total_new":192044,"total_return":209526,"new_share":0.478233,"pixels":{"FB-M31-1204-TEST":{"spend":720522.49,"spend_share":0.583315,"new":72380,"returning":137704,"new_share":0.344529,"roi":0.4550117391242014},"IAP-FB-WY-2026-NEW":{"spend":446685.77,"spend_share":0.361625,"new":35605,"returning":62433,"new_share":0.363176,"roi":0.4440461578258918},"IAP-H5-NS-2026-A1":{"spend":46900.53,"spend_share":0.037969,"new":68737,"returning":6213,"new_share":0.917105,"roi":0.31014495130438824},"IAP-FB-NS-M12-0922-A":{"spend":8844.37,"spend_share":0.00716,"new":13749,"returning":552,"new_share":0.961401,"roi":0.2336494904668167},"IAP-NS-COPY1204-AA":{"spend":7718.76,"spend_share":0.006249,"new":868,"returning":2000,"new_share":0.30265,"roi":0.3844085189849146},"IAP-NS-M12-0911-WY":{"spend":4547.78,"spend_share":0.003682,"new":705,"returning":624,"new_share":0.530474,"roi":0.43100890940195}}},"2026-11-10":{"total_spend":1112639.85,"total_new":174881,"total_return":197119,"new_share":0.47011,"pixels":{"FB-M31-1204-TEST":{"spend":663426.26,"spend_share":0.596263,"new":64898,"returning":125854,"new_share":0.340222,"roi":0.4246254776800665},"IAP-FB-WY-2026-NEW":{"spend":406687.86,"spend_share":0.365516,"new":32868,"returning":60026,"new_share":0.353823,"roi":0.42840454413859314},"IAP-H5-NS-2026-A1":{"spend":20443.25,"spend_share":0.018374,"new":62029,"returning":7422,"new_share":0.893133,"roi":0.4666204989911095},"IAP-NS-COPY1204-AA":{"spend":10343.87,"spend_share":0.009297,"new":1193,"returning":2766,"new_share":0.301339,"roi":0.3869614225623485},"IAP-FB-NS-M12-0922-A":{"spend":8658.89,"spend_share":0.007782,"new":13471,"returning":664,"new_share":0.953024,"roi":0.1902742175960198},"IAP-NS-M12-0911-WY":{"spend":3079.72,"spend_share":0.002768,"new":422,"returning":387,"new_share":0.521632,"roi":0.458204834205707}}},"2026-11-11":{"total_spend":1012441.45,"total_new":182700,"total_return":194312,"new_share":0.4846,"pixels":{"FB-M31-1204-TEST":{"spend":581683.94,"spend_share":0.574536,"new":52748,"returning":123326,"new_share":0.299579,"roi":0.4522990210302179},"IAP-FB-WY-2026-NEW":{"spend":368929.61,"spend_share":0.364396,"new":27790,"returning":60149,"new_share":0.316015,"roi":0.4483680960630945},"IAP-H5-NS-2026-A1":{"spend":55020.44,"spend_share":0.054344,"new":93984,"returning":9661,"new_share":0.906788,"roi":0.3152693018812645},"IAP-NS-COPY1204-AA":{"spend":4018.38,"spend_share":0.003969,"new":426,"returning":758,"new_share":0.359797,"roi":0.2699892536295721},"IAP-NS-M12-0911-WY":{"spend":2147.74,"spend_share":0.002121,"new":470,"returning":388,"new_share":0.547786,"roi":0.5132048078445249},"IAP-FB-NS-M12-0922-A":{"spend":641.34,"spend_share":0.000633,"new":7282,"returning":30,"new_share":0.995897,"roi":0.015576761156328936}}},"2026-11-12":{"total_spend":1072583.91,"total_new":182665,"total_return":199836,"new_share":0.477554,"pixels":{"FB-M31-1204-TEST":{"spend":597312.28,"spend_share":0.556891,"new":49648,"returning":118654,"new_share":0.294994,"roi":0.4259537779919743},"IAP-FB-WY-2026-NEW":{"spend":414686.83,"spend_share":0.386624,"new":30254,"returning":68264,"new_share":0.307091,"roi":0.43320493930805565},"IAP-H5-NS-2026-A1":{"spend":50591.07,"spend_share":0.047167,"new":87944,"returning":10381,"new_share":0.894422,"roi":0.32027276402732735},"IAP-NS-COPY1204-AA":{"spend":6887.68,"spend_share":0.006422,"new":902,"returning":2097,"new_share":0.300767,"roi":0.34034462300803753},"IAP-NS-M12-0911-WY":{"spend":2677.7,"spend_share":0.002496,"new":530,"returning":385,"new_share":0.579235,"roi":0.5257820170295403},"IAP-FB-NS-M12-0922-A":{"spend":428.35,"spend_share":0.000399,"new":13387,"returning":55,"new_share":0.995908,"roi":0.31261818606279906}}},"2026-11-13":{"total_spend":1145603.67,"total_new":187832,"total_return":221631,"new_share":0.458728,"pixels":{"FB-M31-1204-TEST":{"spend":680528.24,"spend_share":0.594035,"new":58385,"returning":140424,"new_share":0.293674,"roi":0.4415707823969215},"IAP-FB-WY-2026-NEW":{"spend":412787.18,"spend_share":0.360323,"new":32413,"returning":68854,"new_share":0.320075,"roi":0.4262449196023966},"IAP-H5-NS-2026-A1":{"spend":35909.22,"spend_share":0.031345,"new":77224,"returning":9042,"new_share":0.895185,"roi":0.3436550129743837},"IAP-NS-COPY1204-AA":{"spend":14255.65,"spend_share":0.012444,"new":1326,"returning":2983,"new_share":0.307728,"roi":0.34496507974031354},"IAP-NS-M12-0911-WY":{"spend":1498.74,"spend_share":0.001308,"new":269,"returning":254,"new_share":0.51434,"roi":0.6975939162229606},"IAP-FB-NS-M12-0922-A":{"spend":624.64,"spend_share":0.000545,"new":18215,"returning":74,"new_share":0.995954,"roi":0.07516329405737705}}},"2026-11-14":{"total_spend":1052376.36,"total_new":210052,"total_return":200530,"new_share":0.511596,"pixels":{"FB-M31-1204-TEST":{"spend":646359.08,"spend_share":0.61419,"new":57670,"returning":121515,"new_share":0.321846,"roi":0.4195656746881316},"IAP-FB-WY-2026-NEW":{"spend":360344.89,"spend_share":0.342411,"new":33176,"returning":56827,"new_share":0.36861,"roi":0.4018489000718173},"IAP-H5-NS-2026-A1":{"spend":34772.16,"spend_share":0.033042,"new":116734,"returning":20195,"new_share":0.852515,"roi":0.4035076248067419},"IAP-NS-COPY1204-AA":{"spend":9714.91,"spend_share":0.009231,"new":950,"returning":1829,"new_share":0.34185,"roi":0.32312559642858246},"IAP-NS-M12-0911-WY":{"spend":1010.72,"spend_share":0.00096,"new":179,"returning":162,"new_share":0.524927,"roi":0.5312428902168751},"IAP-FB-NS-M12-0922-A":{"spend":174.6,"spend_share":0.000166,"new":1343,"returning":2,"new_share":0.998513,"roi":0.0}}},"2026-11-15":{"total_spend":896060.1,"total_new":235364,"total_return":176705,"new_share":0.571176,"pixels":{"FB-M31-1204-TEST":{"spend":528578.38,"spend_share":0.589892,"new":52805,"returning":103504,"new_share":0.337824,"roi":0.4487709927031068},"IAP-FB-WY-2026-NEW":{"spend":310973.87,"spend_share":0.347046,"new":31611,"returning":48861,"new_share":0.39282,"roi":0.44023404921448867},"IAP-H5-NS-2026-A1":{"spend":47994.35,"spend_share":0.053562,"new":149543,"returning":22601,"new_share":0.868709,"roi":0.3946817663537479},"IAP-NS-COPY1204-AA":{"spend":7721.72,"spend_share":0.008617,"new":785,"returning":1586,"new_share":0.331084,"roi":0.45039564060856907},"IAP-NS-M12-0911-WY":{"spend":774.62,"spend_share":0.000864,"new":180,"returning":153,"new_share":0.540541,"roi":0.579993605897085},"IAP-FB-NS-M12-0922-A":{"spend":17.16,"spend_share":1.9e-05,"new":440,"returning":0,"new_share":1.0,"roi":0.0}}},"2026-11-16":{"total_spend":722903.03,"total_new":156178,"total_return":143079,"new_share":0.521886,"pixels":{"FB-M31-1204-TEST":{"spend":400999.65,"spend_share":0.554707,"new":37692,"returning":83934,"new_share":0.309901,"roi":0.4110377419805728},"IAP-FB-WY-2026-NEW":{"spend":267592.23,"spend_share":0.370163,"new":23505,"returning":45249,"new_share":0.341871,"roi":0.41776399426470645},"IAP-H5-NS-2026-A1":{"spend":45021.55,"spend_share":0.062279,"new":93358,"returning":11677,"new_share":0.888828,"roi":0.3416659351355073},"IAP-NS-COPY1204-AA":{"spend":8626.7,"spend_share":0.011933,"new":951,"returning":2104,"new_share":0.311293,"roi":0.24769118875120266},"IAP-NS-M12-0911-WY":{"spend":662.9,"spend_share":0.000917,"new":119,"returning":115,"new_share":0.508547,"roi":0.517013368532207},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":553,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-17":{"total_spend":960835.8,"total_new":118688,"total_return":166233,"new_share":0.416565,"pixels":{"FB-M31-1204-TEST":{"spend":491174.96,"spend_share":0.511196,"new":33480,"returning":93555,"new_share":0.263549,"roi":0.4055204679387565},"IAP-FB-WY-2026-NEW":{"spend":431926.14,"spend_share":0.449532,"new":25665,"returning":64448,"new_share":0.284809,"roi":0.36212265041425834},"IAP-H5-NS-2026-A1":{"spend":29972.89,"spend_share":0.031195,"new":58425,"returning":6511,"new_share":0.899732,"roi":0.36546272424847925},"IAP-NS-COPY1204-AA":{"spend":6945.93,"spend_share":0.007229,"new":631,"returning":1584,"new_share":0.284876,"roi":0.22986863026261423},"IAP-NS-M12-0911-WY":{"spend":815.88,"spend_share":0.000849,"new":117,"returning":135,"new_share":0.464286,"roi":0.3623692479286169},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":370,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-18":{"total_spend":1267108.92,"total_new":108189,"total_return":202566,"new_share":0.348149,"pixels":{"FB-M31-1204-TEST":{"spend":797653.01,"spend_share":0.629506,"new":28568,"returning":130901,"new_share":0.179145,"roi":0.3753209439666002},"IAP-FB-WY-2026-NEW":{"spend":420374.08,"spend_share":0.331758,"new":15377,"returning":61902,"new_share":0.19898,"roi":0.3640793059981243},"IAP-H5-NS-2026-A1":{"spend":36009.44,"spend_share":0.028419,"new":63432,"returning":6851,"new_share":0.902523,"roi":0.35960740250334355},"IAP-NS-COPY1204-AA":{"spend":9595.22,"spend_share":0.007573,"new":490,"returning":2350,"new_share":0.172535,"roi":0.3457233811210165},"IAP-NS-M12-0911-WY":{"spend":3253.53,"spend_share":0.002568,"new":190,"returning":365,"new_share":0.342342,"roi":0.3345700310124695},"IAP-NS-11.17-KS新":{"spend":223.64,"spend_share":0.000176,"new":19,"returning":197,"new_share":0.087963,"roi":0.09610386335181542},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":113,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-19":{"total_spend":970384.87,"total_new":118901,"total_return":178824,"new_share":0.399365,"pixels":{"FB-M31-1204-TEST":{"spend":626537.83,"spend_share":0.645659,"new":21270,"returning":115251,"new_share":0.1558,"roi":0.39665761313247444},"IAP-FB-WY-2026-NEW":{"spend":288845.27,"spend_share":0.297661,"new":8846,"returning":45120,"new_share":0.163918,"roi":0.38086191752075427},"IAP-H5-NS-2026-A1":{"spend":39306.66,"spend_share":0.040506,"new":87327,"returning":13750,"new_share":0.863965,"roi":0.34460091106697943},"IAP-NS-COPY1204-AA":{"spend":11433.51,"spend_share":0.011782,"new":1275,"returning":3301,"new_share":0.278628,"roi":0.27809855424974483},"IAP-NS-11.17-KS新":{"spend":2554.77,"spend_share":0.002633,"new":105,"returning":1121,"new_share":0.085644,"roi":0.22002199219499213},"IAP-NS-M12-0911-WY":{"spend":1706.83,"spend_share":0.001759,"new":56,"returning":281,"new_share":0.166172,"roi":0.45672986823526657},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":22,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-20":{"total_spend":927192.58,"total_new":146748,"total_return":185253,"new_share":0.442011,"pixels":{"FB-M31-1204-TEST":{"spend":584632.91,"spend_share":0.630541,"new":24699,"returning":116185,"new_share":0.175314,"roi":0.42535557893413833},"IAP-FB-WY-2026-NEW":{"spend":285663.04,"spend_share":0.308095,"new":10171,"returning":46907,"new_share":0.178195,"roi":0.41369477316701525},"IAP-H5-NS-2026-A1":{"spend":34553.48,"spend_share":0.037267,"new":110461,"returning":17970,"new_share":0.860081,"roi":0.33427086799940264},"IAP-NS-COPY1204-AA":{"spend":12079.94,"spend_share":0.013029,"new":915,"returning":2364,"new_share":0.279048,"roi":0.2606157504921382},"IAP-NS-M12-0911-WY":{"spend":7499.49,"spend_share":0.008088,"new":211,"returning":682,"new_share":0.236282,"roi":0.20953889637828707},"IAP-NS-11.17-KS新":{"spend":2763.72,"spend_share":0.002981,"new":246,"returning":1145,"new_share":0.176851,"roi":0.4174338029901727},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":45,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-21":{"total_spend":1041277.13,"total_new":165068,"total_return":183812,"new_share":0.473137,"pixels":{"FB-M31-1204-TEST":{"spend":604182.74,"spend_share":0.580232,"new":27743,"returning":110484,"new_share":0.200706,"roi":0.4258569470686965},"IAP-FB-WY-2026-NEW":{"spend":374337.81,"spend_share":0.359499,"new":13056,"returning":55501,"new_share":0.19044,"roi":0.42024924985803597},"IAP-H5-NS-2026-A1":{"spend":47674.88,"spend_share":0.045785,"new":123297,"returning":14718,"new_share":0.893359,"roi":0.3478343541923965},"IAP-NS-COPY1204-AA":{"spend":9639.95,"spend_share":0.009258,"new":383,"returning":1507,"new_share":0.202646,"roi":0.2535939753836898},"IAP-NS-11.17-KS新":{"spend":3018.79,"spend_share":0.002899,"new":384,"returning":1147,"new_share":0.250816,"roi":0.45319254303876716},"IAP-NS-M12-0911-WY":{"spend":2422.96,"spend_share":0.002327,"new":153,"returning":455,"new_share":0.251645,"roi":0.4420652297190214},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":52,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-22":{"total_spend":1107084.14,"total_new":182474,"total_return":180448,"new_share":0.502791,"pixels":{"FB-M31-1204-TEST":{"spend":530963.9,"spend_share":0.479606,"new":23556,"returning":91298,"new_share":0.205095,"roi":0.4041208966089785},"IAP-FB-WY-2026-NEW":{"spend":499389.21,"spend_share":0.451085,"new":16445,"returning":67332,"new_share":0.196295,"roi":0.406617833266762},"IAP-H5-NS-2026-A1":{"spend":52392.69,"spend_share":0.047325,"new":140922,"returning":15980,"new_share":0.898153,"roi":0.36885606764989537},"IAP-NS-COPY1204-AA":{"spend":11852.45,"spend_share":0.010706,"new":660,"returning":2041,"new_share":0.244354,"roi":0.29049143746651535},"IAP-NS-11.17-KS新":{"spend":9711.51,"spend_share":0.008772,"new":741,"returning":3460,"new_share":0.176387,"roi":0.3841915869931658},"IAP-NS-M12-0911-WY":{"spend":2774.38,"spend_share":0.002506,"new":82,"returning":337,"new_share":0.195704,"roi":0.29028664674630006},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":68,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-23":{"total_spend":922991.47,"total_new":143310,"total_return":162781,"new_share":0.468194,"pixels":{"IAP-FB-WY-2026-NEW":{"spend":448194.42,"spend_share":0.485589,"new":16669,"returning":64041,"new_share":0.20653,"roi":0.38265706251095233},"FB-M31-1204-TEST":{"spend":407337.73,"spend_share":0.441323,"new":20503,"returning":80875,"new_share":0.202243,"roi":0.411396549342483},"IAP-H5-NS-2026-A1":{"spend":44814.46,"spend_share":0.048553,"new":104566,"returning":12546,"new_share":0.892872,"roi":0.28334021101671203},"IAP-NS-11.17-KS新":{"spend":10338.92,"spend_share":0.011202,"new":853,"returning":3350,"new_share":0.20295,"roi":0.33571499092748563},"IAP-NS-COPY1204-AA":{"spend":8678.6,"spend_share":0.009403,"new":494,"returning":1556,"new_share":0.240976,"roi":0.28265039614684395},"IAP-NS-M12-0911-WY":{"spend":3627.34,"spend_share":0.00393,"new":147,"returning":413,"new_share":0.2625,"roi":0.35482669118417354},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":78,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-24":{"total_spend":705580.59,"total_new":71324,"total_return":131010,"new_share":0.352506,"pixels":{"IAP-FB-WY-2026-NEW":{"spend":371222.37,"spend_share":0.526123,"new":15040,"returning":56996,"new_share":0.208784,"roi":0.4217481864118265},"FB-M31-1204-TEST":{"spend":303664.14,"spend_share":0.430375,"new":15873,"returning":66335,"new_share":0.193083,"roi":0.44891396572212966},"IAP-H5-NS-2026-A1":{"spend":17182.55,"spend_share":0.024352,"new":39484,"returning":4048,"new_share":0.907011,"roi":0.2640491299021391},"IAP-NS-11.17-KS新":{"spend":4927.54,"spend_share":0.006984,"new":560,"returning":2308,"new_share":0.195258,"roi":0.3939691480941809},"IAP-NS-COPY1204-AA":{"spend":4876.61,"spend_share":0.006911,"new":136,"returning":846,"new_share":0.138493,"roi":0.17871911655842893},"IAP-NS-M12-0911-WY":{"spend":3355.21,"spend_share":0.004755,"new":134,"returning":435,"new_share":0.235501,"roi":0.34078177580538926},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":352.17,"spend_share":0.000499,"new":8,"returning":42,"new_share":0.16,"roi":0.016036192747820654},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":89,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-25":{"total_spend":815881.44,"total_new":50021,"total_return":141126,"new_share":0.261689,"pixels":{"FB-M31-1204-TEST":{"spend":425985.91,"spend_share":0.522117,"new":15563,"returning":78570,"new_share":0.16533,"roi":0.4505171434543457},"IAP-FB-WY-2026-NEW":{"spend":353089.21,"spend_share":0.43277,"new":13012,"returning":52554,"new_share":0.198457,"roi":0.4329484101312526},"IAP-NS-11.17-KS新":{"spend":21583.47,"spend_share":0.026454,"new":961,"returning":5325,"new_share":0.152879,"roi":0.4671855809561669},"IAP-NS-COPY1204-AA":{"spend":5641.51,"spend_share":0.006915,"new":188,"returning":1231,"new_share":0.132488,"roi":0.2395391602602849},"IAP-H5-NS-2026-A1":{"spend":4811.92,"spend_share":0.005898,"new":20097,"returning":2773,"new_share":0.878749,"roi":0.36181209641889306},"IAP-NS-M12-0911-WY":{"spend":3569.56,"spend_share":0.004375,"new":125,"returning":500,"new_share":0.2,"roi":0.39570724318963685},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":1199.86,"spend_share":0.001471,"new":30,"returning":172,"new_share":0.148515,"roi":0.041972330938609505},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":45,"returning":1,"new_share":0.978261,"roi":null}}},"2026-11-26":{"total_spend":941662.02,"total_new":45518,"total_return":138969,"new_share":0.246727,"pixels":{"FB-M31-1204-TEST":{"spend":507929.37,"spend_share":0.539397,"new":15358,"returning":78538,"new_share":0.163564,"roi":0.41838963222386605},"IAP-FB-WY-2026-NEW":{"spend":376355.5,"spend_share":0.399672,"new":12234,"returning":51883,"new_share":0.190807,"roi":0.40556653508982865},"IAP-NS-11.17-KS新":{"spend":34839.9,"spend_share":0.036998,"new":799,"returning":4351,"new_share":0.155146,"roi":0.36984639459355506},"IAP-NS-COPY1204-AA":{"spend":12413.41,"spend_share":0.013182,"new":267,"returning":1580,"new_share":0.144559,"roi":0.31438622376929465},"IAP-H5-NS-2026-A1":{"spend":5281.96,"spend_share":0.005609,"new":16662,"returning":2041,"new_share":0.890873,"roi":0.49291395523631376},"IAP-NS-M12-0911-WY":{"spend":3565.62,"spend_share":0.003787,"new":128,"returning":523,"new_share":0.196621,"roi":0.3584506859957034},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":1276.26,"spend_share":0.001355,"new":10,"returning":53,"new_share":0.15873,"roi":0.06311224358672997},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":60,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-27":{"total_spend":976717.0,"total_new":48827,"total_return":153373,"new_share":0.241479,"pixels":{"FB-M31-1204-TEST":{"spend":544513.28,"spend_share":0.557493,"new":22442,"returning":89771,"new_share":0.199995,"roi":0.4278416088786668},"IAP-FB-WY-2026-NEW":{"spend":389562.84,"spend_share":0.398849,"new":13234,"returning":55246,"new_share":0.193254,"roi":0.3966528098239554},"IAP-NS-11.17-KS新":{"spend":20499.44,"spend_share":0.020988,"new":1333,"returning":4643,"new_share":0.223059,"roi":0.4085297908625797},"IAP-NS-COPY1204-AA":{"spend":13967.21,"spend_share":0.0143,"new":326,"returning":1399,"new_share":0.188986,"roi":0.272634143254093},"IAP-H5-NS-2026-A1":{"spend":4685.52,"spend_share":0.004797,"new":11360,"returning":1850,"new_share":0.859955,"roi":0.36886801230172955},"IAP-NS-M12-0911-WY":{"spend":3281.87,"spend_share":0.00336,"new":110,"returning":451,"new_share":0.196078,"roi":0.2917519798163852},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":206.84,"spend_share":0.000212,"new":0,"returning":13,"new_share":0.0,"roi":0.03459552310964997},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":22,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-28":{"total_spend":964102.72,"total_new":50931,"total_return":161618,"new_share":0.23962,"pixels":{"FB-M31-1204-TEST":{"spend":514890.64,"spend_share":0.534062,"new":20973,"returning":88823,"new_share":0.191018,"roi":0.4268987134394208},"IAP-FB-WY-2026-NEW":{"spend":416392.84,"spend_share":0.431897,"new":15901,"returning":66939,"new_share":0.191948,"roi":0.43219973617701973},"IAP-NS-11.17-KS新":{"spend":15806.77,"spend_share":0.016395,"new":711,"returning":2681,"new_share":0.209611,"roi":0.3961336157228833},"IAP-NS-COPY1204-AA":{"spend":8727.47,"spend_share":0.009052,"new":279,"returning":937,"new_share":0.229441,"roi":0.3221557394067238},"IAP-H5-NS-2026-A1":{"spend":4714.91,"spend_share":0.00489,"new":12852,"returning":1686,"new_share":0.884028,"roi":0.4028042450439139},"IAP-NS-M12-0911-WY":{"spend":3458.23,"spend_share":0.003587,"new":169,"returning":523,"new_share":0.24422,"roi":0.3596004487844938},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":111.86,"spend_share":0.000116,"new":1,"returning":29,"new_share":0.033333,"roi":0.06763522259967816},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":45,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-29":{"total_spend":865242.36,"total_new":44730,"total_return":150202,"new_share":0.229465,"pixels":{"FB-M31-1204-TEST":{"spend":426671.22,"spend_share":0.493123,"new":16606,"returning":77563,"new_share":0.176343,"roi":0.42064685389138745},"IAP-FB-WY-2026-NEW":{"spend":413945.84,"spend_share":0.478416,"new":17369,"returning":69032,"new_share":0.201028,"roi":0.44739572781791936},"IAP-NS-11.17-KS新":{"spend":9979.47,"spend_share":0.011534,"new":279,"returning":1243,"new_share":0.183311,"roi":0.34475709812244537},"IAP-NS-COPY1204-AA":{"spend":6848.99,"spend_share":0.007916,"new":134,"returning":612,"new_share":0.179625,"roi":0.22540923537631097},"IAP-H5-NS-2026-A1":{"spend":5953.54,"spend_share":0.006881,"new":10194,"returning":1410,"new_share":0.87849,"roi":0.38783472119108964},"IAP-NS-M12-0911-WY":{"spend":1738.58,"spend_share":0.002009,"new":76,"returning":318,"new_share":0.192893,"roi":0.4624586426854099},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":104.72,"spend_share":0.000121,"new":2,"returning":24,"new_share":0.076923,"roi":0.05351142093200917},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":70,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-30":{"total_spend":701048.2,"total_new":36426,"total_return":125468,"new_share":0.224999,"pixels":{"IAP-FB-WY-2026-NEW":{"spend":361718.41,"spend_share":0.515968,"new":13758,"returning":56460,"new_share":0.195933,"roi":0.39970278826560146},"FB-M31-1204-TEST":{"spend":320620.26,"spend_share":0.457344,"new":12261,"returning":65857,"new_share":0.156955,"roi":0.43041290594986104},"IAP-NS-COPY1204-AA":{"spend":6946.12,"spend_share":0.009908,"new":240,"returning":1068,"new_share":0.183486,"roi":0.2972905701312387},"IAP-H5-NS-2026-A1":{"spend":5107.57,"spend_share":0.007286,"new":9917,"returning":1135,"new_share":0.897304,"roi":0.4253666126944908},"IAP-NS-11.17-KS新":{"spend":4509.73,"spend_share":0.006433,"new":91,"returning":480,"new_share":0.15937,"roi":0.4321999341423988},"IAP-NS-M12-0911-WY":{"spend":1831.05,"spend_share":0.002612,"new":93,"returning":326,"new_share":0.221957,"roi":0.4267182343464133},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":169.93,"spend_share":0.000242,"new":26,"returning":121,"new_share":0.176871,"roi":0.39217699052551047},"FB-IAp-NS-1130-QS":{"spend":145.13,"spend_share":0.000207,"new":6,"returning":21,"new_share":0.222222,"roi":0.007440632536346723},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":34,"returning":0,"new_share":1.0,"roi":null}}},"2026-12-01":{"total_spend":751541.15,"total_new":63361,"total_return":139293,"new_share":0.312656,"pixels":{"FB-M31-1204-TEST":{"spend":381367.14,"spend_share":0.507447,"new":14311,"returning":78342,"new_share":0.154458,"roi":0.4341237763012304},"IAP-FB-WY-2026-NEW":{"spend":348224.57,"spend_share":0.463347,"new":12649,"returning":52350,"new_share":0.194603,"roi":0.41613616454749297},"IAP-H5-NS-2026-A1":{"spend":10341.01,"spend_share":0.01376,"new":35881,"returning":6417,"new_share":0.848291,"roi":0.34423733803564643},"IAP-NS-COPY1204-AA":{"spend":5494.52,"spend_share":0.007311,"new":271,"returning":987,"new_share":0.215421,"roi":0.272019201131309},"IAP-NS-11.17-KS新":{"spend":3795.76,"spend_share":0.005051,"new":76,"returning":469,"new_share":0.13945,"roi":0.3925586665121082},"IAP-NS-M12-0911-WY":{"spend":1564.65,"spend_share":0.002082,"new":110,"returning":359,"new_share":0.234542,"roi":0.5463358738375994},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":691.47,"spend_share":0.00092,"new":48,"returning":356,"new_share":0.118812,"roi":0.5394782752686306},"FB-IAp-NS-1130-QS":{"spend":62.03,"spend_share":8.3e-05,"new":2,"returning":13,"new_share":0.133333,"roi":0.24518831210704498},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":13,"returning":0,"new_share":1.0,"roi":null}}},"2026-12-02":{"total_spend":771975.95,"total_new":49276,"total_return":135571,"new_share":0.266577,"pixels":{"FB-M31-1204-TEST":{"spend":409706.03,"spend_share":0.530724,"new":14307,"returning":78027,"new_share":0.154948,"roi":0.39858334379164495},"IAP-FB-WY-2026-NEW":{"spend":344047.96,"spend_share":0.445672,"new":12898,"returning":52771,"new_share":0.196409,"roi":0.4146964679749881},"IAP-H5-NS-2026-A1":{"spend":8053.39,"spend_share":0.010432,"new":21701,"returning":3359,"new_share":0.865962,"roi":0.3908471125824032},"IAP-NS-11.17-KS新":{"spend":4541.73,"spend_share":0.005883,"new":85,"returning":499,"new_share":0.145548,"roi":0.38630033291278876},"IAP-NS-COPY1204-AA":{"spend":4331.53,"spend_share":0.005611,"new":148,"returning":527,"new_share":0.219259,"roi":0.2866805255879562},"IAP-NS-M12-0911-WY":{"spend":1065.85,"spend_share":0.001381,"new":95,"returning":286,"new_share":0.249344,"roi":0.48797982361495523},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":136.4,"spend_share":0.000177,"new":7,"returning":72,"new_share":0.088608,"roi":0.2290217082111437},"FB-IAp-NS-1130-QS":{"spend":85.03,"spend_share":0.00011,"new":7,"returning":30,"new_share":0.189189,"roi":0.20395121721745263},"FB-IAP-NS-1110-H5-A1":{"spend":8.03,"spend_share":1e-05,"new":0,"returning":0,"new_share":null,"roi":0.0},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":28,"returning":0,"new_share":1.0,"roi":null}}},"2026-12-03":{"total_spend":707211.58,"total_new":36937,"total_return":120132,"new_share":0.235164,"pixels":{"FB-M31-1204-TEST":{"spend":366727.06,"spend_share":0.518554,"new":11790,"returning":69693,"new_share":0.144693,"roi":0.3981655977827216},"IAP-FB-WY-2026-NEW":{"spend":319947.53,"spend_share":0.452407,"new":10582,"returning":46169,"new_share":0.186464,"roi":0.3995493172646152},"IAP-H5-NS-2026-A1":{"spend":8945.68,"spend_share":0.012649,"new":14129,"returning":2002,"new_share":0.875891,"roi":0.4110070899026122},"IAP-NS-COPY1204-AA":{"spend":6038.93,"spend_share":0.008539,"new":237,"returning":1168,"new_share":0.168683,"roi":0.28982185403705624},"IAP-NS-11.17-KS新":{"spend":3004.37,"spend_share":0.004248,"new":34,"returning":315,"new_share":0.097421,"roi":0.3094956140555258},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":1229.24,"spend_share":0.001738,"new":59,"returning":533,"new_share":0.099662,"roi":0.4461711390778042},"IAP-NS-M12-0911-WY":{"spend":758.35,"spend_share":0.001072,"new":38,"returning":163,"new_share":0.189055,"roi":0.7060998536295905},"FB-IAp-NS-1130-QS":{"spend":525.93,"spend_share":0.000744,"new":27,"returning":89,"new_share":0.232759,"roi":0.02898936930770255},"FB-IAP-NS-1110-H5-A1":{"spend":34.49,"spend_share":4.9e-05,"new":0,"returning":0,"new_share":null,"roi":0.0},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":41,"returning":0,"new_share":1.0,"roi":null}}}},"summary":{"total_spend":27795620.19,"total_new":4008326,"total_return":4914220,"new_share":0.449236,"avg_daily_spend":926520.67,"first_day_spend":647904.65,"last_day_spend":707211.58}}</script>
 <script>
-const D=[
-// ===== 日本 =====
-{name:"LINEヤフー広告（LY Ads）",company:"LY Corporation（LINE×Yahoo! JAPAN）",region:"日本",country:"日本",type:"信息流/原生/搜索/视频",scale:"LINE MAU 9700万–1.05亿；Yahoo! JAPAN MAU 8500万、月PV 830亿",audience:"全年龄；LINE 20–30岁渗透近98%，Yahoo偏30岁以上有消费意图",access:"需代理",video:"支持（LINE VOOM竖版原生位、Yahoo原生视频、in-stream/CTV）",fit:"高",reason:"覆盖面全日本最大、竖版视频原生位齐全，形态与短剧天然契合；注意2026平台迁移（旧LINE Ads已并入LY Ads）与日文审核",source:"https://www.lycbiz.com/sites/default/files/media/jp/download/LY_Corporation_MediaGuide_EN.pdf"},
-{name:"SmartNews Ads",company:"SmartNews, Inc.（独立公司）",region:"日本",country:"日本",type:"新闻信息流/原生",scale:"全球 MAU 7000万+，日本为核心市场；Nielsen 2025 认证日本新闻App用户数No.1",audience:"20–59岁占60%；约40%用户日常不用社媒——触达社媒盲区的高消费人群",access:"自助",video:"支持（原生图文/视频 Display Ads + Video）",fit:"高",reason:"2025-07上线自助开户，CPC无最低消费、最快1天开投；信息流原生视频+社媒盲区人群，性价比高，适合小额快速测素材",source:"https://ads.smartnews.com/"},
-{name:"Gunosy Ads（含LUCRA）",company:"Gunosy Inc.",region:"日本",country:"日本",type:"新闻信息流/原生",scale:"Gunosy累计下载2200万+；旗下LUCRA为女性向美妆社区",audience:"年龄分布均衡；LUCRA聚集女性用户",access:"自助",video:"支持（原生视频广告）",fit:"高",reason:"新闻信息流+女性向LUCRA矩阵，与25–45岁女性目标受众重合；优先测LUCRA版位（推测）",source:"http://gunosyads.zendesk.com/"},
-{name:"MicroAd",company:"MicroAd Inc.（CyberAgent持股44.33%）",region:"日本",country:"日本",type:"DSP/SSP/视频广告网络",scale:"FY2025营收156.7亿日元、日本占84%；视频广告2025同比翻倍",audience:"效果广告主为主，覆盖大量日本媒体资源",access:"需代理",video:"支持（2025接入Google Ad Manager，扩展in-stream与CTV）",fit:"中",reason:"视频库存与CTV能力强，但需通过销售/代理，适合预算放量阶段",source:"https://freakout.net/zh-hans/publishers"},
-{name:"FreakOut",company:"FreakOut Inc.（东京证交所上市）",region:"日本",country:"日本",type:"DSP/DMP/原生/视频/OTT",scale:"业务覆盖11国含日韩；具体规模未公开",audience:"新闻媒体与OTT场景，品牌与效果兼顾",access:"需代理",video:"支持（原生视频、OTT视频、Rich Media）",fit:"中",reason:"视频与OTT解决方案成熟，准入门槛偏代理，适合品牌向补量；支持TTD/DV360程序化",source:"https://freakout.net/zh-hans/advertisers/"},
-{name:"Zucks",company:"Zucks Inc.（电通Dentsu集团）",region:"日本",country:"日本",type:"移动广告联盟/原生/视频",scale:"月展示450亿次；60%来自手机网页、40% App",audience:"偏次核心与泛用户，游戏行业能力强",access:"需代理",video:"支持（原生、视频、插屏；CPI/CPC/CPV）",fit:"中",reason:"量大、视频格式齐全、有中国实体可中文对接；用户偏游戏/泛流量，短剧需测素材匹配",source:"https://zucks.co.jp/cn/"},
-{name:"i-mobile",company:"i-mobile Co., Ltd.",region:"日本",country:"日本",type:"移动广告网络/激励视频",scale:"日本最大广告网络之一；旗下maio为日本最大App内视频广告网络",audience:"手机网页+App用户；游戏/应用下载人群为主",access:"自助",video:"支持（16:9、3–30秒、≤150MB，另有可玩广告）",fit:"中",reason:"视频规格友好、可玩广告强，但最低预算约$5000且偏App下载/游戏，短剧需验证落地承接",source:"https://alladspecs.com/specs/i-mobile/smartphone-video"},
-{name:"nend",company:"F@N Communications",region:"日本",country:"日本",type:"智能手机广告网络/信息流/原生",scale:"nend.net月访问约1210万；日本最大智能手机广告网络之一",audience:"移动端泛用户，可按性别/关键词/设备定向",access:"自助",video:"待核实（公开规格以Banner/原生/插屏为主）",fit:"中",reason:"定向灵活、可按媒体开关，适合效果补量；短剧竖版视频素材能力待确认",source:"https://thalamus.kochava.com/ad_partners/nend"},
-{name:"ABEMA",company:"CyberAgent / AbemaTV",region:"日本",country:"日本",type:"OTT视频",scale:"25个频道（含韩剧/综艺）；规模未公开",audience:"年轻用户为主，长视频追剧人群",access:"大客户",video:"支持（视频贴片）",fit:"中",reason:"OTT贴片适合品牌曝光、高价值付费用户触达；成本高、非效果投放",source:"https://www.lycbiz.com/sites/default/files/media/jp/download/LY_Corporation_MediaGuide_EN.pdf"},
-{name:"Adways（JANet/CHANet）",company:"Adways Inc.",region:"日本",country:"日本",type:"联盟/效果营销网络",scale:"未公开",audience:"效果/联盟流量",access:"需代理",video:"有限",fit:"低",reason:"以CPA/联盟为主，非视频信息流，短剧匹配度低",source:""},
-{name:"Ameba",company:"CyberAgent",region:"日本",country:"日本",type:"博客/社交/明星内容",scale:"注册用户约1890万（历史数据）",audience:"偏女性娱乐内容用户",access:"待核实",video:"待核实",fit:"待核实",reason:"流量老化，广告产品现状待核实；现重心已转ABEMA，不建议作为短剧主投渠道",source:""},
-{name:"note 广告",company:"note Inc.",region:"日本",country:"日本",type:"内容社区/图文长文",scale:"会员1052万（2025-08）、MAU约657万",audience:"创作者与内容消费者",access:"待核实",video:"待核实",fit:"待核实",reason:"偏长文内容与SEO种草，标准付费广告产品待核实，不适合短剧直接效果投放",source:""},
+const DATA = JSON.parse(document.getElementById('payload').textContent);
+const PIX = [...DATA.pixels].sort((a,b)=>b.total_spend-a.total_spend);
+const CLR = ['#4dd4ff','#7c8cff','#3ddc97','#ffb86b','#ff6b81','#b98cff','#5ee0c0','#f4d35e','#6e9bff','#d98cff'];
+const CMAP = {}; PIX.forEach((p,i)=>CMAP[p.name]=CLR[i%CLR.length]);
+const state = {start:DATA.dates[0], end:DATA.dates[DATA.dates.length-1], selected:new Set(PIX.map(p=>p.name))};
+const $ = s=>document.querySelector(s);
+const fmtUSD = v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'M':v>=1e3?'$'+(v/1e3).toFixed(1)+'K':'$'+v.toFixed(0);
+const fmtInt = v=>v.toLocaleString('en-US');
+const pct = v=>v==null?'—':(v*100).toFixed(1)+'%';
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-// ===== 韩国 =====
-{name:"Kakao Moment",company:"Kakao Corp.",region:"韩国",country:"韩国",type:"通讯生态信息流/原生/视频/私域",scale:"KakaoTalk MAU 4900万、人口渗透94%、日均打开50+次",audience:"30–55岁女性为主（主妇/职场女性）；Kakao Page网文/网漫付费用户与短剧高度重合",access:"需代理",video:"支持（BizBoard、Display、Video前贴/中插/激励、Channel Message）",fit:"高",reason:"韩国短剧首推：国民级流量+付费内容用户重合+KakaoPay支付闭环，私域召回提升LTV；门槛高但跑通后壁垒强",source:"https://koreanads.com/zh/"},
-{name:"Naver Ads",company:"Naver Corp.",region:"韩国",country:"韩国",type:"搜索+信息流+电商+内容生态",scale:"韩国搜索份额67%（另口径76.3%）；用户4800万+；占韩国数字广告支出约46%",audience:"全龄、高意图搜索人群；Blog/Cafe内容信任度高",access:"需代理",video:"支持（Display DA视频、GFA横幅、品牌搜索页视频）",fit:"高",reason:"韩国公域入口，搜索+展示闭环，短剧品牌认知与转化必投；海外主体无法独立开户，须韩国事业者登录证或认证代理",source:"https://www.kickads.co/zh/naver-advertising"},
-{name:"Daum",company:"Kakao Corp.",region:"韩国",country:"韩国",type:"门户/视频/新闻",scale:"未独立公开",audience:"偏30+用户，门户资讯人群",access:"需代理",video:"支持（作为Kakao Moment版位）",fit:"中高",reason:"作为Kakao Moment的流量版位更有价值，单独开户意义不大",source:""},
-{name:"TVING",company:"CJ ENM",region:"韩国",country:"韩国",type:"OTT视频贴片",scale:"MAU约800万+；与Wavve合并推进中",audience:"追剧人群，品牌曝光",access:"大客户",video:"支持（前贴片不可跳过）",fit:"中",reason:"高注意力品牌曝光；优质剧集贴片CPM 18000–35000韩元，成本昂贵，适合品牌势能而非效果拉新",source:"https://koreanads.com/zh/tag/ott"},
-{name:"Wavve",company:"Wavve（SK/三大台背景）",region:"韩国",country:"韩国",type:"OTT视频/FAST",scale:"2026-07升级FAST，152个直播频道（133免费）",audience:"追剧人群",access:"大客户",video:"支持（前贴片视频广告）",fit:"中",reason:"FAST广告支持增长，适合覆盖追剧人群；同为高成本品牌位",source:"https://research.taicca.tw/article/f372efe7-306c-4a33-9f26-9513bbc294b0"},
-{name:"Mobidoo（Sauce）",company:"Mobidoo Co., Ltd.",region:"韩国",country:"韩国",type:"直播电商/短视频营销SaaS",scale:"服务200+品牌；累计直播4.7万场、观众18亿",audience:"电商购物人群",access:"需代理",video:"支持（Clip Booster短视频加热、SauceClip可购物短视频）",fit:"中低",reason:"短视频能力强但偏电商带货链路，适合短剧衍生品，非纯拉新",source:"https://koreatechdesk.com/?p=25310"},
-{name:"DC Inside",company:"DC Inside",region:"韩国",country:"韩国",type:"社区门户（匿名画廊）",scale:"月访问约1.82亿；96.7%流量来自韩国",audience:"匿名社区用户，对广告排斥强",access:"大客户",video:"有限（以Banner/响应式展示为主）",fit:"低",reason:"社区调性与短剧转化冲突，仅适合话题炒作/口碑，不适合直接买量",source:"https://media-index.kochava.com/ad_partners/dc-inside"},
-{name:"Inven",company:"Inven",region:"韩国",country:"韩国",type:"游戏媒体+社区",scale:"日访问100万+",audience:"游戏人群为主",access:"需代理",video:"支持（2025起通过AnyMind引入in-stream视频）",fit:"低",reason:"游戏人群与25–45岁女性情感短剧受众错位；除非投放泛娱乐题材",source:"https://anymindgroup.com/?p=51391"},
-{name:"TNK",company:"TNK Co., Ltd.",region:"韩国",country:"韩国",type:"移动广告网络（激励流量）",scale:"未公开",audience:"激励流量用户",access:"需代理",video:"待核实",fit:"低",reason:"激励流量为主，用户质量与短剧付费匹配度存疑，建议小额验证",source:""},
-{name:"Coupang Ads",company:"Coupang Corp.（纽交所CPNG）",region:"韩国",country:"韩国",type:"电商站内广告/零售媒体（搜索+展示+品牌视频）",scale:"韩国最大电商，月活用户规模未公开统一口径",audience:"Coupang 内购买意向用户；购物场景为主",access:"需代理",video:"支持（品牌视频广告 CPV，App 内视频版位）",fit:"低",reason:"仅向已入驻 Coupang Marketplace 的卖家开放，需韩国主体+店铺认证+履约率≥98.5%等硬指标；电商购买场景与短剧 App 拉新错位。品牌视频日预算最低5万韩元，适合零售转化而非短剧获客",source:"https://koreanads.com/zh/product/f332f794-b1df-528e-8609-64819156cebc"},
-{name:"WEBTOON Advertising",company:"WEBTOON Entertainment（纳斯达克WBTN）/ NAVER",region:"韩国",country:"韩国/全球150国",type:"漫画内容平台广告（品牌内容+展示/视频+激励任务）",scale:"含 Wattpad 生态 MAU 约1.55亿、150国、10+语言、27M+创作者、50万+故事（截至2026-06-30）",audience:"Gen Z 与 MZ 年轻读者，女性占比高，粉丝互动强；漫画读者与短剧受众高度重合",access:"大客户",video:"支持（Premium Home Ad、Viewer-end Ad 支持图片/视频；Full-screen Video Ad 正片前全屏视频）",fit:"中",reason:"6 种品牌内容包（Storytelling/Branded Banner/Branded Episode/Branded WEBTOON/Branded Contest/内容发行）+ 展示视频广告 + Coin Hunter 激励任务。用户重合度高但本质是品牌内容合作，非效果买量；适合短剧 IP 预热与种草，不承担 CPI 回收。无自助后台，仅官网表单询价",source:"https://advertising.webtoon.com/en/home"},
-
-// ===== 全球原生广告 / 内容推荐 =====
-{name:"Taboola（Realize）",company:"Taboola.com Ltd.（纳斯达克TBLA）",region:"全球原生",country:"全球/欧美",type:"内容推荐流原生广告",scale:"月触达约13–14亿独立设备、9000+媒体（含MSN/Yahoo/BBC/CNN）",audience:"新闻/资讯/生活方式读者，年龄偏大，欧美为主",access:"自助",video:"支持（原生视频/Motion Ads/轮播，6–30秒推荐、≤150MB、VAST）",fit:"高",reason:"视频原生+落地页引流模型成熟；最低充值约$500、建议日预算≥$50；落地页要求严（≤3秒加载、须标Advertorial、禁误导标题）",source:"https://openadlibrary.com/zh-hans/blog/small-business-native-ads-budget"},
-{name:"MGID",company:"MGID Inc.",region:"全球原生",country:"全球/亚太拉美",type:"内容推荐原生广告",scale:"亚太月展示55亿+；全球规模未公开",audience:"中长尾媒体读者，价格敏感市场",access:"自助",video:"支持（原生视频，具体规格待核实）",fit:"高",reason:"最低门槛的主流原生网络之一：最低充值$100、日预算约$5、CPC $0.05–0.25；适合低成本验证素材与落地页",source:"https://openadlibrary.com/zh-hans/blog/small-business-native-ads-budget"},
-{name:"Pinterest Ads",company:"Pinterest（纳斯达克PINS）",region:"全球原生",country:"全球",type:"视觉发现信息流广告",scale:"月活4.5亿+，女性用户约60%",audience:"女性偏多、家居/时尚/美妆/生活方式兴趣",access:"自助",video:"支持（Video Pins，CTR比静态图高约35%、完成率约78%）",fit:"高",reason:"女性用户占比高+竖版2:3素材天然适配短剧，是「小媒体」中人群匹配最好的之一；日预算$5起",source:"https://www.10100.com/encyclopedia/6/29360274"},
-{name:"Snapchat Ads",company:"Snap Inc.",region:"全球原生",country:"全球/欧美",type:"全屏竖屏短视频广告",scale:"MAU未公开；2025平均CPM $8.78",audience:"年轻用户为主，25+占比在提升",access:"自助",video:"原生支持（竖屏全屏视频为核心格式）",fit:"高",reason:"竖屏全屏视频与短剧形态天然匹配；日预算$5起、建议$20–50；核心用户偏年轻需靠定向调整",source:"https://www.sprites.ai/guides/snapchat-ads-cost"},
-{name:"Outbrain（Teads Holding）",company:"Outbrain / Teads Holding Co.",region:"全球原生",country:"全球55+国家",type:"内容推荐流原生广告",scale:"渠道商口径月展示约3150亿次、7000+媒体（待核实）",audience:"优质编辑内容读者（CNN/Time/WSJ/Guardian）",access:"自助",video:"支持（规格较严：标题30字符、5MB、15秒为主）",fit:"中高",reason:"预算门槛低于Taboola：最低日预算$20–25、最低存款约$1000；适合小预算起步，但视频创意空间较小",source:"https://openadlibrary.com/zh-hans/blog/small-business-native-ads-budget"},
-{name:"Microsoft Advertising",company:"微软",region:"全球原生",country:"美/加/英为主",type:"搜索+展示+原生+视频/CTV",scale:"官方称覆盖北美15–20%桌面搜索（渠道口径待核实）",audience:"Bing/Yahoo/Outlook/MSN用户，年龄偏大、办公室人群",access:"自助",video:"支持（Audience Network MP4/MOV、15/30秒、16:9；另有CTV）",fit:"中高",reason:"低成本自助入口、官方称无最低费用；视频以横版16:9为主，竖屏短剧素材需改造",source:"https://ads.microsoft.com/"},
-{name:"Reddit Ads",company:"Reddit Inc.（纽交所RDDT）",region:"全球原生",country:"美/英/加为主",type:"社区信息流广告",scale:"MAU口径冲突（1.7亿 vs 5.2亿，待核实）",audience:"按Subreddit兴趣分群，科技/游戏/生活方式为主",access:"自助",video:"支持（CPV计费，视频CPM $2–20）",fit:"中",reason:"CPM低、可按Subreddit精准定向，日预算$5起；用户对硬广敏感，需找到剧情/女性向社区",source:"https://wordstream.com/blog/reddit-advertising-cost"},
-{name:"Revcontent",company:"Revcontent",region:"全球原生",country:"全球",type:"内容推荐原生广告",scale:"自述7500万+月独立用户、4000+发布商、700+ Apple News发布商",audience:"新闻简报/Apple News读者",access:"自助",video:"待核实",fit:"中",reason:"Apple News/简报版位有独特价值；落地页政策最严（顶部+底部双重广告标识、禁仿新闻标题），日预算$50起",source:"https://openadlibrary.com/zh-hans/blog/taboola-alternatives"},
-{name:"TripleLift",company:"TripleLift",region:"全球原生",country:"全球",type:"原生程序化SSP/交易平台",scale:"未公开",audience:"大型发布商信息流用户",access:"大客户",video:"支持（原生视频、组件化原生创意）",fit:"中",reason:"适合已有DSP席位的团队做程序化放量；无传统原生网络式自助控制台，不适合零基础小预算",source:"https://openadlibrary.com/zh-hans/blog/triplelift-review"},
-{name:"Sharethrough",company:"Sharethrough / Equativ",region:"全球原生",country:"全球",type:"信息流原生SSP",scale:"未公开",audience:"信息流用户",access:"大客户",video:"支持（视频素材原生化增强）",fit:"中",reason:"仅通过DSP/代理商购买，无自助入口；无CPC漏斗工具，不适合效果型小预算",source:"https://openadlibrary.com/zh-hant/blog/sharethrough-review"},
-{name:"Yahoo Advertising",company:"Yahoo（Apollo系）",region:"全球原生",country:"美/加/英",type:"搜索+原生/展示/视频",scale:"第三方口径月活3亿+",audience:"邮箱/财经/体育用户，年龄偏大",access:"大客户",video:"支持（15–30秒MP4）",fit:"中",reason:"购买路径说法冲突（Taboola独家原生 vs Yahoo DSP vs Microsoft Audience Network），实操前须向官方确认；DSP门槛高",source:"https://www.getlandra.com/blog/mgid-alternatives"},
-{name:"Newsletter赞助",company:"Morning Brew / The Skimm / Paved等",region:"全球原生",country:"美国为主",type:"邮件简报赞助",scale:"Morning Brew约400万订阅；垂直简报1k–100k不等",audience:"高信任opt-in受众；女性向简报与短剧人群匹配",access:"大客户",video:"不支持原生视频（静态图文+GIF）",fit:"中",reason:"适合品牌认知和「追剧邮件」导流；CPM $30–200、单篇$500–$5000+，无法直接展示竖屏视频",source:"https://inboxcollective.com/understanding-five-different-ad-pricing-models/"},
-{name:"Content.ad",company:"Content.ad",region:"全球原生",country:"全球",type:"内容推荐原生+推送通知",scale:"未公开（规模小于Taboola/Outbrain）",audience:"中小型媒体读者",access:"自助",video:"待核实（以图文原生为主）",fit:"中低",reason:"广告主门槛低、CPC/CPM计费；流量规模有限，适合极低成本补充测试",source:""},
-{name:"Nativo",company:"Nativo（2026-01被Life360收购）",region:"全球原生",country:"美国为主",type:"品牌赞助内容平台",scale:"未公开",audience:"优质编辑内容读者，品牌调性受众",access:"大客户",video:"支持（Native Video、Scroll故事）",fit:"低",reason:"卖的是内容关注度/阅读时长而非点击转化，适合品牌故事，不适合短剧APP下载/落地页引流",source:"https://openadlibrary.com/zh-hans/blog/nativo-review"},
-{name:"Bumble / Match系",company:"Bumble Inc. / Match Group",region:"全球原生",country:"全球",type:"约会社交APP",scale:"未公开广告库存",audience:"25–45岁、女性比例高，与短剧目标人群契合",access:"大客户",video:"不适用（无公开广告位）",fit:"低",reason:"人群匹配好但缺乏可自助购买的广告库存，仅能BD/品牌赞助，待核实",source:""},
-
-// ===== 拉美 =====
-{name:"UOL ADS",company:"Grupo UOL",region:"拉美",country:"巴西",type:"原生+展示+视频+CTV+推送",scale:"覆盖巴西83%互联网用户，2300万独立用户、2.01亿月访问",audience:"巴西大众互联网用户",access:"自助",video:"支持（前贴片、首页重点位、CTV）",fit:"高",reason:"拉美最值得测试的小媒体：门槛极低（最低充值R$10）、自助、支持视频；唯一障碍是需巴西CNPJ/CPF税号，可找本地代理",source:"https://blog.scroogefrog.com?p=5421/"},
-{name:"Globo",company:"Grupo Globo",region:"拉美",country:"巴西",type:"电视+流媒体+门户",scale:"覆盖97%巴西家庭、收视份额56.7%、周触达69%人口",audience:"巴西全民级受众，telenovela文化浓厚",access:"大客户",video:"强支持（电视/CTV/视频）",fit:"中高",reason:"内容与受众调性契合度极高（肥皂剧文化），但需通过代理、预算门槛高",source:"https://m.10100.com/article/147783135"},
-{name:"Mercado Ads",company:"Mercado Libre（纳斯达克MELI）",region:"拉美",country:"巴西/墨西哥/阿根廷等18国",type:"零售媒体（站内+媒体联盟+CTV）",scale:"月活3.5亿+；占拉美零售媒体约60%份额",audience:"购物意图用户",access:"自助",video:"支持（已接入HBO Max/Roku/Disney+/Mercado Play CTV）",fit:"中低",reason:"零售购买意图与短剧情感引流目标错位；CTV资源可用于品牌曝光，蓝标已为官方代理",source:"https://m.adquan.com/case2/detail-354675"},
-{name:"Clarín",company:"Grupo Clarín",region:"拉美",country:"阿根廷",type:"报纸+数字门户",scale:"数字付费订阅64.7万（2025年底）",audience:"阿根廷中老年、新闻读者",access:"大客户",video:"支持（自研Fake Ad全屏HD视频格式）",fit:"中",reason:"视频创新能力强（据称转化率3–4倍），但需代理且受众偏新闻向",source:"http://vps.inma.org/blogs/ideas/post.cfm/clarin-s-fake-ads-campaign-makes-an-impact-through-innovation"},
-{name:"Infobae",company:"Grupo Infobae",region:"拉美",country:"阿根廷/拉美西语区",type:"数字新闻门户",scale:"未公开（拉美头部新闻门户之一）",audience:"西语新闻读者",access:"需代理",video:"支持（待核实）",fit:"中",reason:"拉美头部西语新闻门户，适合区域覆盖；自助入口待核实",source:""},
-{name:"Terra",company:"Terra Networks（Telefónica系）",region:"拉美",country:"巴西及拉美西语区",type:"门户/内容媒体",scale:"巴西娱乐类搜索可见度第3；MAU未公开",audience:"大众新闻/娱乐读者",access:"需代理",video:"支持（待核实）",fit:"中",reason:"门户流量可观但自助入口待核实，适合代理打包采购",source:""},
-
-// ===== 中东 =====
-{name:"Shahid / MBC",company:"MBC Group（沙特PIF控股）",region:"中东",country:"MENA阿语区",type:"AVOD+SVOD流媒体+54个直播频道",scale:"Shahid 2025营收SAR 14亿，其中广告收入SAR 2.361亿（+27.1%）",audience:"阿拉伯家庭，全年龄段，斋月观看高峰",access:"大客户",video:"强支持（AVOD贴片/信息流视频）",fit:"中高",reason:"阿语用户对情感剧/家庭剧接受度高、AVOD增长快；需通过MBC Media Solutions销售/代理，无自助",source:"https://worldscreen.com/mbc-group-reports-2025-growth/"},
-{name:"Anghami",company:"Anghami Inc.（纳斯达克ANGH）",region:"中东",country:"MENA 16国",type:"音乐/娱乐流媒体（含广告支持层+OSN+视频）",scale:"注册用户1.3亿+、付费订阅350万+；2025营收$9930万",audience:"年轻人、音乐爱好者",access:"需代理",video:"有限（主场景音乐/音频，视频库存待核实）",fit:"中低",reason:"用户量大但音频场景为主，竖屏短剧视频广告位有限，待核实",source:"https://www.prnewswire.com/news-releases/anghami-reports-fy2025-revenue-of-99-3m-up-27-on-3-5m-subscribers-and-landmark-strategic-partnerships-302759534.html"},
-{name:"Yalla",company:"Yalla Group（纽交所YALA）",region:"中东",country:"MENA（沙特/阿联酋）",type:"语音社交+休闲游戏APP",scale:"2025 Q4平均MAU 4484万、付费用户1044万",audience:"MENA本地社交/游戏用户，语音聊天文化",access:"大客户",video:"不适用（语音/游戏场景）",fit:"低",reason:"用户量可观但缺乏可购买的视频广告位，仅BD/品牌合作，待核实",source:"https://www.sec.gov/Archives/edgar/data/1794350/000179435026000002/yala-ex99_1.htm"},
-{name:"Jawaker",company:"Stillfront（瑞典）",region:"中东",country:"MENA",type:"阿语棋牌/卡牌游戏",scale:"未公开",audience:"阿语棋牌用户",access:"大客户",video:"不适用",fit:"低",reason:"未发现公开广告投放入口，归属与产品现状待核实",source:""},
-
-// ===== 东南亚 · 印尼 =====
-{name:"IDN Media",company:"IDN（IDN Times/Popbela/Popmama）",region:"东南亚",country:"印尼",type:"数字媒体矩阵+原生/信息流+OTT",scale:"7000万+ MAU（公司自报）",audience:"千禧一代+Z世代，年轻城市高学历；已上线中文短剧合作频道",access:"需代理",video:"支持",fit:"高",reason:"年轻娱乐受众+已开设中国短剧频道，生态匹配度最高；通过IDN Creative做品牌内容+视频制作",source:"https://www.idn.media/"},
-{name:"Vidio",company:"Emtek Media",region:"东南亚",country:"印尼",type:"OTT视频+AVOD/程序化",scale:"5000万+ MAU，月广告展示20亿+；410万付费订阅",audience:"体育+本土剧+综艺，泛娱乐人群",access:"大客户",video:"支持（VAST视频广告）",fit:"高",reason:"印尼第一OTT、广告变现体系成熟，竖屏短剧可直接贴片/信息流；程序化经Magnite SpringServe",source:"https://www.marketing-interactive.com/"},
-{name:"detik.com",company:"Trans Media（CT Corp）",region:"东南亚",country:"印尼",type:"新闻门户+信息流/原生",scale:"约1.71亿–2.08亿月访问（口径待核实）",audience:"全年龄大众，突发新闻/娱乐/体育，男性略多",access:"需代理",video:"支持（视频广告位）",fit:"中",reason:"流量巨大但受众宽泛、非精准女性向，适合品牌曝光而非效果转化",source:""},
-{name:"Kompas / Grid",company:"Kompas Gramedia",region:"东南亚",country:"印尼",type:"新闻门户矩阵+原生",scale:"Kompas约2亿月访问（口径待核实）",audience:"偏严肃新闻、中高收入、城市为主",access:"需代理",video:"部分支持",fit:"中",reason:"品牌安全高但内容调性偏严肃，爽剧素材需软化处理",source:""},
-{name:"Liputan6",company:"Trans Media",region:"东南亚",country:"印尼",type:"新闻门户+视频新闻",scale:"自然搜索月访问约910万",audience:"大众新闻+视频消费者",access:"需代理",video:"支持（视频新闻位）",fit:"中",reason:"与detik同集团可打包，适合作为补充覆盖",source:""},
-{name:"Tokopedia / Blibli / Bukalapak",company:"GoTo / Blibli Tiket / Bukalapak",region:"东南亚",country:"印尼",type:"电商站内搜索+商品信息流",scale:"Tokopedia 1200万+商家；月访问未公开",audience:"购物意图用户",access:"自助",video:"有限（主图/短视频）",fit:"低",reason:"电商广告以卖货为目标、素材形态受限，非短剧APP安装合适场景",source:""},
-
-// ===== 东南亚 · 泰国 =====
-{name:"LINE Thailand Ads",company:"LINE Thailand（LY Corp）",region:"东南亚",country:"泰国",type:"即时通讯+信息流（Chat列表/VOOM/TODAY）",scale:"5600万+用户（代理商数据）；泰国国民App",audience:"全年龄，女性用户多，私域闭环强",access:"自助",video:"支持（视频/动态广告，2024新增格式）",fit:"高",reason:"泰国覆盖率极高、支持视频与App转化目标，可沉淀LINE OA私域承接",source:""},
-{name:"Sanook",company:"Tencent（2016全资收购）",region:"东南亚",country:"泰国",type:"门户+新闻/娱乐+信息流",scale:"4000万+月独立访客；80%+移动流量",audience:"城市18–44岁，娱乐/新闻/星座",access:"需代理",video:"支持",fit:"高",reason:"泰国第一大门户、年轻娱乐受众，腾讯体系对中文内容接受度高",source:""},
-{name:"Kapook",company:"Bundit Center Co., Ltd.",region:"东南亚",country:"泰国",type:"娱乐门户+信息流",scale:"3000万–5900万月访问",audience:"大众娱乐、生活、女性向内容较多",access:"需代理",video:"支持（官方列Video Advertising）",fit:"中高",reason:"娱乐生活调性+官方视频广告产品，适合情感剧素材",source:""},
-{name:"TrueID",company:"True Corporation",region:"东南亚",country:"泰国",type:"OTT视频+AVOD",scale:"泰国VOD用户份额约12%；MAU未公开",audience:"本土原创+英超+动漫，年轻男性较多",access:"大客户",video:"支持（OTT贴片）",fit:"中高",reason:"本土内容生态成熟，适合视频贴片但受众偏男性",source:""},
-{name:"Pantip",company:"Pantip.com",region:"东南亚",country:"泰国",type:"社区论坛（泰国最大UGC社区）",scale:"月访问量级存疑，待核实",audience:"全年龄，话题讨论深度用户，信任度高",access:"需代理",video:"有限",fit:"中",reason:"社区信任度高适合口碑种草，但硬广易被排斥",source:""},
-{name:"MThai / Thairath",company:"MThai / Thairath",region:"东南亚",country:"泰国",type:"新闻娱乐门户",scale:"约3220万 / 2360万月访问",audience:"大众新闻/娱乐",access:"需代理",video:"部分支持",fit:"中",reason:"流量中等、新闻调性偏严肃，作为补充覆盖",source:""},
-
-// ===== 东南亚 · 越南 =====
-{name:"Zalo Ads",company:"VNG Corporation",region:"东南亚",country:"越南",type:"即时通讯+社交+信息流广告",scale:"6000万–7400万 MAU，占越南网民95%+",audience:"全年龄，国民通讯工具，私域+支付+电商闭环",access:"自助",video:"支持（视频广告、App安装广告）",fit:"高",reason:"覆盖率第一、支持App Install目标、私域承接强，越南短剧投放首选；企业账号需越南营业执照或代理",source:""},
-{name:"Kenh14",company:"VnExpress / FPT",region:"东南亚",country:"越南",type:"娱乐/青少年门户+信息流",scale:"2600万–2900万月访问",audience:"Gen Z+千禧一代，娱乐/时尚/八卦，年轻女性较多",access:"需代理",video:"支持（6–60秒视频广告）",fit:"高",reason:"年轻娱乐调性+明确视频广告产品，最贴短剧受众",source:"https://billionmedia.com/"},
-{name:"VNG（Zing MP3 / Zing News）",company:"VNG Corporation",region:"东南亚",country:"越南",type:"娱乐/音乐/新闻矩阵",scale:"Zing.vn约1.4亿月独立访客（待核实）",audience:"年轻娱乐/音乐用户",access:"需代理",video:"支持",fit:"中高",reason:"Zalo生态延伸，可做音乐/娱乐场景补量",source:""},
-{name:"VnExpress",company:"FPT Online（FPT集团）",region:"东南亚",country:"越南",type:"新闻门户+原生/程序化",scale:"1.51亿月访问；60%男性/40%女性，72%移动",audience:"城市18–45岁，25–34占比最高，偏男性高知",access:"大客户",video:"部分支持",fit:"中",reason:"流量第一但受众偏男性、内容严肃，情感爽剧需测试",source:""},
-{name:"Báo mới",company:"VNG Corporation",region:"东南亚",country:"越南",type:"新闻聚合App+信息流",scale:"约3520万月独立访客",audience:"大众新闻读者，覆盖广",access:"需代理",video:"部分支持",fit:"中",reason:"新闻聚合场景可做泛覆盖，非强娱乐场景",source:""},
-
-// ===== 东南亚 · 菲律宾 =====
-{name:"ABS-CBN（iWantTFC）",company:"ABS-CBN Corporation",region:"东南亚",country:"菲律宾",type:"电视/OTT+新闻娱乐门户+原生",scale:"1240万数字MAU；iWantTFC 310万MAU；54%女性",audience:"25–44岁占约49%，娱乐+新闻，家庭向",access:"大客户",video:"支持（Video Rolls）",fit:"高",reason:"官方媒体包明确女性+25–44主力受众，与短剧目标人群高度重合",source:""},
-{name:"GMA Network",company:"GMA Network Inc.",region:"东南亚",country:"菲律宾",type:"电视/OTT+新闻娱乐门户+视频",scale:"2.49亿页面浏览；视频观看400亿次（本地媒体类第一）",audience:"大众娱乐/新闻，女性向综艺受众强",access:"需代理",video:"支持",fit:"高",reason:"最大本地媒体集团、视频观看量第一，女性娱乐受众匹配",source:"https://www.gmanetwork.com/"},
-{name:"Rappler",company:"Rappler Inc.",region:"东南亚",country:"菲律宾",type:"新闻媒体+社区",scale:"月访问未公开",audience:"都市英文受众，偏中高端",access:"需代理",video:"有限",fit:"中低",reason:"新闻调性严肃、受众偏精英，与下沉女性爽剧受众错位",source:""},
-{name:"Spin.ph / Carousell PH",company:"Spin Media / Carousell",region:"东南亚",country:"菲律宾",type:"体育垂直 / 分类信息App",scale:"Spin约109万月访问；Carousell 230万MAU",audience:"男性体育迷 / 城市购物人群",access:"需代理",video:"有限",fit:"低",reason:"受众与内容场景均与情感爽剧错位，不建议列入",source:""},
-
-// ===== 东南亚 · 马来西亚/新加坡 =====
-{name:"The Star（星报在线）",company:"Star Media Group",region:"东南亚",country:"马来西亚",type:"新闻门户+原生/展示",scale:"1967万MAU（出海媒体口径）；官网1100万+月均在线用户",audience:"英文读者、城市、中高收入；品牌信任度58%",access:"大客户",video:"支持",fit:"中高",reason:"马来西亚第一英文门户，信任度高，适合品牌向情感剧",source:""},
-{name:"Astro（Astro GO/sooka/SYOK）",company:"Astro Malaysia Holdings",region:"东南亚",country:"马来西亚",type:"付费电视+OTT+音频+程序化",scale:"530万家庭（67%电视家庭）；1800万数字月独立访客",audience:"多族群（马来/华人/印度），家庭娱乐，跨屏",access:"大客户",video:"支持（跨屏视频广告）",fit:"中高",reason:"覆盖广+可寻址广告+多语言受众数据，适合大预算品牌曝光",source:""},
-{name:"mStar / Malay Mail",company:"Star Media / Malay Mail",region:"东南亚",country:"马来西亚",type:"马来语新闻门户+娱乐",scale:"Malay Mail约1300万MAU；mStar未公开",audience:"马来语受众、大众娱乐",access:"需代理",video:"支持",fit:"中",reason:"马来语市场覆盖补充，需本地化马来语素材",source:""},
-{name:"Sin Chew Daily（星洲网）",company:"Sin Chew Media",region:"东南亚",country:"马来西亚",type:"中文新闻门户",scale:"约550万MAU",audience:"马来西亚华人，中文受众",access:"需代理",video:"部分支持",fit:"中",reason:"华人垂类，适合中文素材短剧测试",source:""},
-
-// ===== 印度 =====
-{name:"ShareChat",company:"Mohalla Tech",region:"印度",country:"印度",type:"社交网络（15+语言）+信息流",scale:"1.8亿+ MAU（公司自报）；生态合计3.25亿+；日视频播放11亿+",audience:"Tier 2/3下沉市场，18–35岁，地区语言用户",access:"自助",video:"支持（9:16竖屏视频，CPM ₹40–120）",fit:"高",reason:"下沉+地区语言+自助App Install目标，已推出微短剧App QuickTV；最低充值₹5000",source:"https://ads.sharechat.com/"},
-{name:"Moj",company:"Mohalla Tech（ShareChat旗下）",region:"印度",country:"印度",type:"短视频平台",scale:"约1.6亿MAU（公司自报）",audience:"下沉、地区语言、短视频重度用户，日均40分钟",access:"自助",video:"支持（信息流短视频、插屏视频）",fit:"高",reason:"印度最大短视频平台之一，竖屏原生场景与短剧素材无缝适配，与ShareChat共用后台",source:""},
-{name:"Josh",company:"VerSe Innovation",region:"印度",country:"印度",type:"短视频平台",scale:"1.79亿MAU/9100万DAU（公司自报，第三方显著更低待核实）",audience:"12种印度语言，80%方言内容；68%来自Tier 2/3城市",access:"需代理",video:"支持（视频广告）",fit:"高",reason:"下沉+方言+短视频，与短剧目标人群高度重合；2023下半年起开放广告，需销售/代理开户",source:"https://www.entrackr.com/"},
-{name:"Dailyhunt",company:"VerSe Innovation",region:"印度",country:"印度",type:"新闻/本地语言内容聚合+信息流",scale:"3.6亿MAU/1.1亿DAU/370亿月PV（FY2024销售包，公司自报）",audience:"15种语言，800+出版伙伴，下沉+地区语言读者",access:"自助",video:"支持（原生+视频广告）",fit:"高",reason:"流量巨大+自助后台+语言定向，适合地区语言短剧规模化投放",source:"https://direct.dailyhunt.in/"},
-{name:"JioAds",company:"Jio Platforms（Reliance）",region:"印度",country:"印度",type:"跨App广告网络+程序化+零售媒体",scale:"2.67亿+注册用户，生态3亿+MAU，程序化触达4.5亿+",audience:"70%+受众在三线以下城市，跨Jio全生态",access:"自助",video:"支持（Display/Video/Native/Rich Media/PLA）",fit:"高",reason:"下沉覆盖极广+多格式视频+程序化，印度本土最大广告生态之一；GoLocal面向中小企业",source:"https://jioads.jio.com/"},
-{name:"JioHotstar",company:"JioStar（Reliance-Disney合资）",region:"印度",country:"印度",type:"OTT视频+AVOD/SVOD",scale:"5亿+用户，每周触达8亿+观众",audience:"全印度、19种语言，体育+娱乐大众；已内置短剧品牌Tadka",access:"大客户",video:"支持（贴片/分屏/品牌植入）",fit:"高",reason:"印度最大OTT且已自建短剧频道，既是投放渠道也是竞品动向，建议持续跟踪",source:""},
-{name:"Inshorts",company:"Inshorts（Beacon Inside）",region:"印度",country:"印度",type:"短新闻摘要App+信息流",scale:"公司称1亿+活跃，第三方称1000万MAU（待核实）",audience:"82%男性，78%为18–35岁，都市英文读者",access:"需代理",video:"支持（Banner/视频/文章/全天包断）",fit:"中低",reason:"受众偏男性+新闻场景，与下沉女性爽剧受众错位",source:""}
-];
-const cols=["name","region","country","type","scale","audience","access","video","fit","reason","source"];
-function unique(k){return [...new Set(D.map(d=>d[k]).filter(Boolean))]}
-function fillSelect(id,k){const s=document.getElementById(id);unique(k).sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)})}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function render(){
-  const rg=document.getElementById("fRegion").value, ac=document.getElementById("fAccess").value,
-        ty=document.getElementById("fType").value, fi=document.getElementById("fFit").value,
-        q=document.getElementById("fSearch").value.trim().toLowerCase();
-  const rows=D.filter(d=>(!rg||d.region===rg)&&(!ac||d.access===ac)&&(!ty||d.type===ty)&&(!fi||d.fit===fi)&&
-    (!q||cols.some(k=>String(d[k]||"").toLowerCase().includes(q))));
-  const groups={};rows.forEach(d=>{(groups[d.region]=groups[d.region]||[]).push(d)});
-  let h="";
-  for(const [region,list] of Object.entries(groups)){
-    h+=`<tr class="region-head"><td colspan="9">${esc(region)} · ${list.length} 个平台</td></tr>`;
-    list.forEach(d=>{
-      const accCls=d.access.includes("自助")?"acc-自助":d.access.includes("大客户")?"acc-大客户":"acc-需代理";
-      h+=`<tr>
-        <td class="name">${esc(d.name)}<div style="color:var(--dim);font-weight:400;font-size:11px">${esc(d.company||"")}</div></td>
-        <td>${esc(d.country||"")}</td>
-        <td>${esc(d.type)}</td>
-        <td>${esc(d.scale)}${d.audience?`<div style="color:var(--dim);font-size:11px">${esc(d.audience)}</div>`:""}</td>
-        <td class="${accCls}">${esc(d.access)}</td>
-        <td class="${d.video&&d.video.startsWith("支持")?"yes":"no"}">${esc(d.video)}</td>
-        <td><span class="tag fit-${esc(d.fit)}">${esc(d.fit)}</span></td>
-        <td class="reason">${esc(d.reason)}</td>
-        <td class="src">${d.source?`<a href="${esc(d.source)}" target="_blank" rel="noopener">来源 ↗</a>`:"—"}</td>
-      </tr>`;
-    });
-  }
-  document.getElementById("tbody").innerHTML=h||`<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px">无匹配结果</td></tr>`;
-  document.getElementById("stat").textContent=`显示 ${rows.length} / ${D.length} 个平台`;
-  const cnt=f=>D.filter(d=>d.fit===f).length;
-  document.getElementById("kpis").innerHTML=`
-    <div class="kpi"><div class="n">${D.length}</div><div class="l">收录平台</div></div>
-    <div class="kpi"><div class="n" style="color:var(--hi)">${cnt("高")+cnt("中高")}</div><div class="l">高适合度（优先测试）</div></div>
-    <div class="kpi"><div class="n" style="color:var(--mid)">${cnt("中")+cnt("中低")}</div><div class="l">中适合度（补充验证）</div></div>
-    <div class="kpi"><div class="n" style="color:var(--accent2)">${D.filter(d=>d.access.includes("自助")).length}</div><div class="l">可自助开户</div></div>
-    <div class="kpi"><div class="n" style="color:var(--lo)">${unique("region").length}</div><div class="l">覆盖区域</div></div>`;
+function dates(){return DATA.dates.filter(d=>d>=state.start&&d<=state.end);}
+function day(d){
+  const raw = DATA.daily[d].pixels;
+  const list = [...state.selected].map(n=>{const v=raw[n]||{spend:0,new:0,returning:0};return {name:n,spend:v.spend,new:v.new,returning:v.returning};});
+  const spend = list.reduce((s,x)=>s+x.spend,0);
+  const n = list.reduce((s,x)=>s+x.new,0), r = list.reduce((s,x)=>s+x.returning,0);
+  list.forEach(x=>x.share=spend?x.spend/spend:0);
+  list.sort((a,b)=>b.spend-a.spend);
+  return {date:d,spend,n,r,newShare:n+r?n/(n+r):null,list};
 }
-function exportCSV(){
-  const rg=document.getElementById("fRegion").value, ac=document.getElementById("fAccess").value,
-        ty=document.getElementById("fType").value, fi=document.getElementById("fFit").value,
-        q=document.getElementById("fSearch").value.trim().toLowerCase();
-  const rows=D.filter(d=>(!rg||d.region===rg)&&(!ac||d.access===ac)&&(!ty||d.type===ty)&&(!fi||d.fit===fi)&&
-    (!q||cols.some(k=>String(d[k]||"").toLowerCase().includes(q))));
-  const hdr=["平台","公司","区域","国家/地区","媒体类型","规模","受众","投放方式","视频素材","适合度","理由","来源"];
-  const keys=["name","company","region","country","type","scale","audience","access","video","fit","reason","source"];
-  const csv="\ufeff"+[hdr,...rows.map(r=>keys.map(k=>`"${String(r[k]||"").replace(/"/g,'""')}"`).join(","))].join("\r\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  a.download="短剧出海小媒体清单.csv";a.click();URL.revokeObjectURL(a.href);
+function days(){return dates().map(day);}
+function svgEl(id,w,h){const s=$(id);s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML='';return s;}
+function showTip(el,ev,html){el.innerHTML=html;el.style.display='block';const box=el.parentElement.getBoundingClientRect();let x=ev.clientX-box.left+14,y=ev.clientY-box.top+14;if(x+220>box.width)x-=240;if(y+170>box.height)y-=180;el.style.left=Math.max(4,x)+'px';el.style.top=Math.max(4,y)+'px';}
+function hideTip(el){el.style.display='none';}
+
+function renderKPI(){
+  const all=days(); const sp=all.reduce((s,x)=>s+x.spend,0), n=all.reduce((s,x)=>s+x.n,0), r=all.reduce((s,x)=>s+x.r,0);
+  const items=[['总消耗',fmtUSD(sp),'当前筛选 · USD'],['日均消耗',fmtUSD(sp/(all.length||1)),'按筛选天数'],['新增用户',fmtInt(n),'像素归因口径'],['回流用户',fmtInt(r),'像素归因口径'],['新用户占比',pct(n+r?n/(n+r):null),'新增 / (新增+回流)'],['覆盖',all.length+' 天 · '+state.selected.size+' 像素',DATA.meta.date_start+' 至 '+DATA.meta.date_end]];
+  $('#kpis').innerHTML=items.map(x=>`<div class="kpi"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
 }
-const CARDS=[
-{name:"SmartNews Ads",region:"日本",rows:[["主体要求","海外主体可，2025-07 已开自助后台"],["开户路径","官网在线申请 → 信用卡充值 → 审核通过后投放；代理可选掌慧 HuiiMedia、Madhouse"],["周期","最快 1 天开投；代理通道审核 1–3 工作日"],["最低门槛","CPC 计费，无最低消费（托管/预订位有最低承诺，需询价）"],["素材规格","原生图文 + 视频；9:16 竖版可复用短剧素材，标题与文案必须母语级日文"],["计价","CPC 为主；优质/视频预订位按 CPM 或固定条款"],["归因","支持主流 MMP，建议 AppsFlyer / Adjust"]],warn:"约 40% 用户日常不用社媒——是 Meta/TikTok 覆盖不到的增量人群，值得单独建户验证，不要和 LY Ads 混预算。"},
-{name:"LINEヤフー広告（LY Ads）",region:"日本",rows:[["主体要求","中国主体不能直接开户，需日本法人或认证代理"],["开户路径","选 LY 认证代理（Transcosmos、电通、联蔚数码等）→ 提交营业执照公证 + 法人证件 → 签协议 → 充值"],["周期","代理通道 3–5 天；直客需日本税务登记 7–10 天"],["最低门槛","代理首充常见 30,000 元 / 约 50 万日元；代理服务费 5%–15%"],["素材规格","LINE 视频支持 1:1 / 16:9 / 9:16，MP4/MOV，最大 1GB、最长 600 秒；LY 展示视频 16:9 60 秒；图片文字占比 ≤30%"],["计价","CPM / vCPM / CPC / CPV 均有"],["归因","LY 计测タグ（旧 LINE Tag 已失效，必须换新）"]],warn:"2026-04-01 已合并为 LY Ads，旧 LINE Ads 2026-10 停投、2027-03-31 关停。新建户直接开 LY Ads，别再找旧后台。禁用「最安値」等绝对化用语。"},
-{name:"Gunosy Ads / LUCRA",region:"日本",rows:[["主体要求","有自助后台；海外主体走代理更稳"],["开户路径","Gunosy Ads 管理画面自助开户，或经代理"],["周期","待核实（官方 FAQ 未给明确时效）"],["最低门槛","未公开，建议按 $1,000–3,000 测试预算沟通"],["素材规格","原生图文 + 原生视频；LUCRA 版位女性向，建议重做封面与文案"],["计价","CPC / CPM"],["归因","需向官方确认 MMP 支持清单"]],warn:"LUCRA 是女性向美妆社区，与短剧 25–45 岁女性受众重合度高于 Gunosy 新闻流。建议分版位建户，别合并看数据。"},
-{name:"Kakao Moment",region:"韩国",rows:[["主体要求","必须有韩国事业者登录证 + 韩国银行账户，或走认证代理"],["开户路径","选 Kakao 官方代理 → 提交公证材料 → 韩文落地页合规审查 → 预存 → 建户"],["周期","代理 3–5 天；自行申请 14 天以上且成功率低"],["最低门槛","代理服务费常见月费 1,500–3,000 元 + 消耗佣金 5%–15%（部分代理报 20%–30%，需比价）"],["素材规格","BizBoard 封面按韩剧海报标准；视频需高清，韩语母语校对敬语/半语；剧名按韩式审美重包装"],["计价","CPM / CPC / CPV，Channel Message 按条计费"],["归因","通过代理开通 Kakao Analytics / GA4 对齐"]],warn:"2026 起广告型「친구톡」终止，改为品牌消息；非好友发送需频道好友 5 万+ 且有 알림톡 记录。私域召回是 LTV 关键，别只做拉新。"},
-{name:"Naver Ads",region:"韩国",rows:[["主体要求","不接受海外主体自助，必须 Naver Certified Agency（优先 Gold Partner）"],["开户路径","选 Naver 官网可查的一级代理 → 提交中英文营业执照 + 法人证件 → 签协议 → 预存"],["周期","7–10 工作日；代理可压缩至 3–5 天"],["最低门槛","预存常见 50 万–100 万韩元（约 2,700–5,400 元）；一级代理佣金 5%–8%，二级代理 15%–20%"],["素材规格","Display DA 支持视频；落地页必须有韩语隐私政策与消费者标识；禁用「최고」「최저가보장」等绝对化用语"],["计价","搜索 CPC 起价 70 韩元；展示 CPC 约 80–150 韩元"],["归因","Naver Analytics 4（GA4 对齐版），设 목표 전환값 追踪 ROAS"]],warn:"全球仅约 137 家国际代理，中国大陆合规代理不足 20 家。避开「低价包过」代理——伪造韩国主体一旦查实，账户永久冻结且保证金不退。"},
-{name:"Zalo Ads",region:"越南",rows:[["主体要求","企业账号需越南营业执照或代理资质"],["开户路径","Zalo Ads 后台自助开户，或经本地代理（如 DPS Media）"],["周期","企业资质齐全约 3–7 天"],["最低门槛","未公开统一门槛，建议按 $500–1,000 起测"],["素材规格","视频广告 + App 安装广告；越南语母语文案，避免机翻"],["计价","CPC / CPM，App Install 目标可优化"],["归因","支持主流 MMP，需提前打通 Postback"]],warn:"覆盖越南网民 95%+，是短剧投放首选本土平台。但企业账号资质是硬门槛，没有本地主体就直接找代理，不要卡在开户上。"},
-{name:"ShareChat / Moj",region:"印度",rows:[["主体要求","海外主体可，需印度收款通道（Payoneer / PingPong）"],["开户路径","ShareChat Ads Manager 自助开户，Moj 共用后台"],["周期","资料齐全约 3–5 天"],["最低门槛","最低充值 ₹5,000（约 $60）"],["素材规格","9:16 竖屏原生 + 地区语言字幕；印地语/泰米尔语/泰卢固语需分别出素材"],["计价","CPM ₹40–120，CPC ₹3–15"],["归因","需 GSTIN（非强制但影响收款与发票）"]],warn:"下沉 + 方言 + App Install 目标，是印度最匹配短剧的本土生态。ShareChat 已自建短剧 App QuickTV，既是渠道也是竞品，注意投放策略。"},
-{name:"JioAds",region:"印度",rows:[["主体要求","支持海外广告主，GoLocal 面向中小企业"],["开户路径","JioAds 官网自助开户或 DSP 接入"],["周期","待核实"],["最低门槛","GoLocal 门槛低，具体充值以后台为准"],["素材规格","Display / Video / Native / Rich Media / PLA 多格式；需按语言出版本"],["计价","CPC / CPM，程序化竞价"],["归因","支持程序化 MMP 回传"]],warn:"70%+ 受众在三线以下城市，程序化触达 4.5 亿+。印度下沉市场建议 ShareChat/Moj + JioAds 双渠道并行，单渠道拿不到足够信号。"},
-{name:"Taboola（Realize）",region:"全球原生",rows:[["主体要求","海外主体可自助开户"],["开户路径","Realize 后台在线注册 → 充值 → 建活动"],["周期","审核通过后即可投"],["最低门槛","最低充值约 $500；建议日预算 ≥$50 或 CPA 目标的 10 倍"],["素材规格","原生视频 / Motion Ads / 轮播，MP4/MOV，6–30 秒推荐（最长 90 秒），≤150MB，支持 VAST"],["计价","CPC 为主，逐步转 oCPX"],["归因","Pixel + UTM 全链路；Target CPA 需连续 7 天 50 次转化后才启用"]],warn:"落地页 ≤3 秒加载、顶部显著标注 Advertorial、禁误导标题与虚假倒计时。原生广告 CPA 初期高、随数据积累才下降，$500 试 3 天下结论必然误判。"},
-{name:"MGID",region:"全球原生",rows:[["主体要求","海外主体可自助开户"],["开户路径","官网注册 → 预付充值 → 建活动"],["周期","充值到账即可投"],["最低门槛","最低充值 $100（建议 $650 解锁 CPA Tune）；活动预算限 ≥$50，日预算可低至 $5"],["素材规格","原生视频，具体规格待核实；建议 15–30 秒竖版切片 + 静音字幕"],["计价","预付 CPC，约 $0.05–0.25（娱乐类 $0.03–0.12）"],["归因","Pixel + Postback，按 Widget 做排除"]],warn:"最低门槛的主流原生网络之一，适合低成本验证素材与落地页。预算主要花在买黑名单上——务必按站点/Widget 做排除，早期就要开始。"},
-{name:"Outbrain（Teads Holding）",region:"全球原生",rows:[["主体要求","海外主体可自助开户"],["开户路径","自助注册或经代理，最低存款约 $1,000"],["周期","审核通过后投放"],["最低门槛","月预算 ≥$600（日均 $20，2025-11 起新活动 $25）；允许单日超支 20%"],["素材规格","视频规格较严：标题 30 字符、文件 5MB、15 秒为主"],["计价","CPC"],["归因","conversion tracking + UTM"]],warn:"预算门槛低于 Taboola，但视频创意空间小。公司主体已变更为 Teads Holding，产品名仍为 Outbrain Direct Response，签约前确认合同主体。"},
-{name:"Pinterest / Snapchat",region:"全球原生",rows:[["主体要求","均可自助开户"],["开户路径","Pinterest Ads / Snap Ads Manager 在线注册"],["周期","审核通过后即可投"],["最低门槛","两者日预算均 $5 起；建议 $20–50/天"],["素材规格","Pinterest 竖版 2:3 Video Pins；Snapchat 原生全屏竖版视频——两者都可直接复用短剧 9:16 素材"],["计价","CPC / CPM / CPV；Snap 2025 平均 CPM $8.78"],["归因","官方 Pixel + MMP"]],warn:"Pinterest 女性约 60%、Snapchat 核心用户偏年轻。竖屏匹配度是小媒体里最好的两档，但 Snap 需靠定向把 25–45 人群拉回来。"},
-{name:"UOL ADS",region:"拉美",rows:[["主体要求","需巴西 CNPJ（企业税号）或 CPF（个人税号）"],["开户路径","UOL ADS 自助后台注册，填本地税号；无税号走本地代理/挂靠合规主体"],["周期","资料齐全约数天"],["最低门槛","最低充值 R$10（约 $2），CPC 起 R$0.10；原生建议日预算 R$50 起，展示/视频 R$100 起"],["素材规格","视频广告（前贴片、首页重点位）+ CTV；葡语母语素材"],["计价","CPC / CPM"],["归因","需自行搭建转化追踪"]],warn:"拉美最值得测的小媒体：门槛极低、自助、支持视频，覆盖巴西 83% 网民。唯一障碍是本地税号——这是优先级最高的「需代理」渠道。"},
-{name:"Shahid / MBC",region:"中东",rows:[["主体要求","无自助入口，走 MBC Media Solutions（mms.net）销售或代理"],["开户路径","联系 MBC Media Solutions → 提案 → 排期 → 素材审核"],["周期","按刊期，通常数周"],["最低门槛","大客户制，预算门槛高，需询价"],["素材规格","AVOD 贴片 / 信息流视频；阿语文案母语化，避开斋月内容敏感期，男女演员肢体接触需合规处理"],["计价","CPM / 固定条款"],["归因","需与 MBC 对齐Reporting口径"]],warn:"阿语用户对情感剧/家庭剧接受度高，Shahid 广告收入 2025 同比 +27.1%。但这是品牌曝光位，不适合承担效果回收。"},
-{name:"Coupang Ads",region:"韩国",rows:[["主体要求","仅向已入驻 Coupang Marketplace 的卖家开放；境外主体需韩国事业者登录证 + 本地代理"],["开户路径","先完成 Seller Center 店铺认证 → Ads 模块申请；2024-03 起新增广告资质预审"],["周期","预审通过后约 2 工作日；完整流程更长"],["最低门槛","品牌视频广告日预算最低 50,000 韩元；首充门槛约 100 万韩元（渠道资料）"],["素材规格","品牌视频广告投 Coupang App 内视频版位；购物场景素材，需韩文"],["计价","CPV（按观看计费）；站内搜索/展示另有 CPC/CPM"],["归因","站内 ROAS、VTR、品牌认知度"]],warn:"预审硬指标：近30天订单履约率≥98.5%、退货率≤3.2%、客服响应≤12小时，任一不达标冻结开户。这是零售媒体，不是短剧 App 拉新渠道——除非你已经有 Coupang 店铺且卖实体商品。"},
-{name:"WEBTOON Advertising",region:"韩国/全球",rows:[["主体要求","无自助后台；品牌内容合作走官方销售，仅官网表单询价"],["开户路径","Contact Us 表单 → 商务沟通 → 选广告包 → 创作者匹配 → 素材制作审核"],["周期","品牌内容制作周期长，按项目排期"],["最低门槛","未公开统一门槛，按广告包与创作者层级计价，需询价"],["素材规格","Premium Home Ad（图片/视频）、Viewer-end Ad（图片/视频）、Full-screen Video Ad（正片前全屏）、Series Home Ad（图片）；Branded WEBTOON 为4或8集连载"],["计价","按广告包固定费用；Rate Card 需向官方索取"],["归因","品牌认知与互动指标为主；Coin Hunter 激励任务可做转化"]],warn:"受众重合度高（漫画读者≈短剧受众）但产品本质是品牌内容合作，不是 CPI 买量。适合短剧 IP 预热、漫画联动改编、种草，不适合承担回收。多国投放用 KR 创作者有额外折扣，支持8语言翻译。"}
-];
-const CONTACTS=[
-{cat:"媒体·直投",region:"日本",name:"SmartNews Ads",site:"https://ads.smartnews.com/",siteLabel:"ads.smartnews.com",mail:"ads-promotion@smartnews.com",mailLabel:"ads-promotion@smartnews.com",phone:"开户 https://ads.smartnews.com/bm/signup；表单 https://business.smartnews.com/advertising/get-started-ads",agency:"掌慧 HuiiMedia 自称官方代理（未在 SmartNews 官网核实）；中文媒体包 http://static.smartnews.com/smartnews-ads/key_mediaguide_smartnews_chinese.pdf",short:"",src:"http://about.smartnews.com/en/upload/Press_Release__SmartNews_Ads_Self-serve_-_JP_Comms_-_Q3_2025__Eng_.docx.pdf"},
-{cat:"媒体·直投",region:"日本",name:"LINEヤフー広告（LY Ads）",site:"https://www.lycbiz.jp/",siteLabel:"lycbiz.jp",mail:"ml-lyads-support@lycorp.co.jp",mailLabel:"ml-lyads-support@lycorp.co.jp",phone:"表单 https://www.lycbiz.jp/en/contact（官方注明无法用表单时才发此邮箱）",agency:"Transcosmos、电通等；中文代理未公开",short:"",src:"https://www.lycbiz.jp/en/contact"},
-{cat:"媒体·直投",region:"日本",name:"Gunosy Ads",site:"https://gunosy.co.jp/ad/",siteLabel:"gunosy.co.jp/ad",mail:"",mailLabel:"未公开（官网媒体资料下载页咨询）",phone:"—",agency:"未公开",short:"",src:"https://gunosy.co.jp/ad/"},
-{cat:"媒体·直投",region:"日本",name:"MicroAd",site:"https://www.microad.co.jp/",siteLabel:"microad.co.jp",mail:"",mailLabel:"未公开（仅表单）",phone:"咨询 https://www.microad.co.jp/contact/；资料 https://www.microad.co.jp/contact/brochure/",agency:"微告（上海）广告有限公司，+86 21-3250-6622，microad-cn.com（邮箱 contact@microad-cn.com 仅第三方目录，未在官网核实）",short:"",src:"https://www.microad.co.jp/contact/"},
-{cat:"媒体·直投",region:"日本",name:"FreakOut",site:"https://freakout.net/",siteLabel:"freakout.net",mail:"",mailLabel:"未公开（仅表单）",phone:"表单 https://freakout.net/contact/",agency:"FreakOut China 上海徐汇区复兴中路1237号4楼168室（官网仅列地址）",short:"",src:"https://freakout.net/contact/"},
-{cat:"媒体·直投",region:"日本",name:"Zucks / CARTA MARKETING FIRM",site:"https://zucks.co.jp/cn/",siteLabel:"zucks.co.jp/cn",mail:"",mailLabel:"未公开（zucks_china@cartahd.com 仅第三方展会资料，未在官网核实）",phone:"日本总部 +81-3-4577-1456；中文表单 https://zucks.co.jp/cn/contact/",agency:"Zucks China（上海掌酷思），上海静安区南京西路1728号608室",short:"",src:"http://zucks.co.jp/cn"},
-{cat:"媒体·直投",region:"日本",name:"i-mobile",site:"https://adpf-info.i-mobile.co.jp/",siteLabel:"adpf-info.i-mobile.co.jp",mail:"",mailLabel:"未公开（imir@ 是 IR 邮箱，勿用）",phone:"广告主表单 https://adpf-info.i-mobile.co.jp/form.html",agency:"未公开",short:"maio 已于 2020-12 并入 i-mobile Ad Network",src:"https://adpf-info.i-mobile.co.jp/"},
-{cat:"媒体·直投",region:"日本",name:"ABEMA（CyberAgent）",site:"https://www.cyberagent.co.jp/en/contact/ad",siteLabel:"cyberagent.co.jp/contact/ad",mail:"",mailLabel:"未公开（info@support.abema.tv 是客服邮箱，勿用）",phone:"CyberAgent 广告表单；in-stream 需经 LY Ads 销售申请",agency:"未公开",short:"",src:"https://www.cyberagent.co.jp/en/contact/ad"},
-{cat:"代理·中国",region:"日本",name:"Madhouse",site:"https://www.madhouse.cn/",siteLabel:"madhouse.cn",mail:"info@madhouse-inc.com",mailLabel:"info@madhouse-inc.com",phone:"上海/北京/广州/深圳均有办公室",agency:"Naver 官方列为 Global Growth Partner（China-to-Global specialist）；SmartNews 代理为第三方资料",short:"官网未提及短剧，需确认",src:"https://ads.naver.com/sub/ggp/en"},
-{cat:"代理·韩国",region:"韩国",name:"KoreanAds",site:"https://www.koreanads.com/zh/inquiry",siteLabel:"koreanads.com/zh/inquiry",mail:"sales@koreanads.com",mailLabel:"sales@koreanads.com",phone:"24h 询价表单 https://www.koreanads.com/zh/inquiry",agency:"Naver / Kakao / Olive Young / Toss / TVING / KOBACO 一站式采买",short:"无需韩国主体，支持美元/韩元对公结算",src:"https://koreanads.com/zh/inquiry"},
-{cat:"媒体·直投",region:"韩国",name:"Naver Ads",site:"https://ads.naver.com/sub/ggp/en",siteLabel:"ads.naver.com/sub/ggp/en",mail:"dl_adpartner_global@navercorp.com",mailLabel:"dl_adpartner_global@navercorp.com",phone:"Global Growth Partner 计划；不接受海外主体自助开户",agency:"Madhouse（Naver 官方 Global Growth Partner）",short:"",src:"https://ads.naver.com/sub/ggp/en"},
-{cat:"媒体·直投",region:"韩国",name:"Kakao Moment / Daum",site:"https://moment.kakao.com/",siteLabel:"moment.kakao.com",mail:"support_ads@kakaocorp.com",mailLabel:"support_ads@kakaocorp.com",phone:"官方代理列表 https://kakaobusiness.gitbook.io/global/partner-support/official-kakao-ads-agencies",agency:"官方全球代理列表中无中国代理；Kakao 中国代理说法未在官网核实",short:"需韩国本地公司登记号 + 韩国手机号验证",src:"https://kakaobusiness.gitbook.io/global/partnersupport-1/agencylist"},
-{cat:"媒体·直投",region:"韩国",name:"TVING（CJ ENM）",site:"https://www.tving.com/",siteLabel:"tving.com",mail:"global_ad_sales@cj.net",mailLabel:"global_ad_sales@cj.net",phone:"CJ ENM Contact Us 选 Ad Sales；tving@cj.net 是客服邮箱勿用",agency:"未公开",short:"",src:"https://tvndrama.tving.com/en/faq"},
-{cat:"媒体·直投",region:"韩国",name:"Mobidoo（Sauce）",site:"https://mobidoo.co.kr/en/solution/ad",siteLabel:"mobidoo.co.kr/en/solution/ad",mail:"contact@mobidoo.co.kr",mailLabel:"contact@mobidoo.co.kr",phone:"官网同页表单",agency:"未公开",short:"",src:"https://mobidoo.co.kr/en/solution/ad"},
-{cat:"媒体·直投",region:"韩国",name:"Wavve",site:"https://www.contentwavve.com/",siteLabel:"contentwavve.com",mail:"",mailLabel:"未公开（help@wavve.com 是客服邮箱，勿用）",phone:"可经 KoreanAds 询价",agency:"KoreanAds",short:"",src:"https://koreanads.com/zh/product/d2c0d137-3790-554e-8095-b688a6f0102d"},
-{cat:"媒体·直投",region:"东南亚",name:"IDN Media（IDN Ads）",site:"https://ads.idn.media/",siteLabel:"ads.idn.media",mail:"",mailLabel:"未公开（官网无广告邮箱）",phone:"WhatsApp +62 838-4387-0483（官网 Tanya via WhatsApp）",agency:"IDN Creative（品牌内容+视频制作）",short:"已上线中文短剧合作频道",src:"https://ads.idn.media/"},
-{cat:"媒体·直投",region:"东南亚",name:"detik.com（Adsmart）",site:"https://adsmart.detik.com/",siteLabel:"adsmart.detik.com",mail:"salesadsmart@detik.com / kerjasama@detik.com",mailLabel:"salesadsmart@detik.com（广告销售）",phone:"021-79187722 ext 58062；WhatsApp 087874894730（09:00–18:00 WIB）",agency:"与 Liputan6 同属 Trans Media 可打包",short:"",src:"https://adsmart.detik.com/"},
-{cat:"媒体·直投",region:"东南亚",name:"Kompas / Grid",site:"https://dummy.kompas.com/repo/new-kompasgramedia/en/contact.html",siteLabel:"kompasgramedia 联系表单",mail:"iklangrid@gridnetwork.id",mailLabel:"iklangrid@gridnetwork.id",phone:"部分 Grid 站用 iklangrid@gramedia-majalah.com",agency:"—",short:"",src:"https://intisari.grid.id/contact"},
-{cat:"媒体·直投",region:"东南亚",name:"Vidio",site:"https://www.vidio.com/",siteLabel:"vidio.com",mail:"",mailLabel:"未公开（官网销售页表单）",phone:"Emtek 集团广告销售；Magnite SpringServe 程序化",agency:"未公开",short:"",src:"https://www.vidio.com/"},
-{cat:"媒体·直投",region:"东南亚",name:"LINE Thailand Ads",site:"https://www.lineads.co.th/",siteLabel:"lineads.co.th",mail:"",mailLabel:"未公开（仅表单，无官方邮箱）",phone:"LINE OA 私域承接；代理商开户",agency:"本地代理",short:"",src:"https://www.lineads.co.th/"},
-{cat:"媒体·直投",region:"东南亚",name:"Sanook（腾讯）",site:"https://www.sanook.com/",siteLabel:"sanook.com",mail:"Ads_TTH@nicehit.co.th",mailLabel:"Ads_TTH@nicehit.co.th（销售代理 Nice Hit）",phone:"+66 02-657-0300",agency:"Nice Hit（Sanook 销售代理）；腾讯广告海外销售",short:"",src:"https://www.nicehit.co.th/"},
-{cat:"媒体·直投",region:"东南亚",name:"Kapook",site:"https://www.kapook.com/",siteLabel:"kapook.com",mail:"Ads_TTH@nicehit.co.th",mailLabel:"Ads_TTH@nicehit.co.th（销售代理 Nice Hit）",phone:"+66 02-657-0300",agency:"Nice Hit（同时代理 Sanook / Kapook / MThai / Thairath）",short:"",src:"https://www.nicehit.co.th/"},
-{cat:"媒体·直投",region:"东南亚",name:"Zalo Ads",site:"https://ads.zalo.me/",siteLabel:"ads.zalo.me",mail:"",mailLabel:"未公开（自助后台）",phone:"企业账号需越南营业执照或代理资质",agency:"DPS Media 等本地代理",short:"",src:"https://ads.zalo.me/"},
-{cat:"媒体·直投",region:"东南亚",name:"Kenh14",site:"https://kenh14.vn/",siteLabel:"kenh14.vn",mail:"",mailLabel:"未公开（VnExpress 广告销售表单）",phone:"代理 Billion Media 等",agency:"Billion Media（明确列 Kenh14 视频广告 6–60 秒）",short:"",src:"https://billionmedia.com/"},
-{cat:"媒体·直投",region:"东南亚",name:"ABS-CBN",site:"https://www.abs-cbn.com/advertising",siteLabel:"abs-cbn.com/advertising",mail:"advertising@abs-cbn.com",mailLabel:"advertising@abs-cbn.com（另 advertising.sales@abs-cbn.com）",phone:"+63 2 8820 1111 loc 3005 / 3006",agency:"—",short:"官方媒体包 54% 女性 / 25–44 岁占 49%",src:"https://www.abs-cbn.com/advertising"},
-{cat:"媒体·直投",region:"东南亚",name:"GMA Network",site:"https://www.gmanetwork.com/",siteLabel:"gmanetwork.com",mail:"",mailLabel:"未公开（广告销售表单）",phone:"—",agency:"未公开",short:"",src:"https://www.gmanetwork.com/"},
-{cat:"媒体·直投",region:"东南亚",name:"The Star / Astro",site:"https://www.thestar.com.my/",siteLabel:"thestar.com.my",mail:"",mailLabel:"未公开（媒体包表单）",phone:"—",agency:"未公开",short:"",src:"https://www.thestar.com.my/"},
-{cat:"媒体·直投",region:"印度",name:"ShareChat Ads / Moj",site:"https://ads.sharechat.com/",siteLabel:"ads.sharechat.com",mail:"business@sharechat.co（第三方目录，官网未列；优先用表单）",mailLabel:"business@sharechat.co（未在官网核实）",phone:"ShareChat Ads Manager 自助，最低充值 ₹5,000",agency:"—",short:"已自建短剧 App QuickTV（5000万+下载）",src:"https://ads.sharechat.com/"},
-{cat:"媒体·直投",region:"印度",name:"Josh / Dailyhunt（VerSe）",site:"https://direct.dailyhunt.in/",siteLabel:"direct.dailyhunt.in",mail:"",mailLabel:"未公开（官网表单）",phone:"media@dailyhunt.in（第三方目录，未在官网核实）",agency:"—",short:"Josh 需销售/代理开户",src:"https://direct.dailyhunt.in/"},
-{cat:"媒体·直投",region:"印度",name:"JioAds",site:"https://jioads.jio.com/",siteLabel:"jioads.jio.com",mail:"",mailLabel:"未公开（官网表单）",phone:"GoLocal 面向中小企业",agency:"—",short:"生态已内置短剧品牌 Tadka",src:"https://jioads.jio.com/"},
-{cat:"媒体·直投",region:"印度",name:"JioHotstar",site:"https://www.jiohotstar.com/",siteLabel:"jiohotstar.com",mail:"",mailLabel:"未公开（大客户销售）",phone:"—",agency:"—",short:"2026-04 内置短剧品牌 Tadka",src:"https://www.jiohotstar.com/"},
-{cat:"代理·全球",region:"全球原生",name:"MGID",site:"https://www.mgid.com/",siteLabel:"mgid.com",mail:"support@mgid.com（官方支持）",mailLabel:"support@mgid.com（支持，非销售）",phone:"自助后台最低充值 $100；表单 https://www.mgid.com/contacts",agency:"—",short:"",src:"https://www.mgid.com/contacts"},
-{cat:"媒体·直投",region:"全球原生",name:"Outbrain / Teads",site:"https://www.outbrain.com/",siteLabel:"outbrain.com",mail:"",mailLabel:"未公开（仅表单）",phone:"最低月预算 $600；表单 https://www.outbrain.com/how-to-buy/",agency:"—",short:"公司主体已变更为 Teads Holding",src:"https://www.outbrain.com/how-to-buy/"},
-{cat:"媒体·直投",region:"全球原生",name:"Revcontent",site:"https://www.revcontent.com/",siteLabel:"revcontent.com",mail:"",mailLabel:"未公开（仅表单）",phone:"日预算 $50 起",agency:"—",short:"",src:"https://www.revcontent.com/"},
-{cat:"媒体·直投",region:"全球原生",name:"Reddit Ads",site:"https://ads.reddit.com/",siteLabel:"ads.reddit.com",mail:"",mailLabel:"未公开（自助后台）",phone:"日预算 $5 起",agency:"—",short:"",src:"https://ads.reddit.com/"},
-{cat:"媒体·直投",region:"全球原生",name:"Pinterest Ads",site:"https://ads.pinterest.com/",siteLabel:"ads.pinterest.com",mail:"",mailLabel:"未公开（自助后台）",phone:"日预算 $5 起",agency:"—",short:"",src:"https://ads.pinterest.com/"},
-{cat:"媒体·直投",region:"全球原生",name:"Snapchat Ads",site:"https://ads.snapchat.com/",siteLabel:"ads.snapchat.com",mail:"",mailLabel:"未公开（自助后台）",phone:"日预算 $5 起",agency:"—",short:"",src:"https://ads.snapchat.com/"},
-{cat:"代理·中国",region:"全球",name:"易点天下 Cyberklick",site:"https://www.eclicktech.com.cn/html/contact",siteLabel:"eclicktech.com.cn/contact",mail:"",mailLabel:"未公开（官网表单）",phone:"表单含「本地化媒体营销」选项——直接对应小媒体代投",agency:"Google/Meta/TikTok/微软/Apple 官方代理；旗下 Yeahmobi 聚焦中长尾媒体",short:"TikTok 官方出海短剧营销合作伙伴，服务 ReelShort / Dreame",src:"https://www.eclicktech.com.cn/html/contact"},
-{cat:"代理·中国",region:"全球",name:"钛动科技 Tec-Do",site:"https://www.tec-do.com/",siteLabel:"tec-do.com",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"聚合约 700 万数字媒体资源；覆盖游戏/电商/品牌出海",short:"服务芒果TV / Bilibili 等泛娱乐出海，短剧需确认",src:"https://www.tec-do.com/"},
-{cat:"代理·中国",region:"全球",name:"蓝色光标",site:"https://www.bluefocusgroup.com/",siteLabel:"bluefocusgroup.com",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"Meta / Google / TikTok for Business 核心代理，体量最大",short:"短剧出海核心投放服务商，覆盖账户代投+AI素材+多语种本地化",src:"https://www.bluefocusgroup.com/"},
-{cat:"代理·中国",region:"全球",name:"省广集团 / 引力传媒",site:"https://www.gimc.cn/",siteLabel:"gimc.cn",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"省广：Meta/TikTok 核心代理；引力：TikTok TSP/TAP、字节生态头部",short:"省广深度参与短剧出海；引力短剧业务尚在早期",src:"https://www.gimc.cn/"},
-{cat:"代理·中国",region:"日本",name:"掌慧科技 HuiiMedia",site:"https://www.huiimedia.com/",siteLabel:"huiimedia.com",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"自称 SmartNews 官方中文代理（未在 SmartNews 官网核实，签前需索要授权书）",short:"",src:"https://www.huiimedia.com/"},
-{cat:"代理·中国",region:"全球",name:"汇量科技 Mobvista / 飞书深诺",site:"https://www.mobvista.com/",siteLabel:"mobvista.com",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"程序化 + 全球媒体代理；飞书深诺有 Zucks 等日本媒体中文对接资料",short:"",src:"https://www.mobvista.com/"},
-{cat:"代理·中东",region:"中东",name:"MBC Media Solutions",site:"https://mms.net/",siteLabel:"mms.net",mail:"",mailLabel:"未公开（官网表单）",phone:"—",agency:"Shahid / MBC 广告销售独家代理",short:"阿语区品牌曝光位，非效果投放",src:"https://campaignme.com/agency/shahid-2/"},
-{cat:"媒体·直投",region:"韩国",name:"Coupang Ads / Coupang Play",site:"https://ads.coupang.com/cn",siteLabel:"ads.coupang.com/cn",mail:"coupang_ads@coupang.com",mailLabel:"coupang_ads@coupang.com（官方广告咨询）",phone:"广告经理微信 Coupang_Ads；中国站 gs.coupang.cn；playhelp@coupang.com 是客服勿用",agency:"Nasmedia 为 Coupang Play 广告销售（第三方平台列示，是否独家待核实）；中国区代理未公开",short:"零售媒体，需已入驻卖家；无 App 安装目标，不适合短剧拉新",src:"https://gs.coupang.cn/?p=9601/"},
-{cat:"媒体·直投",region:"韩国/全球",name:"WEBTOON Advertising",site:"https://advertising.webtoon.com/en/home",siteLabel:"advertising.webtoon.com",mail:"",mailLabel:"未公开（官网 Contact Us 表单，含地区/预算/产品选项）",phone:"Global Offices 7 个；表单 https://advertising.webtoon.com/en/contact-us",agency:"cacaFly（台湾/东南亚代理，有 Viewer-Top 与 Branded Episode 产品资料）",short:"漫画读者与短剧受众高度重合，适合 IP 预热与种草，非效果买量",src:"https://advertising.webtoon.com/en/contact-us"}
-];
-const CARDCOLS=["name","region","rows","warn"];
-function renderCards(){
-  document.getElementById("cardGrid").innerHTML=CARDS.map(c=>{
-    const rows=c.rows.map(r=>`<div class="row"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("");
-    return `<div class="card"><h3>${esc(c.name)}</h3><div class="meta">${esc(c.region)} · 短剧 App 买量执行卡</div>${rows}${c.warn?`<div class="warn">${esc(c.warn)}</div>`:""}</div>`;
-  }).join("");
-}
-const MARKETS=[
-{k:"us",n:"欧美",w:1.0},{k:"jp",n:"日本",w:0.9},{k:"kr",n:"韩国",w:0.9},
-{k:"sea",n:"东南亚",w:0.7},{k:"in",n:"印度",w:0.6},{k:"latam",n:"拉美",w:0.7},{k:"mena",n:"中东",w:0.8}
-];
-let stateStage="test",stateModel="mixed",stateMk=new Set(["us","jp","kr","sea"]);
-function chipInit(id,init,cb){
-  document.getElementById(id).querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
-    document.getElementById(id).querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
-    b.classList.add("on");cb(b.dataset.v);renderSim();
-  }));
-}
-function renderSim(){
-  const total=Math.max(0,Number(document.getElementById("budget").value)||0);
-  const mk=[...stateMk].map(k=>MARKETS.find(m=>m.k===k)).filter(Boolean);
-  if(!mk.length){document.getElementById("alloc").innerHTML=`<div style="color:var(--muted)">请至少选择一个市场</div>`;document.getElementById("simNote").innerHTML="";document.getElementById("plan").innerHTML="";return}
-  const smallPct={test:0.15,scale:0.22,mature:0.30}[stateStage];
-  const modelAdj=stateModel==="iaa"?1.15:stateModel==="iap"?0.9:1;
-  const small=total*smallPct*modelAdj, big=total-small;
-  const wsum=mk.reduce((s,m)=>s+m.w,0);
-  let h=`<div class="alloc-row"><span class="lbl">全球大盘</span><div class="bar"><div class="fill g" style="width:${(big/total*100).toFixed(1)}%"></div></div><span class="val">$${Math.round(big).toLocaleString()}</span></div>`;
-  mk.forEach(m=>{
-    const amt=small*m.w/wsum;
-    h+=`<div class="alloc-row"><span class="lbl">${m.n}小媒体</span><div class="bar"><div class="fill" style="width:${(amt/total*100).toFixed(1)}%"></div></div><span class="val">$${Math.round(amt).toLocaleString()}</span></div>`;
+
+function renderStack(){
+  const W=1000,H=340,L=52,R=14,T=14,B=36, ds=days(), n=ds.length;
+  const s=svgEl('#stack',W,H); if(!n)return;
+  const X=i=>L+(n===1?0:i/(n-1))*(W-L-R), Y=v=>T+(1-v)*(H-T-B);
+  let g='';for(let p=0;p<=1.001;p+=.25){g+=`<line x1="${L}" y1="${Y(p)}" x2="${W-R}" y2="${Y(p)}" stroke="#243354" stroke-dasharray="3 4"/><text x="${L-9}" y="${Y(p)+4}" fill="#8fa3c8" font-size="11" text-anchor="end">${p*100}%</text>`;}
+  const step=Math.max(1,Math.ceil(n/8));
+  for(let i=0;i<n;i+=step){g+=`<text x="${X(i)}" y="${H-12}" fill="#8fa3c8" font-size="10" text-anchor="middle">${ds[i].date.slice(5)}</text>`;}
+  const names=[...state.selected].filter(x=>PIX.some(p=>p.name===x)).sort((a,b)=>PIX.findIndex(p=>p.name===b)-PIX.findIndex(p=>p.name===a));
+  let paths='';
+  names.forEach(name=>{
+    const up=[],low=[];
+    ds.forEach((d,i)=>{const sh=d.list.find(x=>x.name===name)?.share||0;const prev=names.slice(0,names.indexOf(name)).reduce((a,k)=>a+(d.list.find(x=>x.name===k)?.share||0),0);up.push([X(i),Y(prev+sh)]);low.push([X(i),Y(prev)]);});
+    const p='M'+up.map(q=>q.join(',')).join(' L')+' L'+low.reverse().map(q=>q.join(',')).join(' L')+' Z';
+    paths+=`<path d="${p}" fill="${CMAP[name]}" fill-opacity=".82" stroke="${CMAP[name]}" stroke-width=".6"/>`;
   });
-  document.getElementById("alloc").innerHTML=h;
-  const perPlatform=small/(mk.length*2.5);
-  document.getElementById("simNote").innerHTML=`
-    <b>小媒体占比 ${(small/total*100).toFixed(1)}%</b> · 阶段系数：${stateStage==="test"?"冷启动 15%":stateStage==="scale"?"放量 22%":"成熟 30%"}${stateModel!=="mixed"?` · 变现调整 ${modelAdj>1?"×1.15（IAA 需更广覆盖）":"×0.90（IAP 聚焦高价值人群）"}`:""}。权重按市场本地化难度与替代品丰富度设定（欧美 1.0 / 日韩 0.9 / 中东 0.8 / 拉美东南亚 0.7 / 印度 0.6），是经验值不是实测值。<br>
-    按每市场测 2–3 个平台折算，<b>单平台约 $${Math.round(perPlatform).toLocaleString()}/月</b>；行业建议单平台不低于 $1,500–3,000、跑满 <b>14–21 天</b>再判断。若折算值低于 $1,500，说明市场铺得太散，应减少市场数而非平摊。小媒体预算从大盘增量里出，不要削减已跑正的大盘计划。`;
-  const picks=[];
-  if(stateMk.has("jp"))picks.push("日本：SmartNews（自助）+ LY Ads（代理）；二次测 Gunosy/LUCRA");
-  if(stateMk.has("kr"))picks.push("韩国：Kakao Moment（首推）+ Naver；必须走认证代理");
-  if(stateMk.has("sea"))picks.push("东南亚：Zalo（越南）/ LINE TH（泰国）/ IDN+Vidio（印尼）/ ABS-CBN+GMA（菲律宾）");
-  if(stateMk.has("in"))picks.push("印度：ShareChat+Moj（自助）+ JioAds；按语言分别建活动");
-  if(stateMk.has("us"))picks.push("欧美：Pinterest + Snapchat（竖屏适配）+ MGID/Taboola 二选一");
-  if(stateMk.has("latam"))picks.push("拉美：UOL ADS（需巴西税号）；Globo 走代理做品牌位");
-  if(stateMk.has("mena"))picks.push("中东：Shahid/MBC 走代理，仅作品牌曝光");
-  document.getElementById("plan").innerHTML=`<h4>建议测试组合</h4><ol>${picks.map(p=>`<li>${esc(p)}</li>`).join("")}<li>所有小媒体用独立账户与独立像素，测试户与放量户分离，避免污染大盘算法</li></ol>`;
+  s.innerHTML=g+paths+`<line id="cross" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#fff" stroke-opacity=".55" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+  const tip=$('#tip1'), cross=s.querySelector('#cross');
+  s.onmousemove=ev=>{const b=s.getBoundingClientRect();const mx=(ev.clientX-b.left)/b.width*W;if(mx<L||mx>W-R){hideTip(tip);cross.style.display='none';return;}const i=Math.max(0,Math.min(n-1,Math.round((mx-L)/(W-L-R)*(n-1))));const d=ds[i];cross.style.display='block';cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));
+    const rows=d.list.filter(x=>x.share>0).slice(0,8).map(x=>`<div class="row"><span><i style="background:${CMAP[x.name]}"></i>${esc(x.name)}</span><b>${pct(x.share)}</b></div>`).join('');
+    showTip(tip,ev,`<div class="th">${d.date} · ${fmtUSD(d.spend)}</div>${rows}`);};
+  s.onmouseleave=()=>{hideTip(tip);cross.style.display='none';};
+  $('#legend1').innerHTML=names.map(nm=>`<span><i style="background:${CMAP[nm]}"></i>${esc(nm)}</span>`).join('');
 }
-["fRegion","fAccess","fType","fFit"].forEach((id,i)=>fillSelect(id,["region","access","type","fit"][i]));
-["fRegion","fAccess","fType","fFit"].forEach(id=>document.getElementById(id).addEventListener("change",render));
-document.getElementById("fSearch").addEventListener("input",render);
-document.getElementById("reset").addEventListener("click",()=>{["fRegion","fAccess","fType","fFit"].forEach(id=>document.getElementById(id).value="");document.getElementById("fSearch").value="";render()});
-document.getElementById("export").addEventListener("click",exportCSV);
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
-  document.querySelectorAll(".pane").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");document.getElementById("p-"+b.dataset.p).classList.add("on");
-}));
-renderCards();
-function cUniq(k){return [...new Set(CONTACTS.map(x=>x[k]).filter(Boolean))]}
-function cFill(id,k){const s=document.getElementById(id);cUniq(k).sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o)})}
-function cRows(){
-  const c=document.getElementById("cCat").value,r=document.getElementById("cRegion").value,q=document.getElementById("cSearch").value.trim().toLowerCase();
-  return CONTACTS.filter(x=>(!c||x.cat===c)&&(!r||x.region===r)&&(!q||Object.values(x).some(v=>String(v).toLowerCase().includes(q))));
+
+function renderTrend(){
+  const W=520,H=300,L=52,R=46,T=14,B=34, ds=days(), n=ds.length;
+  const s=svgEl('#trend',W,H); if(!n)return;
+  const X=i=>L+(n===1?0:i/(n-1))*(W-L-R), Ysp=v=>H-B-(v/(Math.max(...ds.map(d=>d.spend))||1))*(H-T-B), Yn=v=>H-B-v*(H-T-B);
+  let g='';[0,.25,.5,.75,1].forEach(p=>{g+=`<line x1="${L}" y1="${Yn(p)}" x2="${W-R}" y2="${Yn(p)}" stroke="#243354" stroke-dasharray="3 4"/><text x="${L-8}" y="${Yn(p)+4}" fill="#8fa3c8" font-size="10" text-anchor="end">${p*100}%</text><text x="${W-R+8}" y="${Yn(p)+4}" fill="#8fa3c8" font-size="10">${(p*100).toFixed(0)}%</text>`;});
+  const bw=Math.max(2,(W-L-R)/n*.56);
+  ds.forEach((d,i)=>{g+=`<rect x="${X(i)-bw/2}" y="${Ysp(d.spend)}" width="${bw}" height="${H-B-Ysp(d.spend)}" fill="#2f6f9e" fill-opacity=".55"/>`;});
+  const line=ds.map((d,i)=>`${i?'L':'M'}${X(i)},${Yn(d.newShare||0)}`).join(' ');
+  g+=`<path d="${line}" fill="none" stroke="#ffb86b" stroke-width="2.4"/>`;
+  ds.forEach((d,i)=>{g+=`<circle cx="${X(i)}" cy="${Yn(d.newShare||0)}" r="2.6" fill="#ffb86b"/>`;});
+  const step=Math.max(1,Math.ceil(n/6));
+  for(let i=0;i<n;i+=step)g+=`<text x="${X(i)}" y="${H-11}" fill="#8fa3c8" font-size="10" text-anchor="middle">${ds[i].date.slice(5)}</text>`;
+  s.innerHTML=g+`<line id="cross2" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+  const tip=$('#tip2'),cross=s.querySelector('#cross2');
+  s.onmousemove=ev=>{const b=s.getBoundingClientRect();const mx=(ev.clientX-b.left)/b.width*W;if(mx<L||mx>W-R){hideTip(tip);cross.style.display='none';return;}const i=Math.max(0,Math.min(n-1,Math.round((mx-L)/(W-L-R)*(n-1))));const d=ds[i];cross.style.display='block';cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));
+    showTip(tip,ev,`<div class="th">${d.date}</div><div class="row"><span>总消耗</span><b>${fmtUSD(d.spend)}</b></div><div class="row"><span>新增 / 回流</span><b>${fmtInt(d.n)} / ${fmtInt(d.r)}</b></div><div class="row"><span>新用户占比</span><b>${pct(d.newShare)}</b></div>`);};
+  s.onmouseleave=()=>{hideTip(tip);cross.style.display='none';};
 }
-function cRender(){
-  const rows=cRows();
-  document.getElementById("cBody").innerHTML=rows.map(x=>{
-    const badge=x.cat.includes("代理")?"<span class='badge agency'>代理</span>":"<span class='badge direct'>官方</span>";
-    const sb=x.short?"<span class='badge short'>短剧</span>":"";
-    const link=(u,l)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l||u)}</a>`:`<span class="none">—</span>`;
-    return `<tr>
-      <td class="plat">${esc(x.name)}${badge}${sb}</td>
-      <td>${esc(x.cat)}</td><td>${esc(x.region)}</td>
-      <td>${link(x.site,x.siteLabel)}</td>
-      <td>${x.mail?esc(x.mail):`<span class="none">${esc(x.mailLabel||"未公开")}</span>`}</td>
-      <td>${esc(x.phone||"—")}</td>
-      <td>${esc(x.agency||"—")}</td>
-      <td>${esc(x.short||"—")}</td>
-      <td>${link(x.src,"来源 ↗")}</td>
-    </tr>`;
-  }).join("")||`<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:30px">无匹配结果</td></tr>`;
-  document.getElementById("cStat").textContent=`显示 ${rows.length} / ${CONTACTS.length} 条`;
+
+function renderScatter(){
+  const W=520,H=300,L=48,R=18,T=16,B=38, s=svgEl('#scatter',W,H);
+  const ps=PIX.filter(p=>state.selected.has(p.name)&&p.new_share!=null);
+  const totalSel=PIX.filter(p=>state.selected.has(p.name)).reduce((a,p)=>a+p.total_spend,0)||1;
+  const maxX=Math.max(.15,...ps.map(p=>p.total_spend/totalSel*1.1));
+  const X=v=>L+v/maxX*(W-L-R), Y=v=>H-B-v*(H-T-B);
+  const maxSp=Math.max(...ps.map(p=>p.total_spend))||1;
+  let g='';for(let p=0;p<=1.001;p+=.25)g+=`<line x1="${L}" y1="${Y(p)}" x2="${W-R}" y2="${Y(p)}" stroke="#243354" stroke-dasharray="3 4"/><text x="${L-8}" y="${Y(p)+4}" fill="#8fa3c8" font-size="10" text-anchor="end">${p*100}%</text>`;
+  for(let p=0;p<=maxX;p+=maxX/4)g+=`<text x="${X(p)}" y="${H-16}" fill="#8fa3c8" font-size="10" text-anchor="middle">${(p*100).toFixed(0)}%</text>`;
+  g+=`<text x="${L}" y="${H-3}" fill="#8fa3c8" font-size="10">累计消耗占比 →</text>`;
+  ps.forEach(p=>{const x=X(p.total_spend/totalSel),y=Y(p.new_share),r=5+Math.sqrt(p.total_spend/maxSp)*15;
+    g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${CMAP[p.name]}" fill-opacity=".32" stroke="${CMAP[p.name]}" stroke-width="1.5"><title>${esc(p.name)}</title></circle>`;
+    if(p.total_spend/totalSel>.03)g+=`<text x="${x+r+4}" y="${y+3}" fill="#c9d7f0" font-size="9">${esc(p.name.split('-')[0])}</text>`;});
+  s.innerHTML=g;
+  const tip=$('#tip3');
+  s.onmousemove=ev=>{const t=ev.target.closest('circle');if(!t){hideTip(tip);return;}const p=ps.find(q=>CMAP[q.name]===t.getAttribute('stroke'));if(!p)return;
+    showTip(tip,ev,`<div class="th">${esc(p.name)}</div><div class="row"><span>累计消耗</span><b>${fmtUSD(p.total_spend)}</b></div><div class="row"><span>消耗占比</span><b>${pct(p.total_spend/totalSel)}</b></div><div class="row"><span>新用户占比</span><b>${pct(p.new_share)}</b></div><div class="row"><span>D0 ROI 加权</span><b>${p.roi_weighted==null?'—':p.roi_weighted.toFixed(3)}</b></div>`);};
+  s.onmouseleave=()=>hideTip(tip);
 }
-function cExport(){
-  const rows=cRows();
-  const hdr=["名称","类别","区域","官网","邮箱","电话/表单","代理","短剧能力","来源"];
-  const keys=["name","cat","region","site","mail","phone","agency","short","src"];
-  const csv="\ufeff"+[hdr,...rows.map(r=>keys.map(k=>`"${String(r[k]||"").replace(/"/g,'""')}"`).join(","))].join("\r\n");
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-  a.download="短剧出海联系方式与代投渠道.csv";a.click();URL.revokeObjectURL(a.href);
+
+function volSeries(name, ds){
+  return ds.map(d=>{const v=DATA.daily[d.date].pixels[name];return {date:d.date,v:v?v.new_share:null};}).filter(x=>x.v!=null);
 }
-cFill("cCat","cat");cFill("cRegion","region");
-["cCat","cRegion"].forEach(id=>document.getElementById(id).addEventListener("change",cRender));
-document.getElementById("cSearch").addEventListener("input",cRender);
-document.getElementById("cReset").addEventListener("click",()=>{document.getElementById("cCat").value="";document.getElementById("cRegion").value="";document.getElementById("cSearch").value="";cRender()});
-document.getElementById("cExport").addEventListener("click",cExport);
-cRender();
-document.getElementById("mkChips").innerHTML=MARKETS.map(m=>`<button class="chip ${stateMk.has(m.k)?"on":""}" data-v="${m.k}">${m.n}</button>`).join("");
-document.getElementById("mkChips").querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
-  const k=b.dataset.v;if(stateMk.has(k))stateMk.delete(k);else stateMk.add(k);
-  b.classList.toggle("on");renderSim();
-}));
-chipInit("stageChips","test",v=>{stateStage=v});
-chipInit("modelChips","mixed",v=>{stateModel=v});
-document.getElementById("budget").addEventListener("input",renderSim);
-renderSim();
-render();
+function volStats(name, ds){
+  const s=volSeries(name,ds); if(!s.length)return null;
+  const v=s.map(x=>x.v),len=v.length,mean=v.reduce((a,b)=>a+b,0)/len;
+  const sd=len>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)*(b-mean),0)/len):0;
+  let slope=0,minDiff=0,minDate='';
+  if(len>1){const xm=(len-1)/2,den=v.reduce((a,_,i)=>a+(i-xm)*(i-xm),0);
+    slope=v.reduce((a,y,i)=>a+(i-xm)*(y-mean),0)/den;
+    for(let i=1;i<len;i++){const dv=v[i]-v[i-1];if(dv<minDiff){minDiff=dv;minDate=s[i].date;}}}
+  const mn=Math.min(...v),mx=Math.max(...v);
+  return {name,n:len,mean,sd,mn,mx,first:v[0],last:v[len-1],chg:v[len-1]-v[0],slope,minDiff,minDate};
+}
+function heatColor(v){
+  const st=[[23,42,69],[47,125,140],[61,220,151]];
+  const t=Math.max(0,Math.min(1,v)),a=t<.5?st[0]:st[1],b=t<.5?st[1]:st[2],u=t<.5?t*2:(t-.5)*2;
+  return 'rgb('+a.map((c,i)=>Math.round(c+(b[i]-c)*u)).join(',')+')';
+}
+function renderVol(){
+  const ds=days(),names=[...state.selected].filter(nm=>PIX.some(p=>p.name===nm));
+  const stats=names.map(nm=>volStats(nm,ds)).filter(Boolean).sort((a,b)=>b.sd-a.sd);
+  const W=1000,H=330,L=52,R=16,T=16,B=36,n=ds.length,s=svgEl('#vol',W,H);
+  if(n){
+    const X=i=>L+(n===1?0:i/(n-1))*(W-L-R),Y=v=>T+(1-v)*(H-T-B);
+    let g='';[0,.25,.5,.75,1].forEach(p=>{g+=`<line x1="${L}" y1="${Y(p)}" x2="${W-R}" y2="${Y(p)}" stroke="#243354" stroke-dasharray="3 4"/><text x="${L-9}" y="${Y(p)+4}" fill="#8fa3c8" font-size="11" text-anchor="end">${p*100}%</text>`;});
+    const step=Math.max(1,Math.ceil(n/8));
+    for(let i=0;i<n;i+=step)g+=`<text x="${X(i)}" y="${H-12}" fill="#8fa3c8" font-size="10" text-anchor="middle">${ds[i].date.slice(5)}</text>`;
+    g+=`<path d="${ds.map((d,i)=>(i?'L':'M')+X(i)+','+Y(d.newShare||0)).join(' ')}" fill="none" stroke="#e8eefb" stroke-width="1.8" stroke-dasharray="5 4" opacity=".75"/>`;
+    stats.forEach(st=>{let path='',pen=false;
+      ds.forEach((d,i)=>{const v=DATA.daily[d.date].pixels[st.name]?.new_share;if(v==null){pen=false;return;}path+=(pen?' L':' M')+X(i)+','+Y(v);pen=true;});
+      g+=`<path d="${path}" fill="none" stroke="${CMAP[st.name]}" stroke-width="1.7" opacity=".9"/>`;});
+    s.innerHTML=g+`<line id="cross4" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+    const tip=$('#tip4'),cross=s.querySelector('#cross4');
+    s.onmousemove=ev=>{const b=s.getBoundingClientRect(),mx=(ev.clientX-b.left)/b.width*W;
+      if(mx<L||mx>W-R){hideTip(tip);cross.style.display='none';return;}
+      const i=Math.max(0,Math.min(n-1,Math.round((mx-L)/(W-L-R)*(n-1)))),d=ds[i];
+      cross.style.display='block';cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));
+      const rows=stats.map(st=>{const v=DATA.daily[d.date].pixels[st.name]?.new_share;return v==null?'':`<div class="row"><span><i style="background:${CMAP[st.name]}"></i>${esc(st.name)}</span><b>${pct(v)}</b></div>`;}).join('');
+      showTip(tip,ev,`<div class="th">${d.date}</div><div class="row"><span><i style="background:#e8eefb"></i>整体加权</span><b>${pct(d.newShare)}</b></div>${rows}`);};
+    s.onmouseleave=()=>{hideTip(tip);cross.style.display='none';};
+  }
+  $('#legendVol').innerHTML=`<span><i style="background:#e8eefb;height:2px"></i>整体加权</span>`+stats.map(st=>`<span><i style="background:${CMAP[st.name]}"></i>${esc(st.name)}</span>`).join('');
+  let h='<thead><tr><th>像素</th><th>天</th><th>均值</th><th>σ</th><th>区间</th><th>期初→期末</th><th>趋势</th><th>最大单日跌</th></tr></thead><tbody>';
+  stats.forEach(st=>{h+=`<tr><td title="${esc(st.name)}"><span style="color:${CMAP[st.name]}">●</span> ${esc(st.name.slice(0,18))}</td><td>${st.n}</td><td>${pct(st.mean)}</td><td>${(st.sd*100).toFixed(1)}pp</td><td>${pct(st.mn)}~${pct(st.mx)}</td><td style="color:${st.chg<0?'var(--bad)':'var(--good)'}">${(st.chg*100).toFixed(1)}pp</td><td>${(st.slope*100).toFixed(2)}pp/d</td><td>${st.minDate?st.minDate.slice(5)+' '+(st.minDiff*100).toFixed(1)+'pp':'—'}</td></tr>`;});
+  $('#volStats').innerHTML=h+'</tbody>';
+  if(!n||!stats.length){$('#heatWrap').innerHTML='';return;}
+  let hh=`<div class="heat" style="grid-template-columns:200px repeat(${n},18px)"><div></div>`;
+  hh+=ds.map((d,i)=>`<div class="hdate">${i%3===0?d.date.slice(5):''}</div>`).join('');
+  const byName={};stats.forEach(st=>byName[st.name]=st);
+  names.slice().sort((a,b)=>(byName[b]?.mean||0)-(byName[a]?.mean||0)).forEach(nm=>{
+    hh+=`<div class="hlabel" title="${esc(nm)}">${esc(nm)}</div>`;
+    ds.forEach(d=>{const v=DATA.daily[d.date].pixels[nm]?.new_share;
+      hh+=v==null?`<div class="hcell" style="background:#101828" title="${d.date} ${esc(nm)}：无有效用户"></div>`:`<div class="hcell" style="background:${heatColor(v)}" title="${d.date} ${esc(nm)}：${pct(v)}"></div>`;});
+  });
+  $('#heatWrap').innerHTML=hh+'</div>';
+}
+
+function renderBars(){
+  const ps=PIX.filter(p=>state.selected.has(p.name));
+  const tot=ps.reduce((a,p)=>a+p.total_spend,0)||1;
+  const mx=Math.max(...ps.map(p=>p.total_spend/tot))||1;
+  $('#bars').innerHTML=ps.map(p=>{const sh=p.total_spend/tot;return `<div class="barrow"><div class="nm" title="${esc(p.name)}">${esc(p.name)}</div><div class="bartrack"><div class="barfill" style="width:${sh/mx*100}%;--c:${CMAP[p.name]}"></div></div><div class="val"><b>${pct(sh)}</b> · 新 ${p.new_share==null?'—':pct(p.new_share)}</div></div>`;}).join('');
+}
+
+function renderTable(){
+  const ds=days();
+  let h='<thead><tr><th>日期</th><th>总消耗</th><th>消耗结构（前 3 像素）</th><th>新增</th><th>回流</th><th>新用户占比</th><th>回流占比</th></tr></thead><tbody>';
+  ds.forEach(d=>{const top=d.list.filter(x=>x.share>0).slice(0,3).map(x=>`<span style="color:${CMAP[x.name]}">${esc(x.name.split('-')[0])} ${pct(x.share)}</span>`).join(' &nbsp; ');
+    h+=`<tr><td>${d.date}</td><td>${fmtUSD(d.spend)}</td><td style="text-align:left">${top}</td><td>${fmtInt(d.n)}</td><td>${fmtInt(d.r)}</td><td><span class="pill ${d.newShare>=.4?'hi':'lo'}">${pct(d.newShare)}</span></td><td>${pct(d.newShare==null?null:1-d.newShare)}</td></tr>`;});
+  $('#tbl').innerHTML=h+'</tbody>';
+}
+
+function renderNotes(){
+  const m=DATA.meta;
+  $('#notes').innerHTML=`<div><b>消耗占比：</b>${esc(m.spend_share_def)}；筛选后按当前勾选像素重新归一。</div><div style="margin-top:6px"><b>新回占比：</b>${esc(m.new_share_def)}。整体口径为各像素人数加总后的加权占比，不是每日占比的简单平均。</div><ul>${m.quality.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`;
+}
+
+function renderAll(){renderKPI();renderStack();renderTrend();renderScatter();renderVol();renderBars();renderTable();}
+
+function init(){
+  $('#subtitle').innerHTML=`数据区间 ${DATA.meta.date_start} — ${DATA.meta.date_end} · ${DATA.meta.days} 天 · ${DATA.meta.pixels} 个像素 · 币种 USD · 表 ${esc(DATA.meta.sheet)}`;
+  $('#gen').textContent=DATA.meta.generated_at;
+  ['start','end'].forEach(id=>{$('#'+id).innerHTML=DATA.dates.map(d=>`<option value="${d}">${d}</option>`).join('');$('#'+id).value=id==='start'?state.start:state.end;});
+  $('#chips').innerHTML=PIX.map(p=>`<div class="chip on" data-n="${esc(p.name)}" style="--c:${CMAP[p.name]}"><span class="dot"></span>${esc(p.name)}</div>`).join('');
+  $('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const n=c.dataset.n;
+    if(state.selected.has(n)){if(state.selected.size===1)return;state.selected.delete(n);c.classList.remove('on');c.classList.add('off');}
+    else{state.selected.add(n);c.classList.add('on');c.classList.remove('off');}
+    renderAll();};
+  $('#start').onchange=e=>{state.start=e.target.value;if(state.start>state.end){state.end=state.start;$('#end').value=state.end;}renderAll();};
+  $('#end').onchange=e=>{state.end=e.target.value;if(state.end<state.start){state.start=state.end;$('#start').value=state.start;}renderAll();};
+  $('#reset').onclick=()=>{state.start=DATA.dates[0];state.end=DATA.dates[DATA.dates.length-1];state.selected=new Set(PIX.map(p=>p.name));$('#start').value=state.start;$('#end').value=state.end;document.querySelectorAll('.chip').forEach(c=>{c.classList.add('on');c.classList.remove('off');});renderAll();};
+  $('#csv').onclick=()=>{
+    const rows=[['日期','像素名','消耗USD','消耗占比','新增用户','回流用户','新用户占比']].concat(state.start<=state.end?dates().flatMap(d=>{const x=day(d);return x.list.map(p=>[d.date,p.name,p.spend.toFixed(2),(p.share||0).toFixed(6),p.new,p.returning,p.new+p.returning?(p.new/(p.new+p.returning)).toFixed(6):'']);}):[]);
+    const blob=new Blob(['\ufeff'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NSAPP_像素消耗与新回占比_'+state.start+'_'+state.end+'.csv';a.click();URL.revokeObjectURL(a.href);};
+  renderNotes();renderAll();
+}
+init();
 </script>
 </body>
 </html>
