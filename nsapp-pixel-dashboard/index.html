@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSAPP · Meta IAP 像素消耗与新回占比看板</title>
+<style>
+:root{
+  --bg:#0a0e1a; --panel:#111a2e; --panel2:#16213a; --line:#243354;
+  --text:#e8eefb; --muted:#8fa3c8; --accent:#4dd4ff; --accent2:#7c8cff;
+  --good:#3ddc97; --warn:#ffb86b; --bad:#ff6b81;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 15% -10%,#172850 0%,transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5}
+.wrap{max-width:1440px;margin:0 auto;padding:28px 26px 60px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+h1{margin:0;font-size:26px;letter-spacing:.3px}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.badge{display:inline-block;border:1px solid var(--line);background:#0f1930;color:var(--muted);border-radius:20px;padding:5px 12px;font-size:12px;margin-left:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .k{font-size:12px;color:var(--muted);letter-spacing:.4px}
+.kpi .v{font-size:24px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:11px;color:var(--muted);margin-top:4px}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:18px}
+.insight{background:#101a2e;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:14px 16px;font-size:13px;color:#c9d7f0}
+.insight b{color:var(--text)}
+.insight:nth-child(2){border-left-color:var(--warn)}
+.insight:nth-child(3){border-left-color:var(--good)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+.panel h2{margin:0 0 4px;font-size:16px;font-weight:650}
+.panel .hint{color:var(--muted);font-size:12px;margin-bottom:14px}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ctrl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+select,button{background:#0d172b;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;font-family:inherit;outline:none}
+button{cursor:pointer;transition:.15s}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:linear-gradient(90deg,#1d5f8c,#274a8e);border-color:#3a7bb0;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:#0d172b;color:var(--muted);border-radius:20px;padding:6px 11px;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chip.on{color:var(--text);border-color:#3d5c96;background:#152244}
+.chip.off{opacity:.42}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:1000px){.grid2{grid-template-columns:1fr}}
+.chartbox{position:relative;width:100%}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;z-index:9;background:#0b1426;border:1px solid #37518a;border-radius:10px;padding:10px 12px;font-size:12px;color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.45);min-width:180px;display:none}
+.tip .th{font-weight:700;margin-bottom:6px;color:var(--accent)}
+.tip .row{display:flex;justify-content:space-between;gap:16px;color:#c5d4ef}
+.tip .row i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.barlist{display:flex;flex-direction:column;gap:10px}
+.barrow{display:grid;grid-template-columns:190px 1fr 112px;gap:10px;align-items:center;font-size:12px}
+.barrow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9d7f0}
+.bartrack{height:12px;background:#0c1529;border-radius:6px;overflow:hidden}
+.barfill{height:100%;border-radius:6px;background:var(--c)}
+.barrow .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.barrow .val b{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #1e2c49;white-space:nowrap}
+th{color:var(--muted);font-weight:500;position:sticky;top:0;background:var(--panel);z-index:1}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#16223b}
+.tablewrap{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px}
+.pill.hi{background:rgba(61,220,151,.12);color:var(--good)}
+.pill.lo{background:rgba(255,107,129,.12);color:var(--bad)}
+.notes{font-size:12px;color:var(--muted)}
+.notes ul{margin:8px 0 0;padding-left:20px}
+.notes li{margin-bottom:5px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);margin-top:8px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.volgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+@media(max-width:1000px){.volgrid{grid-template-columns:1fr}}
+table.stat{font-size:11px}
+table.stat td,table.stat th{padding:6px 8px}
+table.stat td{font-variant-numeric:tabular-nums}
+.heatwrap{overflow-x:auto;margin-top:14px;padding-bottom:4px}
+.heat{display:grid;gap:2px;min-width:max-content}
+.heat .hlabel{font-size:10px;color:#c9d7f0;display:flex;align-items:center;height:16px;white-space:nowrap;padding-right:8px;overflow:hidden;text-overflow:ellipsis}
+.heat .hdate{font-size:9px;color:#8fa3c8;height:16px;overflow:hidden;text-align:center;line-height:16px}
+.heat .hcell{height:16px;border-radius:2px}
+.scale{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted);margin-top:10px}
+.scalebar{height:8px;width:150px;border-radius:4px;background:linear-gradient(90deg,#172a45,#2f7d8c,#3ddc97)}
+.volnote{margin-top:12px;font-size:12px;color:#c9d7f0;background:#101a2e;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:12px 14px}
+footer{color:var(--muted);font-size:11px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1><span>NSAPP</span> · Meta IAP 像素消耗与新回占比</h1>
+    <div class="sub" id="subtitle"></div>
+  </div>
+  <div>
+    <span class="badge">单文件 · 可离线</span>
+    <span class="badge">GitHub Pages 就绪</span>
+  </div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+<div class="insights">
+  <div class="insight"><b>消耗高度集中：</b>两个主像素 FB-M31-1204-TEST 与 IAP-FB-WY-2026-NEW 全周期合计占 <b>95.0%</b> 消耗，但各自新用户占比仅 <b>27.4%</b> / <b>29.5%</b>。</div>
+  <div class="insight"><b>新回结构明显下滑：</b>整体新用户占比从 11/04–11/10 的 <b>55.0%</b> 降到 11/25–12/01 的 <b>25.2%</b>；主像素内部同样下降（49.6%→14.5%、54.4%→18.7%），不是单纯由像素增减造成。</div>
+  <div class="insight"><b>拉新像素效率低：</b>IAP-H5-NS-2026-A1 新用户占比高达 <b>89.9%</b>，但消耗占比仅 <b>3.2%</b> 且末周降至 <b>0.68%</b>；其 D0 ROI 加权 <b>0.355</b>，低于两个主像素。</div>
+</div>
+
+<div class="panel">
+  <h2>筛选与口径</h2>
+  <div class="controls">
+    <label class="ctrl">起始日期 <select id="start"></select></label>
+    <label class="ctrl">结束日期 <select id="end"></select></label>
+    <button class="primary" id="reset">重置</button>
+    <button id="csv">导出当前明细 CSV</button>
+    <span class="ctrl">占比 = 当前勾选像素内的结构占比</span>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+
+<div class="panel">
+  <h2>每日消耗占比结构（100% 堆叠）</h2>
+  <div class="hint">显示各像素当日消耗占当日勾选像素总消耗的比例；鼠标悬停查看明细。</div>
+  <div class="chartbox" id="stackWrap"><svg id="stack"></svg><div class="tip" id="tip1"></div></div>
+  <div class="legend" id="legend1"></div>
+</div>
+
+<div class="panel grid2">
+  <div>
+    <h2>每日消耗与新用户占比</h2>
+    <div class="hint">柱：当日总消耗（USD，左轴）；线：新用户占比（右轴）。</div>
+    <div class="chartbox" id="trendWrap"><svg id="trend"></svg><div class="tip" id="tip2"></div></div>
+  </div>
+  <div>
+    <h2>像素定位：消耗占比 × 新用户占比</h2>
+    <div class="hint">气泡大小代表累计消耗；越靠左上是「低消耗、高拉新」像素。</div>
+    <div class="chartbox" id="scatterWrap"><svg id="scatter"></svg><div class="tip" id="tip3"></div></div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>各像素逐日新回比例波动</h2>
+  <div class="hint">新用户占比 = 新增 /（新增+回流）。白色虚线为整体加权占比；无有效用户数的像素当日留空。随日期与像素筛选联动。</div>
+  <div class="volgrid">
+    <div>
+      <div class="chartbox" id="volWrap"><svg id="vol"></svg><div class="tip" id="tip4"></div></div>
+      <div class="legend" id="legendVol"></div>
+    </div>
+    <div>
+      <div class="tablewrap" style="max-height:340px"><table class="stat" id="volStats"></table></div>
+      <div class="scale">低 <span class="scalebar"></span> 高（新用户占比）</div>
+    </div>
+  </div>
+  <div class="heatwrap" id="heatWrap"></div>
+  <div class="volnote"><b>波动特征（全周期）：</b>两个主像素波动最大（σ = 10.0 / 11.6pp），且在 11/17→11/18 同步下挫约 8.4 / 8.6pp；IAP-H5-NS-2026-A1 与 IAP-FB-NS-M12-0922-A 占比高但极稳（σ = 3.1 / 1.5pp）。表中「均值」为逐日占比的简单平均，与上方汇总表的人数加权占比口径不同。</div>
+</div>
+
+<div class="panel">
+  <h2>像素汇总（全周期）</h2>
+  <div class="hint">条形为累计消耗占比，右侧为新用户占比；按累计消耗降序。</div>
+  <div class="barlist" id="bars"></div>
+</div>
+
+<div class="panel">
+  <h2>逐日明细</h2>
+  <div class="hint">表格随上方日期与像素筛选联动；CSV 导出包含逐像素明细。</div>
+  <div class="tablewrap"><table id="tbl"></table></div>
+</div>
+
+<div class="panel notes">
+  <h2>口径与数据说明</h2>
+  <div id="notes"></div>
+</div>
+<footer>数据来源：NSAPP-Meta-IAP-分像素数据.xlsx · 生成时间 <span id="gen"></span></footer>
+</div>
+
+<script type="application/json" id="payload">{"meta":{"source":"NSAPP-Meta-IAP-分像素数据.xlsx","sheet":"Result 1","generated_at":"2026-12-04 14:52:53","date_start":"2026-11-04","date_end":"2026-12-03","days":30,"pixels":10,"currency":"USD","spend_share_def":"像素当日消耗 / 当日全部像素消耗合计","new_share_def":"新增用户数 / (新增用户数 + 回流用户数)，按用户数加权；分像素与整体同口径","quality":["共 212 行、10 个像素、30 天，日期+像素无重复；消耗与用户数无缺失。","2 行“FB-IAP-NS-1110-H5-A1”在 12-02、12-03 新增/回流均为 0，原表新回占比为空，本看板按“无有效用户”处理，不参与分子分母。","D0 ROI 有 18 行缺失；像素加权 ROI 仅基于非空行，未做补值。","4 个像素为期中上线，覆盖天数不足 30 天；占比按当日实际在投像素计算，跨像素累计对比需注意上线时间差。"]},"dates":["2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-21","2026-11-22","2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03"],"pixels":[{"name":"FB-IAP-NS-1110-H5-A1","id":"4678340602492164","first_date":"2026-12-02","last_date":"2026-12-03","days":2,"total_spend":42.52,"total_new":0,"total_return":0,"new_share":null,"roi_weighted":0.0},{"name":"FB-IAP-NS-1122-NSAPP新像素-A1","id":"2375718743186274","first_date":"2026-11-24","last_date":"2026-12-03","days":10,"total_spend":5478.75,"total_new":191,"total_return":1415,"new_share":0.118929,"roi_weighted":0.214693},{"name":"FB-IAp-NS-1130-QS","id":"1152533983834115","first_date":"2026-11-30","last_date":"2026-12-03","days":4,"total_spend":818.12,"total_new":42,"total_return":153,"new_share":0.215385,"roi_weighted":0.059743},{"name":"FB-M31-1204-TEST","id":"1048893256918258","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":15364844.82,"total_new":1103399,"total_return":2930056,"new_share":0.273562,"roi_weighted":0.428173},{"name":"IAP-FB-NS-M12-0922-A","id":"1842181893891388","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":36791.57,"total_new":100764,"total_return":2705,"new_share":0.973857,"roi_weighted":0.248464},{"name":"IAP-FB-WY-2026-NEW","id":"1111671243818950","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":11039726.73,"total_new":692460,"total_return":1656879,"new_share":0.294747,"roi_weighted":0.418032},{"name":"IAP-H5-NS-2026-A1","id":"27384759434528463","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":889142.7,"total_new":2080893,"total_return":234749,"new_share":0.898625,"roi_weighted":0.354673},{"name":"IAP-NS-11.17-KS新","id":"40016005008047739","first_date":"2026-11-18","last_date":"2026-12-03","days":16,"total_spend":152099.53,"total_new":7277,"total_return":32734,"new_share":0.181875,"roi_weighted":0.390651},{"name":"IAP-NS-COPY1204-AA","id":"1756134565637358","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":227586.85,"total_new":15746,"total_return":44307,"new_share":0.262202,"roi_weighted":0.301364},{"name":"IAP-NS-M12-0911-WY","id":"1036054625925704","first_date":"2026-11-04","last_date":"2026-12-03","days":30,"total_spend":79088.6,"total_new":7554,"total_return":11222,"new_share":0.402322,"roi_weighted":0.423898}],"daily":{"2026-11-04":{"total_spend":647904.65,"total_new":228977,"total_return":117777,"new_share":0.660344,"pixels":{"FB-M31-1204-TEST":{"spend":309879.77,"spend_share":0.47828,"new":70165,"returning":71311,"new_share":0.49595,"roi":0.41695716657140924},"IAP-FB-WY-2026-NEW":{"spend":305242.51,"spend_share":0.471123,"new":51912,"returning":43476,"new_share":0.544219,"roi":0.4024594081538643},"IAP-H5-NS-2026-A1":{"spend":29534.36,"spend_share":0.045584,"new":105563,"returning":2492,"new_share":0.976938,"roi":0.38468197665363324},"IAP-NS-M12-0911-WY":{"spend":1832.04,"spend_share":0.002828,"new":240,"returning":229,"new_share":0.511727,"roi":0.5950165345734809},"IAP-NS-COPY1204-AA":{"spend":1285.71,"spend_share":0.001984,"new":173,"returning":268,"new_share":0.39229,"roi":0.22214025713419044},"IAP-FB-NS-M12-0922-A":{"spend":130.26,"spend_share":0.000201,"new":924,"returning":1,"new_share":0.998919,"roi":0.15346230615691694}}},"2026-11-05":{"total_spend":508686.72,"total_new":164842,"total_return":84779,"new_share":0.660369,"pixels":{"FB-M31-1204-TEST":{"spend":252008.51,"spend_share":0.49541,"new":50822,"returning":53255,"new_share":0.488312,"roi":0.42799792697079947},"IAP-FB-WY-2026-NEW":{"spend":225465.91,"spend_share":0.443231,"new":40044,"returning":28698,"new_share":0.582526,"roi":0.4218642386735982},"IAP-H5-NS-2026-A1":{"spend":28352.81,"spend_share":0.055737,"new":72349,"returning":2505,"new_share":0.966535,"roi":0.3902439933819611},"IAP-NS-M12-0911-WY":{"spend":1603.01,"spend_share":0.003151,"new":305,"returning":176,"new_share":0.634096,"roi":0.5667714973705716},"IAP-NS-COPY1204-AA":{"spend":804.98,"spend_share":0.001582,"new":116,"returning":140,"new_share":0.453125,"roi":0.21211258913264924},"IAP-FB-NS-M12-0922-A":{"spend":451.5,"spend_share":0.000888,"new":1206,"returning":5,"new_share":0.995871,"roi":0.1770764119601329}}},"2026-11-06":{"total_spend":567504.34,"total_new":174448,"total_return":97804,"new_share":0.640759,"pixels":{"FB-M31-1204-TEST":{"spend":284217.59,"spend_share":0.50082,"new":46699,"returning":60639,"new_share":0.435065,"roi":0.48862556119415407},"IAP-FB-WY-2026-NEW":{"spend":237900.61,"spend_share":0.419205,"new":32846,"returning":32101,"new_share":0.505735,"roi":0.4218288264204115},"IAP-H5-NS-2026-A1":{"spend":41222.78,"spend_share":0.072639,"new":91431,"returning":4532,"new_share":0.952773,"roi":0.38712653103453964},"IAP-NS-M12-0911-WY":{"spend":2271.99,"spend_share":0.004003,"new":351,"returning":256,"new_share":0.578254,"roi":0.6070244653365552},"IAP-NS-COPY1204-AA":{"spend":1427.44,"spend_share":0.002515,"new":73,"returning":191,"new_share":0.276515,"roi":0.1334318416185619},"IAP-FB-NS-M12-0922-A":{"spend":463.93,"spend_share":0.000817,"new":3048,"returning":85,"new_share":0.972869,"roi":0.3790226973896924}}},"2026-11-07":{"total_spend":982478.48,"total_new":199756,"total_return":178509,"new_share":0.528085,"pixels":{"FB-M31-1204-TEST":{"spend":569578.68,"spend_share":0.579737,"new":63944,"returning":119890,"new_share":0.347836,"roi":0.5219849120844902},"IAP-FB-WY-2026-NEW":{"spend":357255.53,"spend_share":0.363627,"new":36157,"returning":50838,"new_share":0.415622,"roi":0.5050923541561414},"IAP-H5-NS-2026-A1":{"spend":41927.54,"spend_share":0.042675,"new":88718,"returning":6060,"new_share":0.936061,"roi":0.3349007475993106},"IAP-FB-NS-M12-0922-A":{"spend":5604.22,"spend_share":0.005704,"new":9951,"returning":460,"new_share":0.955816,"roi":0.2721081295880604},"IAP-NS-M12-0911-WY":{"spend":4572.31,"spend_share":0.004654,"new":723,"returning":546,"new_share":0.56974,"roi":0.4921270909015355},"IAP-NS-COPY1204-AA":{"spend":3540.2,"spend_share":0.003603,"new":263,"returning":715,"new_share":0.268916,"roi":0.44884561154737024}}},"2026-11-08":{"total_spend":1441380.01,"total_new":237858,"total_return":235934,"new_share":0.50203,"pixels":{"FB-M31-1204-TEST":{"spend":885191.82,"spend_share":0.614128,"new":86240,"returning":159978,"new_share":0.350259,"roi":0.4334401667595618},"IAP-FB-WY-2026-NEW":{"spend":481936.89,"spend_share":0.334358,"new":41373,"returning":65452,"new_share":0.387297,"roi":0.45200841073195286},"IAP-H5-NS-2026-A1":{"spend":51650.09,"spend_share":0.035834,"new":92572,"returning":6921,"new_share":0.930437,"roi":0.37985257899841035},"IAP-FB-NS-M12-0922-A":{"spend":10752.31,"spend_share":0.00746,"new":16000,"returning":776,"new_share":0.953743,"roi":0.3195346607380182},"IAP-NS-M12-0911-WY":{"spend":6119.95,"spend_share":0.004246,"new":1027,"returning":995,"new_share":0.507913,"roi":0.5248627395648657},"IAP-NS-COPY1204-AA":{"spend":5728.95,"spend_share":0.003975,"new":646,"returning":1812,"new_share":0.262815,"roi":0.32420677645990975}}},"2026-11-09":{"total_spend":1235219.7,"total_new":192044,"total_return":209526,"new_share":0.478233,"pixels":{"FB-M31-1204-TEST":{"spend":720522.49,"spend_share":0.583315,"new":72380,"returning":137704,"new_share":0.344529,"roi":0.4550117391242014},"IAP-FB-WY-2026-NEW":{"spend":446685.77,"spend_share":0.361625,"new":35605,"returning":62433,"new_share":0.363176,"roi":0.4440461578258918},"IAP-H5-NS-2026-A1":{"spend":46900.53,"spend_share":0.037969,"new":68737,"returning":6213,"new_share":0.917105,"roi":0.31014495130438824},"IAP-FB-NS-M12-0922-A":{"spend":8844.37,"spend_share":0.00716,"new":13749,"returning":552,"new_share":0.961401,"roi":0.2336494904668167},"IAP-NS-COPY1204-AA":{"spend":7718.76,"spend_share":0.006249,"new":868,"returning":2000,"new_share":0.30265,"roi":0.3844085189849146},"IAP-NS-M12-0911-WY":{"spend":4547.78,"spend_share":0.003682,"new":705,"returning":624,"new_share":0.530474,"roi":0.43100890940195}}},"2026-11-10":{"total_spend":1112639.85,"total_new":174881,"total_return":197119,"new_share":0.47011,"pixels":{"FB-M31-1204-TEST":{"spend":663426.26,"spend_share":0.596263,"new":64898,"returning":125854,"new_share":0.340222,"roi":0.4246254776800665},"IAP-FB-WY-2026-NEW":{"spend":406687.86,"spend_share":0.365516,"new":32868,"returning":60026,"new_share":0.353823,"roi":0.42840454413859314},"IAP-H5-NS-2026-A1":{"spend":20443.25,"spend_share":0.018374,"new":62029,"returning":7422,"new_share":0.893133,"roi":0.4666204989911095},"IAP-NS-COPY1204-AA":{"spend":10343.87,"spend_share":0.009297,"new":1193,"returning":2766,"new_share":0.301339,"roi":0.3869614225623485},"IAP-FB-NS-M12-0922-A":{"spend":8658.89,"spend_share":0.007782,"new":13471,"returning":664,"new_share":0.953024,"roi":0.1902742175960198},"IAP-NS-M12-0911-WY":{"spend":3079.72,"spend_share":0.002768,"new":422,"returning":387,"new_share":0.521632,"roi":0.458204834205707}}},"2026-11-11":{"total_spend":1012441.45,"total_new":182700,"total_return":194312,"new_share":0.4846,"pixels":{"FB-M31-1204-TEST":{"spend":581683.94,"spend_share":0.574536,"new":52748,"returning":123326,"new_share":0.299579,"roi":0.4522990210302179},"IAP-FB-WY-2026-NEW":{"spend":368929.61,"spend_share":0.364396,"new":27790,"returning":60149,"new_share":0.316015,"roi":0.4483680960630945},"IAP-H5-NS-2026-A1":{"spend":55020.44,"spend_share":0.054344,"new":93984,"returning":9661,"new_share":0.906788,"roi":0.3152693018812645},"IAP-NS-COPY1204-AA":{"spend":4018.38,"spend_share":0.003969,"new":426,"returning":758,"new_share":0.359797,"roi":0.2699892536295721},"IAP-NS-M12-0911-WY":{"spend":2147.74,"spend_share":0.002121,"new":470,"returning":388,"new_share":0.547786,"roi":0.5132048078445249},"IAP-FB-NS-M12-0922-A":{"spend":641.34,"spend_share":0.000633,"new":7282,"returning":30,"new_share":0.995897,"roi":0.015576761156328936}}},"2026-11-12":{"total_spend":1072583.91,"total_new":182665,"total_return":199836,"new_share":0.477554,"pixels":{"FB-M31-1204-TEST":{"spend":597312.28,"spend_share":0.556891,"new":49648,"returning":118654,"new_share":0.294994,"roi":0.4259537779919743},"IAP-FB-WY-2026-NEW":{"spend":414686.83,"spend_share":0.386624,"new":30254,"returning":68264,"new_share":0.307091,"roi":0.43320493930805565},"IAP-H5-NS-2026-A1":{"spend":50591.07,"spend_share":0.047167,"new":87944,"returning":10381,"new_share":0.894422,"roi":0.32027276402732735},"IAP-NS-COPY1204-AA":{"spend":6887.68,"spend_share":0.006422,"new":902,"returning":2097,"new_share":0.300767,"roi":0.34034462300803753},"IAP-NS-M12-0911-WY":{"spend":2677.7,"spend_share":0.002496,"new":530,"returning":385,"new_share":0.579235,"roi":0.5257820170295403},"IAP-FB-NS-M12-0922-A":{"spend":428.35,"spend_share":0.000399,"new":13387,"returning":55,"new_share":0.995908,"roi":0.31261818606279906}}},"2026-11-13":{"total_spend":1145603.67,"total_new":187832,"total_return":221631,"new_share":0.458728,"pixels":{"FB-M31-1204-TEST":{"spend":680528.24,"spend_share":0.594035,"new":58385,"returning":140424,"new_share":0.293674,"roi":0.4415707823969215},"IAP-FB-WY-2026-NEW":{"spend":412787.18,"spend_share":0.360323,"new":32413,"returning":68854,"new_share":0.320075,"roi":0.4262449196023966},"IAP-H5-NS-2026-A1":{"spend":35909.22,"spend_share":0.031345,"new":77224,"returning":9042,"new_share":0.895185,"roi":0.3436550129743837},"IAP-NS-COPY1204-AA":{"spend":14255.65,"spend_share":0.012444,"new":1326,"returning":2983,"new_share":0.307728,"roi":0.34496507974031354},"IAP-NS-M12-0911-WY":{"spend":1498.74,"spend_share":0.001308,"new":269,"returning":254,"new_share":0.51434,"roi":0.6975939162229606},"IAP-FB-NS-M12-0922-A":{"spend":624.64,"spend_share":0.000545,"new":18215,"returning":74,"new_share":0.995954,"roi":0.07516329405737705}}},"2026-11-14":{"total_spend":1052376.36,"total_new":210052,"total_return":200530,"new_share":0.511596,"pixels":{"FB-M31-1204-TEST":{"spend":646359.08,"spend_share":0.61419,"new":57670,"returning":121515,"new_share":0.321846,"roi":0.4195656746881316},"IAP-FB-WY-2026-NEW":{"spend":360344.89,"spend_share":0.342411,"new":33176,"returning":56827,"new_share":0.36861,"roi":0.4018489000718173},"IAP-H5-NS-2026-A1":{"spend":34772.16,"spend_share":0.033042,"new":116734,"returning":20195,"new_share":0.852515,"roi":0.4035076248067419},"IAP-NS-COPY1204-AA":{"spend":9714.91,"spend_share":0.009231,"new":950,"returning":1829,"new_share":0.34185,"roi":0.32312559642858246},"IAP-NS-M12-0911-WY":{"spend":1010.72,"spend_share":0.00096,"new":179,"returning":162,"new_share":0.524927,"roi":0.5312428902168751},"IAP-FB-NS-M12-0922-A":{"spend":174.6,"spend_share":0.000166,"new":1343,"returning":2,"new_share":0.998513,"roi":0.0}}},"2026-11-15":{"total_spend":896060.1,"total_new":235364,"total_return":176705,"new_share":0.571176,"pixels":{"FB-M31-1204-TEST":{"spend":528578.38,"spend_share":0.589892,"new":52805,"returning":103504,"new_share":0.337824,"roi":0.4487709927031068},"IAP-FB-WY-2026-NEW":{"spend":310973.87,"spend_share":0.347046,"new":31611,"returning":48861,"new_share":0.39282,"roi":0.44023404921448867},"IAP-H5-NS-2026-A1":{"spend":47994.35,"spend_share":0.053562,"new":149543,"returning":22601,"new_share":0.868709,"roi":0.3946817663537479},"IAP-NS-COPY1204-AA":{"spend":7721.72,"spend_share":0.008617,"new":785,"returning":1586,"new_share":0.331084,"roi":0.45039564060856907},"IAP-NS-M12-0911-WY":{"spend":774.62,"spend_share":0.000864,"new":180,"returning":153,"new_share":0.540541,"roi":0.579993605897085},"IAP-FB-NS-M12-0922-A":{"spend":17.16,"spend_share":1.9e-05,"new":440,"returning":0,"new_share":1.0,"roi":0.0}}},"2026-11-16":{"total_spend":722903.03,"total_new":156178,"total_return":143079,"new_share":0.521886,"pixels":{"FB-M31-1204-TEST":{"spend":400999.65,"spend_share":0.554707,"new":37692,"returning":83934,"new_share":0.309901,"roi":0.4110377419805728},"IAP-FB-WY-2026-NEW":{"spend":267592.23,"spend_share":0.370163,"new":23505,"returning":45249,"new_share":0.341871,"roi":0.41776399426470645},"IAP-H5-NS-2026-A1":{"spend":45021.55,"spend_share":0.062279,"new":93358,"returning":11677,"new_share":0.888828,"roi":0.3416659351355073},"IAP-NS-COPY1204-AA":{"spend":8626.7,"spend_share":0.011933,"new":951,"returning":2104,"new_share":0.311293,"roi":0.24769118875120266},"IAP-NS-M12-0911-WY":{"spend":662.9,"spend_share":0.000917,"new":119,"returning":115,"new_share":0.508547,"roi":0.517013368532207},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":553,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-17":{"total_spend":960835.8,"total_new":118688,"total_return":166233,"new_share":0.416565,"pixels":{"FB-M31-1204-TEST":{"spend":491174.96,"spend_share":0.511196,"new":33480,"returning":93555,"new_share":0.263549,"roi":0.4055204679387565},"IAP-FB-WY-2026-NEW":{"spend":431926.14,"spend_share":0.449532,"new":25665,"returning":64448,"new_share":0.284809,"roi":0.36212265041425834},"IAP-H5-NS-2026-A1":{"spend":29972.89,"spend_share":0.031195,"new":58425,"returning":6511,"new_share":0.899732,"roi":0.36546272424847925},"IAP-NS-COPY1204-AA":{"spend":6945.93,"spend_share":0.007229,"new":631,"returning":1584,"new_share":0.284876,"roi":0.22986863026261423},"IAP-NS-M12-0911-WY":{"spend":815.88,"spend_share":0.000849,"new":117,"returning":135,"new_share":0.464286,"roi":0.3623692479286169},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":370,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-18":{"total_spend":1267108.92,"total_new":108189,"total_return":202566,"new_share":0.348149,"pixels":{"FB-M31-1204-TEST":{"spend":797653.01,"spend_share":0.629506,"new":28568,"returning":130901,"new_share":0.179145,"roi":0.3753209439666002},"IAP-FB-WY-2026-NEW":{"spend":420374.08,"spend_share":0.331758,"new":15377,"returning":61902,"new_share":0.19898,"roi":0.3640793059981243},"IAP-H5-NS-2026-A1":{"spend":36009.44,"spend_share":0.028419,"new":63432,"returning":6851,"new_share":0.902523,"roi":0.35960740250334355},"IAP-NS-COPY1204-AA":{"spend":9595.22,"spend_share":0.007573,"new":490,"returning":2350,"new_share":0.172535,"roi":0.3457233811210165},"IAP-NS-M12-0911-WY":{"spend":3253.53,"spend_share":0.002568,"new":190,"returning":365,"new_share":0.342342,"roi":0.3345700310124695},"IAP-NS-11.17-KS新":{"spend":223.64,"spend_share":0.000176,"new":19,"returning":197,"new_share":0.087963,"roi":0.09610386335181542},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":113,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-19":{"total_spend":970384.87,"total_new":118901,"total_return":178824,"new_share":0.399365,"pixels":{"FB-M31-1204-TEST":{"spend":626537.83,"spend_share":0.645659,"new":21270,"returning":115251,"new_share":0.1558,"roi":0.39665761313247444},"IAP-FB-WY-2026-NEW":{"spend":288845.27,"spend_share":0.297661,"new":8846,"returning":45120,"new_share":0.163918,"roi":0.38086191752075427},"IAP-H5-NS-2026-A1":{"spend":39306.66,"spend_share":0.040506,"new":87327,"returning":13750,"new_share":0.863965,"roi":0.34460091106697943},"IAP-NS-COPY1204-AA":{"spend":11433.51,"spend_share":0.011782,"new":1275,"returning":3301,"new_share":0.278628,"roi":0.27809855424974483},"IAP-NS-11.17-KS新":{"spend":2554.77,"spend_share":0.002633,"new":105,"returning":1121,"new_share":0.085644,"roi":0.22002199219499213},"IAP-NS-M12-0911-WY":{"spend":1706.83,"spend_share":0.001759,"new":56,"returning":281,"new_share":0.166172,"roi":0.45672986823526657},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":22,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-20":{"total_spend":927192.58,"total_new":146748,"total_return":185253,"new_share":0.442011,"pixels":{"FB-M31-1204-TEST":{"spend":584632.91,"spend_share":0.630541,"new":24699,"returning":116185,"new_share":0.175314,"roi":0.42535557893413833},"IAP-FB-WY-2026-NEW":{"spend":285663.04,"spend_share":0.308095,"new":10171,"returning":46907,"new_share":0.178195,"roi":0.41369477316701525},"IAP-H5-NS-2026-A1":{"spend":34553.48,"spend_share":0.037267,"new":110461,"returning":17970,"new_share":0.860081,"roi":0.33427086799940264},"IAP-NS-COPY1204-AA":{"spend":12079.94,"spend_share":0.013029,"new":915,"returning":2364,"new_share":0.279048,"roi":0.2606157504921382},"IAP-NS-M12-0911-WY":{"spend":7499.49,"spend_share":0.008088,"new":211,"returning":682,"new_share":0.236282,"roi":0.20953889637828707},"IAP-NS-11.17-KS新":{"spend":2763.72,"spend_share":0.002981,"new":246,"returning":1145,"new_share":0.176851,"roi":0.4174338029901727},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":45,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-21":{"total_spend":1041277.13,"total_new":165068,"total_return":183812,"new_share":0.473137,"pixels":{"FB-M31-1204-TEST":{"spend":604182.74,"spend_share":0.580232,"new":27743,"returning":110484,"new_share":0.200706,"roi":0.4258569470686965},"IAP-FB-WY-2026-NEW":{"spend":374337.81,"spend_share":0.359499,"new":13056,"returning":55501,"new_share":0.19044,"roi":0.42024924985803597},"IAP-H5-NS-2026-A1":{"spend":47674.88,"spend_share":0.045785,"new":123297,"returning":14718,"new_share":0.893359,"roi":0.3478343541923965},"IAP-NS-COPY1204-AA":{"spend":9639.95,"spend_share":0.009258,"new":383,"returning":1507,"new_share":0.202646,"roi":0.2535939753836898},"IAP-NS-11.17-KS新":{"spend":3018.79,"spend_share":0.002899,"new":384,"returning":1147,"new_share":0.250816,"roi":0.45319254303876716},"IAP-NS-M12-0911-WY":{"spend":2422.96,"spend_share":0.002327,"new":153,"returning":455,"new_share":0.251645,"roi":0.4420652297190214},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":52,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-22":{"total_spend":1107084.14,"total_new":182474,"total_return":180448,"new_share":0.502791,"pixels":{"FB-M31-1204-TEST":{"spend":530963.9,"spend_share":0.479606,"new":23556,"returning":91298,"new_share":0.205095,"roi":0.4041208966089785},"IAP-FB-WY-2026-NEW":{"spend":499389.21,"spend_share":0.451085,"new":16445,"returning":67332,"new_share":0.196295,"roi":0.406617833266762},"IAP-H5-NS-2026-A1":{"spend":52392.69,"spend_share":0.047325,"new":140922,"returning":15980,"new_share":0.898153,"roi":0.36885606764989537},"IAP-NS-COPY1204-AA":{"spend":11852.45,"spend_share":0.010706,"new":660,"returning":2041,"new_share":0.244354,"roi":0.29049143746651535},"IAP-NS-11.17-KS新":{"spend":9711.51,"spend_share":0.008772,"new":741,"returning":3460,"new_share":0.176387,"roi":0.3841915869931658},"IAP-NS-M12-0911-WY":{"spend":2774.38,"spend_share":0.002506,"new":82,"returning":337,"new_share":0.195704,"roi":0.29028664674630006},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":68,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-23":{"total_spend":922991.47,"total_new":143310,"total_return":162781,"new_share":0.468194,"pixels":{"IAP-FB-WY-2026-NEW":{"spend":448194.42,"spend_share":0.485589,"new":16669,"returning":64041,"new_share":0.20653,"roi":0.38265706251095233},"FB-M31-1204-TEST":{"spend":407337.73,"spend_share":0.441323,"new":20503,"returning":80875,"new_share":0.202243,"roi":0.411396549342483},"IAP-H5-NS-2026-A1":{"spend":44814.46,"spend_share":0.048553,"new":104566,"returning":12546,"new_share":0.892872,"roi":0.28334021101671203},"IAP-NS-11.17-KS新":{"spend":10338.92,"spend_share":0.011202,"new":853,"returning":3350,"new_share":0.20295,"roi":0.33571499092748563},"IAP-NS-COPY1204-AA":{"spend":8678.6,"spend_share":0.009403,"new":494,"returning":1556,"new_share":0.240976,"roi":0.28265039614684395},"IAP-NS-M12-0911-WY":{"spend":3627.34,"spend_share":0.00393,"new":147,"returning":413,"new_share":0.2625,"roi":0.35482669118417354},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":78,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-24":{"total_spend":705580.59,"total_new":71324,"total_return":131010,"new_share":0.352506,"pixels":{"IAP-FB-WY-2026-NEW":{"spend":371222.37,"spend_share":0.526123,"new":15040,"returning":56996,"new_share":0.208784,"roi":0.4217481864118265},"FB-M31-1204-TEST":{"spend":303664.14,"spend_share":0.430375,"new":15873,"returning":66335,"new_share":0.193083,"roi":0.44891396572212966},"IAP-H5-NS-2026-A1":{"spend":17182.55,"spend_share":0.024352,"new":39484,"returning":4048,"new_share":0.907011,"roi":0.2640491299021391},"IAP-NS-11.17-KS新":{"spend":4927.54,"spend_share":0.006984,"new":560,"returning":2308,"new_share":0.195258,"roi":0.3939691480941809},"IAP-NS-COPY1204-AA":{"spend":4876.61,"spend_share":0.006911,"new":136,"returning":846,"new_share":0.138493,"roi":0.17871911655842893},"IAP-NS-M12-0911-WY":{"spend":3355.21,"spend_share":0.004755,"new":134,"returning":435,"new_share":0.235501,"roi":0.34078177580538926},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":352.17,"spend_share":0.000499,"new":8,"returning":42,"new_share":0.16,"roi":0.016036192747820654},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":89,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-25":{"total_spend":815881.44,"total_new":50021,"total_return":141126,"new_share":0.261689,"pixels":{"FB-M31-1204-TEST":{"spend":425985.91,"spend_share":0.522117,"new":15563,"returning":78570,"new_share":0.16533,"roi":0.4505171434543457},"IAP-FB-WY-2026-NEW":{"spend":353089.21,"spend_share":0.43277,"new":13012,"returning":52554,"new_share":0.198457,"roi":0.4329484101312526},"IAP-NS-11.17-KS新":{"spend":21583.47,"spend_share":0.026454,"new":961,"returning":5325,"new_share":0.152879,"roi":0.4671855809561669},"IAP-NS-COPY1204-AA":{"spend":5641.51,"spend_share":0.006915,"new":188,"returning":1231,"new_share":0.132488,"roi":0.2395391602602849},"IAP-H5-NS-2026-A1":{"spend":4811.92,"spend_share":0.005898,"new":20097,"returning":2773,"new_share":0.878749,"roi":0.36181209641889306},"IAP-NS-M12-0911-WY":{"spend":3569.56,"spend_share":0.004375,"new":125,"returning":500,"new_share":0.2,"roi":0.39570724318963685},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":1199.86,"spend_share":0.001471,"new":30,"returning":172,"new_share":0.148515,"roi":0.041972330938609505},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":45,"returning":1,"new_share":0.978261,"roi":null}}},"2026-11-26":{"total_spend":941662.02,"total_new":45518,"total_return":138969,"new_share":0.246727,"pixels":{"FB-M31-1204-TEST":{"spend":507929.37,"spend_share":0.539397,"new":15358,"returning":78538,"new_share":0.163564,"roi":0.41838963222386605},"IAP-FB-WY-2026-NEW":{"spend":376355.5,"spend_share":0.399672,"new":12234,"returning":51883,"new_share":0.190807,"roi":0.40556653508982865},"IAP-NS-11.17-KS新":{"spend":34839.9,"spend_share":0.036998,"new":799,"returning":4351,"new_share":0.155146,"roi":0.36984639459355506},"IAP-NS-COPY1204-AA":{"spend":12413.41,"spend_share":0.013182,"new":267,"returning":1580,"new_share":0.144559,"roi":0.31438622376929465},"IAP-H5-NS-2026-A1":{"spend":5281.96,"spend_share":0.005609,"new":16662,"returning":2041,"new_share":0.890873,"roi":0.49291395523631376},"IAP-NS-M12-0911-WY":{"spend":3565.62,"spend_share":0.003787,"new":128,"returning":523,"new_share":0.196621,"roi":0.3584506859957034},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":1276.26,"spend_share":0.001355,"new":10,"returning":53,"new_share":0.15873,"roi":0.06311224358672997},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":60,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-27":{"total_spend":976717.0,"total_new":48827,"total_return":153373,"new_share":0.241479,"pixels":{"FB-M31-1204-TEST":{"spend":544513.28,"spend_share":0.557493,"new":22442,"returning":89771,"new_share":0.199995,"roi":0.4278416088786668},"IAP-FB-WY-2026-NEW":{"spend":389562.84,"spend_share":0.398849,"new":13234,"returning":55246,"new_share":0.193254,"roi":0.3966528098239554},"IAP-NS-11.17-KS新":{"spend":20499.44,"spend_share":0.020988,"new":1333,"returning":4643,"new_share":0.223059,"roi":0.4085297908625797},"IAP-NS-COPY1204-AA":{"spend":13967.21,"spend_share":0.0143,"new":326,"returning":1399,"new_share":0.188986,"roi":0.272634143254093},"IAP-H5-NS-2026-A1":{"spend":4685.52,"spend_share":0.004797,"new":11360,"returning":1850,"new_share":0.859955,"roi":0.36886801230172955},"IAP-NS-M12-0911-WY":{"spend":3281.87,"spend_share":0.00336,"new":110,"returning":451,"new_share":0.196078,"roi":0.2917519798163852},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":206.84,"spend_share":0.000212,"new":0,"returning":13,"new_share":0.0,"roi":0.03459552310964997},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":22,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-28":{"total_spend":964102.72,"total_new":50931,"total_return":161618,"new_share":0.23962,"pixels":{"FB-M31-1204-TEST":{"spend":514890.64,"spend_share":0.534062,"new":20973,"returning":88823,"new_share":0.191018,"roi":0.4268987134394208},"IAP-FB-WY-2026-NEW":{"spend":416392.84,"spend_share":0.431897,"new":15901,"returning":66939,"new_share":0.191948,"roi":0.43219973617701973},"IAP-NS-11.17-KS新":{"spend":15806.77,"spend_share":0.016395,"new":711,"returning":2681,"new_share":0.209611,"roi":0.3961336157228833},"IAP-NS-COPY1204-AA":{"spend":8727.47,"spend_share":0.009052,"new":279,"returning":937,"new_share":0.229441,"roi":0.3221557394067238},"IAP-H5-NS-2026-A1":{"spend":4714.91,"spend_share":0.00489,"new":12852,"returning":1686,"new_share":0.884028,"roi":0.4028042450439139},"IAP-NS-M12-0911-WY":{"spend":3458.23,"spend_share":0.003587,"new":169,"returning":523,"new_share":0.24422,"roi":0.3596004487844938},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":111.86,"spend_share":0.000116,"new":1,"returning":29,"new_share":0.033333,"roi":0.06763522259967816},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":45,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-29":{"total_spend":865242.36,"total_new":44730,"total_return":150202,"new_share":0.229465,"pixels":{"FB-M31-1204-TEST":{"spend":426671.22,"spend_share":0.493123,"new":16606,"returning":77563,"new_share":0.176343,"roi":0.42064685389138745},"IAP-FB-WY-2026-NEW":{"spend":413945.84,"spend_share":0.478416,"new":17369,"returning":69032,"new_share":0.201028,"roi":0.44739572781791936},"IAP-NS-11.17-KS新":{"spend":9979.47,"spend_share":0.011534,"new":279,"returning":1243,"new_share":0.183311,"roi":0.34475709812244537},"IAP-NS-COPY1204-AA":{"spend":6848.99,"spend_share":0.007916,"new":134,"returning":612,"new_share":0.179625,"roi":0.22540923537631097},"IAP-H5-NS-2026-A1":{"spend":5953.54,"spend_share":0.006881,"new":10194,"returning":1410,"new_share":0.87849,"roi":0.38783472119108964},"IAP-NS-M12-0911-WY":{"spend":1738.58,"spend_share":0.002009,"new":76,"returning":318,"new_share":0.192893,"roi":0.4624586426854099},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":104.72,"spend_share":0.000121,"new":2,"returning":24,"new_share":0.076923,"roi":0.05351142093200917},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":70,"returning":0,"new_share":1.0,"roi":null}}},"2026-11-30":{"total_spend":701048.2,"total_new":36426,"total_return":125468,"new_share":0.224999,"pixels":{"IAP-FB-WY-2026-NEW":{"spend":361718.41,"spend_share":0.515968,"new":13758,"returning":56460,"new_share":0.195933,"roi":0.39970278826560146},"FB-M31-1204-TEST":{"spend":320620.26,"spend_share":0.457344,"new":12261,"returning":65857,"new_share":0.156955,"roi":0.43041290594986104},"IAP-NS-COPY1204-AA":{"spend":6946.12,"spend_share":0.009908,"new":240,"returning":1068,"new_share":0.183486,"roi":0.2972905701312387},"IAP-H5-NS-2026-A1":{"spend":5107.57,"spend_share":0.007286,"new":9917,"returning":1135,"new_share":0.897304,"roi":0.4253666126944908},"IAP-NS-11.17-KS新":{"spend":4509.73,"spend_share":0.006433,"new":91,"returning":480,"new_share":0.15937,"roi":0.4321999341423988},"IAP-NS-M12-0911-WY":{"spend":1831.05,"spend_share":0.002612,"new":93,"returning":326,"new_share":0.221957,"roi":0.4267182343464133},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":169.93,"spend_share":0.000242,"new":26,"returning":121,"new_share":0.176871,"roi":0.39217699052551047},"FB-IAp-NS-1130-QS":{"spend":145.13,"spend_share":0.000207,"new":6,"returning":21,"new_share":0.222222,"roi":0.007440632536346723},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":34,"returning":0,"new_share":1.0,"roi":null}}},"2026-12-01":{"total_spend":751541.15,"total_new":63361,"total_return":139293,"new_share":0.312656,"pixels":{"FB-M31-1204-TEST":{"spend":381367.14,"spend_share":0.507447,"new":14311,"returning":78342,"new_share":0.154458,"roi":0.4341237763012304},"IAP-FB-WY-2026-NEW":{"spend":348224.57,"spend_share":0.463347,"new":12649,"returning":52350,"new_share":0.194603,"roi":0.41613616454749297},"IAP-H5-NS-2026-A1":{"spend":10341.01,"spend_share":0.01376,"new":35881,"returning":6417,"new_share":0.848291,"roi":0.34423733803564643},"IAP-NS-COPY1204-AA":{"spend":5494.52,"spend_share":0.007311,"new":271,"returning":987,"new_share":0.215421,"roi":0.272019201131309},"IAP-NS-11.17-KS新":{"spend":3795.76,"spend_share":0.005051,"new":76,"returning":469,"new_share":0.13945,"roi":0.3925586665121082},"IAP-NS-M12-0911-WY":{"spend":1564.65,"spend_share":0.002082,"new":110,"returning":359,"new_share":0.234542,"roi":0.5463358738375994},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":691.47,"spend_share":0.00092,"new":48,"returning":356,"new_share":0.118812,"roi":0.5394782752686306},"FB-IAp-NS-1130-QS":{"spend":62.03,"spend_share":8.3e-05,"new":2,"returning":13,"new_share":0.133333,"roi":0.24518831210704498},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":13,"returning":0,"new_share":1.0,"roi":null}}},"2026-12-02":{"total_spend":771975.95,"total_new":49276,"total_return":135571,"new_share":0.266577,"pixels":{"FB-M31-1204-TEST":{"spend":409706.03,"spend_share":0.530724,"new":14307,"returning":78027,"new_share":0.154948,"roi":0.39858334379164495},"IAP-FB-WY-2026-NEW":{"spend":344047.96,"spend_share":0.445672,"new":12898,"returning":52771,"new_share":0.196409,"roi":0.4146964679749881},"IAP-H5-NS-2026-A1":{"spend":8053.39,"spend_share":0.010432,"new":21701,"returning":3359,"new_share":0.865962,"roi":0.3908471125824032},"IAP-NS-11.17-KS新":{"spend":4541.73,"spend_share":0.005883,"new":85,"returning":499,"new_share":0.145548,"roi":0.38630033291278876},"IAP-NS-COPY1204-AA":{"spend":4331.53,"spend_share":0.005611,"new":148,"returning":527,"new_share":0.219259,"roi":0.2866805255879562},"IAP-NS-M12-0911-WY":{"spend":1065.85,"spend_share":0.001381,"new":95,"returning":286,"new_share":0.249344,"roi":0.48797982361495523},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":136.4,"spend_share":0.000177,"new":7,"returning":72,"new_share":0.088608,"roi":0.2290217082111437},"FB-IAp-NS-1130-QS":{"spend":85.03,"spend_share":0.00011,"new":7,"returning":30,"new_share":0.189189,"roi":0.20395121721745263},"FB-IAP-NS-1110-H5-A1":{"spend":8.03,"spend_share":1e-05,"new":0,"returning":0,"new_share":null,"roi":0.0},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":28,"returning":0,"new_share":1.0,"roi":null}}},"2026-12-03":{"total_spend":707211.58,"total_new":36937,"total_return":120132,"new_share":0.235164,"pixels":{"FB-M31-1204-TEST":{"spend":366727.06,"spend_share":0.518554,"new":11790,"returning":69693,"new_share":0.144693,"roi":0.3981655977827216},"IAP-FB-WY-2026-NEW":{"spend":319947.53,"spend_share":0.452407,"new":10582,"returning":46169,"new_share":0.186464,"roi":0.3995493172646152},"IAP-H5-NS-2026-A1":{"spend":8945.68,"spend_share":0.012649,"new":14129,"returning":2002,"new_share":0.875891,"roi":0.4110070899026122},"IAP-NS-COPY1204-AA":{"spend":6038.93,"spend_share":0.008539,"new":237,"returning":1168,"new_share":0.168683,"roi":0.28982185403705624},"IAP-NS-11.17-KS新":{"spend":3004.37,"spend_share":0.004248,"new":34,"returning":315,"new_share":0.097421,"roi":0.3094956140555258},"FB-IAP-NS-1122-NSAPP新像素-A1":{"spend":1229.24,"spend_share":0.001738,"new":59,"returning":533,"new_share":0.099662,"roi":0.4461711390778042},"IAP-NS-M12-0911-WY":{"spend":758.35,"spend_share":0.001072,"new":38,"returning":163,"new_share":0.189055,"roi":0.7060998536295905},"FB-IAp-NS-1130-QS":{"spend":525.93,"spend_share":0.000744,"new":27,"returning":89,"new_share":0.232759,"roi":0.02898936930770255},"FB-IAP-NS-1110-H5-A1":{"spend":34.49,"spend_share":4.9e-05,"new":0,"returning":0,"new_share":null,"roi":0.0},"IAP-FB-NS-M12-0922-A":{"spend":0.0,"spend_share":0.0,"new":41,"returning":0,"new_share":1.0,"roi":null}}}},"summary":{"total_spend":27795620.19,"total_new":4008326,"total_return":4914220,"new_share":0.449236,"avg_daily_spend":926520.67,"first_day_spend":647904.65,"last_day_spend":707211.58}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('payload').textContent);
+const PIX = [...DATA.pixels].sort((a,b)=>b.total_spend-a.total_spend);
+const CLR = ['#4dd4ff','#7c8cff','#3ddc97','#ffb86b','#ff6b81','#b98cff','#5ee0c0','#f4d35e','#6e9bff','#d98cff'];
+const CMAP = {}; PIX.forEach((p,i)=>CMAP[p.name]=CLR[i%CLR.length]);
+const state = {start:DATA.dates[0], end:DATA.dates[DATA.dates.length-1], selected:new Set(PIX.map(p=>p.name))};
+const $ = s=>document.querySelector(s);
+const fmtUSD = v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'M':v>=1e3?'$'+(v/1e3).toFixed(1)+'K':'$'+v.toFixed(0);
+const fmtInt = v=>v.toLocaleString('en-US');
+const pct = v=>v==null?'—':(v*100).toFixed(1)+'%';
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function dates(){return DATA.dates.filter(d=>d>=state.start&&d<=state.end);}
+function day(d){
+  const raw = DATA.daily[d].pixels;
+  const list = [...state.selected].map(n=>{const v=raw[n]||{spend:0,new:0,returning:0};return {name:n,spend:v.spend,new:v.new,returning:v.returning};});
+  const spend = list.reduce((s,x)=>s+x.spend,0);
+  const n = list.reduce((s,x)=>s+x.new,0), r = list.reduce((s,x)=>s+x.returning,0);
+  list.forEach(x=>x.share=spend?x.spend/spend:0);
+  list.sort((a,b)=>b.spend-a.spend);
+  return {date:d,spend,n,r,newShare:n+r?n/(n+r):null,list};
+}
+function days(){return dates().map(day);}
+function svgEl(id,w,h){const s=$(id);s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML='';return s;}
+function showTip(el,ev,html){el.innerHTML=html;el.style.display='block';const box=el.parentElement.getBoundingClientRect();let x=ev.clientX-box.left+14,y=ev.clientY-box.top+14;if(x+220>box.width)x-=240;if(y+170>box.height)y-=180;el.style.left=Math.max(4,x)+'px';el.style.top=Math.max(4,y)+'px';}
+function hideTip(el){el.style.display='none';}
+
+function renderKPI(){
+  const all=days(); const sp=all.reduce((s,x)=>s+x.spend,0), n=all.reduce((s,x)=>s+x.n,0), r=all.reduce((s,x)=>s+x.r,0);
+  const items=[['总消耗',fmtUSD(sp),'当前筛选 · USD'],['日均消耗',fmtUSD(sp/(all.length||1)),'按筛选天数'],['新增用户',fmtInt(n),'像素归因口径'],['回流用户',fmtInt(r),'像素归因口径'],['新用户占比',pct(n+r?n/(n+r):null),'新增 / (新增+回流)'],['覆盖',all.length+' 天 · '+state.selected.size+' 像素',DATA.meta.date_start+' 至 '+DATA.meta.date_end]];
+  $('#kpis').innerHTML=items.map(x=>`<div class="kpi"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+}
+
+function renderStack(){
+  const W=1000,H=340,L=52,R=14,T=14,B=36, ds=days(), n=ds.length;
+  const s=svgEl('#stack',W,H); if(!n)return;
+  const X=i=>L+(n===1?0:i/(n-1))*(W-L-R), Y=v=>T+(1-v)*(H-T-B);
+  let g='';for(let p=0;p<=1.001;p+=.25){g+=`<line x1="${L}" y1="${Y(p)}" x2="${W-R}" y2="${Y(p)}" stroke="#243354" stroke-dasharray="3 4"/><text x="${L-9}" y="${Y(p)+4}" fill="#8fa3c8" font-size="11" text-anchor="end">${p*100}%</text>`;}
+  const step=Math.max(1,Math.ceil(n/8));
+  for(let i=0;i<n;i+=step){g+=`<text x="${X(i)}" y="${H-12}" fill="#8fa3c8" font-size="10" text-anchor="middle">${ds[i].date.slice(5)}</text>`;}
+  const names=[...state.selected].filter(x=>PIX.some(p=>p.name===x)).sort((a,b)=>PIX.findIndex(p=>p.name===b)-PIX.findIndex(p=>p.name===a));
+  let paths='';
+  names.forEach(name=>{
+    const up=[],low=[];
+    ds.forEach((d,i)=>{const sh=d.list.find(x=>x.name===name)?.share||0;const prev=names.slice(0,names.indexOf(name)).reduce((a,k)=>a+(d.list.find(x=>x.name===k)?.share||0),0);up.push([X(i),Y(prev+sh)]);low.push([X(i),Y(prev)]);});
+    const p='M'+up.map(q=>q.join(',')).join(' L')+' L'+low.reverse().map(q=>q.join(',')).join(' L')+' Z';
+    paths+=`<path d="${p}" fill="${CMAP[name]}" fill-opacity=".82" stroke="${CMAP[name]}" stroke-width=".6"/>`;
+  });
+  s.innerHTML=g+paths+`<line id="cross" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#fff" stroke-opacity=".55" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+  const tip=$('#tip1'), cross=s.querySelector('#cross');
+  s.onmousemove=ev=>{const b=s.getBoundingClientRect();const mx=(ev.clientX-b.left)/b.width*W;if(mx<L||mx>W-R){hideTip(tip);cross.style.display='none';return;}const i=Math.max(0,Math.min(n-1,Math.round((mx-L)/(W-L-R)*(n-1))));const d=ds[i];cross.style.display='block';cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));
+    const rows=d.list.filter(x=>x.share>0).slice(0,8).map(x=>`<div class="row"><span><i style="background:${CMAP[x.name]}"></i>${esc(x.name)}</span><b>${pct(x.share)}</b></div>`).join('');
+    showTip(tip,ev,`<div class="th">${d.date} · ${fmtUSD(d.spend)}</div>${rows}`);};
+  s.onmouseleave=()=>{hideTip(tip);cross.style.display='none';};
+  $('#legend1').innerHTML=names.map(nm=>`<span><i style="background:${CMAP[nm]}"></i>${esc(nm)}</span>`).join('');
+}
+
+function renderTrend(){
+  const W=520,H=300,L=52,R=46,T=14,B=34, ds=days(), n=ds.length;
+  const s=svgEl('#trend',W,H); if(!n)return;
+  const X=i=>L+(n===1?0:i/(n-1))*(W-L-R), Ysp=v=>H-B-(v/(Math.max(...ds.map(d=>d.spend))||1))*(H-T-B), Yn=v=>H-B-v*(H-T-B);
+  let g='';[0,.25,.5,.75,1].forEach(p=>{g+=`<line x1="${L}" y1="${Yn(p)}" x2="${W-R}" y2="${Yn(p)}" stroke="#243354" stroke-dasharray="3 4"/><text x="${L-8}" y="${Yn(p)+4}" fill="#8fa3c8" font-size="10" text-anchor="end">${p*100}%</text><text x="${W-R+8}" y="${Yn(p)+4}" fill="#8fa3c8" font-size="10">${(p*100).toFixed(0)}%</text>`;});
+  const bw=Math.max(2,(W-L-R)/n*.56);
+  ds.forEach((d,i)=>{g+=`<rect x="${X(i)-bw/2}" y="${Ysp(d.spend)}" width="${bw}" height="${H-B-Ysp(d.spend)}" fill="#2f6f9e" fill-opacity=".55"/>`;});
+  const line=ds.map((d,i)=>`${i?'L':'M'}${X(i)},${Yn(d.newShare||0)}`).join(' ');
+  g+=`<path d="${line}" fill="none" stroke="#ffb86b" stroke-width="2.4"/>`;
+  ds.forEach((d,i)=>{g+=`<circle cx="${X(i)}" cy="${Yn(d.newShare||0)}" r="2.6" fill="#ffb86b"/>`;});
+  const step=Math.max(1,Math.ceil(n/6));
+  for(let i=0;i<n;i+=step)g+=`<text x="${X(i)}" y="${H-11}" fill="#8fa3c8" font-size="10" text-anchor="middle">${ds[i].date.slice(5)}</text>`;
+  s.innerHTML=g+`<line id="cross2" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+  const tip=$('#tip2'),cross=s.querySelector('#cross2');
+  s.onmousemove=ev=>{const b=s.getBoundingClientRect();const mx=(ev.clientX-b.left)/b.width*W;if(mx<L||mx>W-R){hideTip(tip);cross.style.display='none';return;}const i=Math.max(0,Math.min(n-1,Math.round((mx-L)/(W-L-R)*(n-1))));const d=ds[i];cross.style.display='block';cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));
+    showTip(tip,ev,`<div class="th">${d.date}</div><div class="row"><span>总消耗</span><b>${fmtUSD(d.spend)}</b></div><div class="row"><span>新增 / 回流</span><b>${fmtInt(d.n)} / ${fmtInt(d.r)}</b></div><div class="row"><span>新用户占比</span><b>${pct(d.newShare)}</b></div>`);};
+  s.onmouseleave=()=>{hideTip(tip);cross.style.display='none';};
+}
+
+function renderScatter(){
+  const W=520,H=300,L=48,R=18,T=16,B=38, s=svgEl('#scatter',W,H);
+  const ps=PIX.filter(p=>state.selected.has(p.name)&&p.new_share!=null);
+  const totalSel=PIX.filter(p=>state.selected.has(p.name)).reduce((a,p)=>a+p.total_spend,0)||1;
+  const maxX=Math.max(.15,...ps.map(p=>p.total_spend/totalSel*1.1));
+  const X=v=>L+v/maxX*(W-L-R), Y=v=>H-B-v*(H-T-B);
+  const maxSp=Math.max(...ps.map(p=>p.total_spend))||1;
+  let g='';for(let p=0;p<=1.001;p+=.25)g+=`<line x1="${L}" y1="${Y(p)}" x2="${W-R}" y2="${Y(p)}" stroke="#243354" stroke-dasharray="3 4"/><text x="${L-8}" y="${Y(p)+4}" fill="#8fa3c8" font-size="10" text-anchor="end">${p*100}%</text>`;
+  for(let p=0;p<=maxX;p+=maxX/4)g+=`<text x="${X(p)}" y="${H-16}" fill="#8fa3c8" font-size="10" text-anchor="middle">${(p*100).toFixed(0)}%</text>`;
+  g+=`<text x="${L}" y="${H-3}" fill="#8fa3c8" font-size="10">累计消耗占比 →</text>`;
+  ps.forEach(p=>{const x=X(p.total_spend/totalSel),y=Y(p.new_share),r=5+Math.sqrt(p.total_spend/maxSp)*15;
+    g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${CMAP[p.name]}" fill-opacity=".32" stroke="${CMAP[p.name]}" stroke-width="1.5"><title>${esc(p.name)}</title></circle>`;
+    if(p.total_spend/totalSel>.03)g+=`<text x="${x+r+4}" y="${y+3}" fill="#c9d7f0" font-size="9">${esc(p.name.split('-')[0])}</text>`;});
+  s.innerHTML=g;
+  const tip=$('#tip3');
+  s.onmousemove=ev=>{const t=ev.target.closest('circle');if(!t){hideTip(tip);return;}const p=ps.find(q=>CMAP[q.name]===t.getAttribute('stroke'));if(!p)return;
+    showTip(tip,ev,`<div class="th">${esc(p.name)}</div><div class="row"><span>累计消耗</span><b>${fmtUSD(p.total_spend)}</b></div><div class="row"><span>消耗占比</span><b>${pct(p.total_spend/totalSel)}</b></div><div class="row"><span>新用户占比</span><b>${pct(p.new_share)}</b></div><div class="row"><span>D0 ROI 加权</span><b>${p.roi_weighted==null?'—':p.roi_weighted.toFixed(3)}</b></div>`);};
+  s.onmouseleave=()=>hideTip(tip);
+}
+
+function volSeries(name, ds){
+  return ds.map(d=>{const v=DATA.daily[d.date].pixels[name];return {date:d.date,v:v?v.new_share:null};}).filter(x=>x.v!=null);
+}
+function volStats(name, ds){
+  const s=volSeries(name,ds); if(!s.length)return null;
+  const v=s.map(x=>x.v),len=v.length,mean=v.reduce((a,b)=>a+b,0)/len;
+  const sd=len>1?Math.sqrt(v.reduce((a,b)=>a+(b-mean)*(b-mean),0)/len):0;
+  let slope=0,minDiff=0,minDate='';
+  if(len>1){const xm=(len-1)/2,den=v.reduce((a,_,i)=>a+(i-xm)*(i-xm),0);
+    slope=v.reduce((a,y,i)=>a+(i-xm)*(y-mean),0)/den;
+    for(let i=1;i<len;i++){const dv=v[i]-v[i-1];if(dv<minDiff){minDiff=dv;minDate=s[i].date;}}}
+  const mn=Math.min(...v),mx=Math.max(...v);
+  return {name,n:len,mean,sd,mn,mx,first:v[0],last:v[len-1],chg:v[len-1]-v[0],slope,minDiff,minDate};
+}
+function heatColor(v){
+  const st=[[23,42,69],[47,125,140],[61,220,151]];
+  const t=Math.max(0,Math.min(1,v)),a=t<.5?st[0]:st[1],b=t<.5?st[1]:st[2],u=t<.5?t*2:(t-.5)*2;
+  return 'rgb('+a.map((c,i)=>Math.round(c+(b[i]-c)*u)).join(',')+')';
+}
+function renderVol(){
+  const ds=days(),names=[...state.selected].filter(nm=>PIX.some(p=>p.name===nm));
+  const stats=names.map(nm=>volStats(nm,ds)).filter(Boolean).sort((a,b)=>b.sd-a.sd);
+  const W=1000,H=330,L=52,R=16,T=16,B=36,n=ds.length,s=svgEl('#vol',W,H);
+  if(n){
+    const X=i=>L+(n===1?0:i/(n-1))*(W-L-R),Y=v=>T+(1-v)*(H-T-B);
+    let g='';[0,.25,.5,.75,1].forEach(p=>{g+=`<line x1="${L}" y1="${Y(p)}" x2="${W-R}" y2="${Y(p)}" stroke="#243354" stroke-dasharray="3 4"/><text x="${L-9}" y="${Y(p)+4}" fill="#8fa3c8" font-size="11" text-anchor="end">${p*100}%</text>`;});
+    const step=Math.max(1,Math.ceil(n/8));
+    for(let i=0;i<n;i+=step)g+=`<text x="${X(i)}" y="${H-12}" fill="#8fa3c8" font-size="10" text-anchor="middle">${ds[i].date.slice(5)}</text>`;
+    g+=`<path d="${ds.map((d,i)=>(i?'L':'M')+X(i)+','+Y(d.newShare||0)).join(' ')}" fill="none" stroke="#e8eefb" stroke-width="1.8" stroke-dasharray="5 4" opacity=".75"/>`;
+    stats.forEach(st=>{let path='',pen=false;
+      ds.forEach((d,i)=>{const v=DATA.daily[d.date].pixels[st.name]?.new_share;if(v==null){pen=false;return;}path+=(pen?' L':' M')+X(i)+','+Y(v);pen=true;});
+      g+=`<path d="${path}" fill="none" stroke="${CMAP[st.name]}" stroke-width="1.7" opacity=".9"/>`;});
+    s.innerHTML=g+`<line id="cross4" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#fff" stroke-opacity=".5" stroke-dasharray="3 3" style="display:none"/><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/>`;
+    const tip=$('#tip4'),cross=s.querySelector('#cross4');
+    s.onmousemove=ev=>{const b=s.getBoundingClientRect(),mx=(ev.clientX-b.left)/b.width*W;
+      if(mx<L||mx>W-R){hideTip(tip);cross.style.display='none';return;}
+      const i=Math.max(0,Math.min(n-1,Math.round((mx-L)/(W-L-R)*(n-1)))),d=ds[i];
+      cross.style.display='block';cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));
+      const rows=stats.map(st=>{const v=DATA.daily[d.date].pixels[st.name]?.new_share;return v==null?'':`<div class="row"><span><i style="background:${CMAP[st.name]}"></i>${esc(st.name)}</span><b>${pct(v)}</b></div>`;}).join('');
+      showTip(tip,ev,`<div class="th">${d.date}</div><div class="row"><span><i style="background:#e8eefb"></i>整体加权</span><b>${pct(d.newShare)}</b></div>${rows}`);};
+    s.onmouseleave=()=>{hideTip(tip);cross.style.display='none';};
+  }
+  $('#legendVol').innerHTML=`<span><i style="background:#e8eefb;height:2px"></i>整体加权</span>`+stats.map(st=>`<span><i style="background:${CMAP[st.name]}"></i>${esc(st.name)}</span>`).join('');
+  let h='<thead><tr><th>像素</th><th>天</th><th>均值</th><th>σ</th><th>区间</th><th>期初→期末</th><th>趋势</th><th>最大单日跌</th></tr></thead><tbody>';
+  stats.forEach(st=>{h+=`<tr><td title="${esc(st.name)}"><span style="color:${CMAP[st.name]}">●</span> ${esc(st.name.slice(0,18))}</td><td>${st.n}</td><td>${pct(st.mean)}</td><td>${(st.sd*100).toFixed(1)}pp</td><td>${pct(st.mn)}~${pct(st.mx)}</td><td style="color:${st.chg<0?'var(--bad)':'var(--good)'}">${(st.chg*100).toFixed(1)}pp</td><td>${(st.slope*100).toFixed(2)}pp/d</td><td>${st.minDate?st.minDate.slice(5)+' '+(st.minDiff*100).toFixed(1)+'pp':'—'}</td></tr>`;});
+  $('#volStats').innerHTML=h+'</tbody>';
+  if(!n||!stats.length){$('#heatWrap').innerHTML='';return;}
+  let hh=`<div class="heat" style="grid-template-columns:200px repeat(${n},18px)"><div></div>`;
+  hh+=ds.map((d,i)=>`<div class="hdate">${i%3===0?d.date.slice(5):''}</div>`).join('');
+  const byName={};stats.forEach(st=>byName[st.name]=st);
+  names.slice().sort((a,b)=>(byName[b]?.mean||0)-(byName[a]?.mean||0)).forEach(nm=>{
+    hh+=`<div class="hlabel" title="${esc(nm)}">${esc(nm)}</div>`;
+    ds.forEach(d=>{const v=DATA.daily[d.date].pixels[nm]?.new_share;
+      hh+=v==null?`<div class="hcell" style="background:#101828" title="${d.date} ${esc(nm)}：无有效用户"></div>`:`<div class="hcell" style="background:${heatColor(v)}" title="${d.date} ${esc(nm)}：${pct(v)}"></div>`;});
+  });
+  $('#heatWrap').innerHTML=hh+'</div>';
+}
+
+function renderBars(){
+  const ps=PIX.filter(p=>state.selected.has(p.name));
+  const tot=ps.reduce((a,p)=>a+p.total_spend,0)||1;
+  const mx=Math.max(...ps.map(p=>p.total_spend/tot))||1;
+  $('#bars').innerHTML=ps.map(p=>{const sh=p.total_spend/tot;return `<div class="barrow"><div class="nm" title="${esc(p.name)}">${esc(p.name)}</div><div class="bartrack"><div class="barfill" style="width:${sh/mx*100}%;--c:${CMAP[p.name]}"></div></div><div class="val"><b>${pct(sh)}</b> · 新 ${p.new_share==null?'—':pct(p.new_share)}</div></div>`;}).join('');
+}
+
+function renderTable(){
+  const ds=days();
+  let h='<thead><tr><th>日期</th><th>总消耗</th><th>消耗结构（前 3 像素）</th><th>新增</th><th>回流</th><th>新用户占比</th><th>回流占比</th></tr></thead><tbody>';
+  ds.forEach(d=>{const top=d.list.filter(x=>x.share>0).slice(0,3).map(x=>`<span style="color:${CMAP[x.name]}">${esc(x.name.split('-')[0])} ${pct(x.share)}</span>`).join(' &nbsp; ');
+    h+=`<tr><td>${d.date}</td><td>${fmtUSD(d.spend)}</td><td style="text-align:left">${top}</td><td>${fmtInt(d.n)}</td><td>${fmtInt(d.r)}</td><td><span class="pill ${d.newShare>=.4?'hi':'lo'}">${pct(d.newShare)}</span></td><td>${pct(d.newShare==null?null:1-d.newShare)}</td></tr>`;});
+  $('#tbl').innerHTML=h+'</tbody>';
+}
+
+function renderNotes(){
+  const m=DATA.meta;
+  $('#notes').innerHTML=`<div><b>消耗占比：</b>${esc(m.spend_share_def)}；筛选后按当前勾选像素重新归一。</div><div style="margin-top:6px"><b>新回占比：</b>${esc(m.new_share_def)}。整体口径为各像素人数加总后的加权占比，不是每日占比的简单平均。</div><ul>${m.quality.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`;
+}
+
+function renderAll(){renderKPI();renderStack();renderTrend();renderScatter();renderVol();renderBars();renderTable();}
+
+function init(){
+  $('#subtitle').innerHTML=`数据区间 ${DATA.meta.date_start} — ${DATA.meta.date_end} · ${DATA.meta.days} 天 · ${DATA.meta.pixels} 个像素 · 币种 USD · 表 ${esc(DATA.meta.sheet)}`;
+  $('#gen').textContent=DATA.meta.generated_at;
+  ['start','end'].forEach(id=>{$('#'+id).innerHTML=DATA.dates.map(d=>`<option value="${d}">${d}</option>`).join('');$('#'+id).value=id==='start'?state.start:state.end;});
+  $('#chips').innerHTML=PIX.map(p=>`<div class="chip on" data-n="${esc(p.name)}" style="--c:${CMAP[p.name]}"><span class="dot"></span>${esc(p.name)}</div>`).join('');
+  $('#chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const n=c.dataset.n;
+    if(state.selected.has(n)){if(state.selected.size===1)return;state.selected.delete(n);c.classList.remove('on');c.classList.add('off');}
+    else{state.selected.add(n);c.classList.add('on');c.classList.remove('off');}
+    renderAll();};
+  $('#start').onchange=e=>{state.start=e.target.value;if(state.start>state.end){state.end=state.start;$('#end').value=state.end;}renderAll();};
+  $('#end').onchange=e=>{state.end=e.target.value;if(state.end<state.start){state.start=state.end;$('#start').value=state.start;}renderAll();};
+  $('#reset').onclick=()=>{state.start=DATA.dates[0];state.end=DATA.dates[DATA.dates.length-1];state.selected=new Set(PIX.map(p=>p.name));$('#start').value=state.start;$('#end').value=state.end;document.querySelectorAll('.chip').forEach(c=>{c.classList.add('on');c.classList.remove('off');});renderAll();};
+  $('#csv').onclick=()=>{
+    const rows=[['日期','像素名','消耗USD','消耗占比','新增用户','回流用户','新用户占比']].concat(state.start<=state.end?dates().flatMap(d=>{const x=day(d);return x.list.map(p=>[d.date,p.name,p.spend.toFixed(2),(p.share||0).toFixed(6),p.new,p.returning,p.new+p.returning?(p.new/(p.new+p.returning)).toFixed(6):'']);}):[]);
+    const blob=new Blob(['\ufeff'+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NSAPP_像素消耗与新回占比_'+state.start+'_'+state.end+'.csv';a.click();URL.revokeObjectURL(a.href);};
+  renderNotes();renderAll();
+}
+init();
+</script>
+</body>
+</html>
