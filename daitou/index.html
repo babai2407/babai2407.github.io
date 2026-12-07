@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代投项目工作台 · 2026-12-07</title>
+<style>
+:root{--bg:#f5f7fa;--panel:#fff;--line:#e3e8ef;--text:#1f2937;--muted:#6b7280;--accent:#0d9488;--accent2:#2563eb;--hi:#dc2626;--mid:#d97706;--lo:#64748b;--blue:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1480px;margin:0 auto;padding:24px 20px 64px}
+header h1{font-size:24px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:12px;margin-bottom:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:10}
+.tab{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px;color:var(--text)}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .n{font-size:24px;font-weight:700;color:var(--accent2)}
+.kpi .l{color:var(--muted);font-size:12px;margin-top:2px}
+.section{display:none}
+.section.on{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:16px;margin:0 0 12px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end}
+.ctrl{display:flex;flex-direction:column;gap:4px;min-width:120px}
+.ctrl label{font-size:11px;color:var(--muted)}
+select,input[type=text]{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--text);font-size:13px}
+button{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--text)}
+button.on{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.tblwrap{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:12px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f8fafc;position:sticky;top:0;z-index:2;white-space:nowrap;font-weight:600}
+tr:hover td{background:#f9fafb}
+.pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
+.p-hi{background:#fee2e2;color:var(--hi)}.p-mh{background:#fef3c7;color:var(--mid)}.p-mid{background:#e2e8f0;color:var(--lo)}.p-lo{background:#f1f5f9;color:#94a3b8}.p-na{background:#f1f5f9;color:#94a3b8}
+.p-first{background:#ccfbf1;color:#0f766e}.p-agent{background:#dbeafe;color:#1d4ed8}.p-self{background:#dcfce7;color:#15803d}.p-big{background:#fae8ff;color:#a21caf}
+.done{color:#15803d;font-weight:600}.todo{color:var(--muted)}
+.canvas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cbox{background:var(--blue);border:1px solid #bfdbfe;border-radius:8px;padding:12px}
+.cbox b{display:block;color:#1d4ed8;font-size:12px;margin-bottom:6px}
+.cbox span{font-size:12px;color:#334155}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px;color:#92400e;font-size:12px;margin-bottom:12px}
+.bar{height:8px;background:#e5e7eb;border-radius:6px;overflow:hidden;width:160px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.small{font-size:11px;color:var(--muted)}
+footer{margin-top:24px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:900px){.canvas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>代投项目工作台</h1>
+<div class="sub">出海短剧 App · 用户增长部门 ｜ 数据截至 2026-12-01 ｜ 生成于 2026-12-07 ｜ IMA 知识库「代投项目」ima_kb_HYjorDud ｜ 只读视图，更新请改 wiki 源文件后重新生成</div>
+</header>
+<div class="tabs">
+<div class="tab on" data-s="overview">总览</div>
+<div class="tab" data-s="media">未接入媒体（<span id="tabMedia">80</span>）</div>
+<div class="tab" data-s="agency">代投公司备选池</div>
+<div class="tab" data-s="owner">负责人</div>
+<div class="tab" data-s="check">Check list 进度</div>
+<div class="tab" data-s="revenue">营收情况</div>
+<div class="tab" data-s="cards">开户/素材执行卡</div>
+</div>
+<div class="kpis" id="kpis"></div>
+
+<div class="section on" id="overview">
+<div class="panel"><h2>商业模式画布</h2><div class="canvas" id="canvas"></div></div>
+<div class="panel"><h2>项目逻辑与一期路径</h2>
+<p style="font-size:13px;color:#334155">80 个未接入媒体 → 56 个需代投承接（33 需代理 + 23 大客户）→ 19 个首批候选 → 选 3–5 家跑通跑正 → 盈利后招人扩编。经营由用户增长部门全权负责，按媒体 / 代投公司 / 负责人三维归集营收。</p>
+<div class="note">小媒体只做增量补充，不承担主回收；单媒体小额测试 $500–3,000，跑正才放量。</div>
+</div>
+</div>
+
+<div class="section" id="media">
+<div class="panel"><h2>未接入媒体全量（80）</h2>
+<div class="controls">
+<div class="ctrl"><label>区域</label><select id="fRegion"></select></div>
+<div class="ctrl"><label>投放方式</label><select id="fAccess"></select></div>
+<div class="ctrl"><label>适合度</label><select id="fFit"></select></div>
+<div class="ctrl"><label>首批候选</label><select id="fFirst"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></div>
+<div class="ctrl"><label>关键词</label><input type="text" id="fKey" placeholder="平台/国家/类型"></div>
+<button id="fReset">重置</button>
+</div>
+<div class="small" id="mediaCount"></div>
+<div class="tblwrap"><table id="mediaTable"></table></div>
+</div>
+</div>
+
+<div class="section" id="agency">
+<div class="panel"><h2>代投公司备选池</h2>
+<div class="note">短剧能力为资源池标注线索，签约前须核验官方授权书与案例。</div>
+<div class="tblwrap"><table id="agencyTable"></table></div>
+</div>
+</div>
+
+<div class="section" id="owner">
+<div class="panel"><h2>部门 / 花名 / 职责 / 清单归属</h2>
+<div class="tblwrap"><table id="ownerTable"></table></div>
+</div>
+</div>
+
+<div class="section" id="check">
+<div class="panel"><h2>Check list 进度（<span id="ckStat"></span>）</h2>
+<div class="controls"><div class="ctrl"><label>部门</label><select id="ckDept"></select></div><div class="ctrl"><label>负责人</label><select id="ckOwner"></select></div></div>
+<div class="tblwrap"><table id="checkTable"></table></div>
+</div>
+</div>
+
+<div class="section" id="revenue">
+<div class="panel"><h2>营收情况（整体 / 分媒体 / 分代投公司 / 分负责人）</h2>
+<div class="note">项目尚未启动，当前无真实营收数据。本模块为数据录入框架，所有值显示「待录入」；口径见 IMA wiki《W5-营收口径与台账.md》。禁止编造。</div>
+<div class="controls">
+<div class="ctrl"><label>维度</label><select id="revDim"><option value="overall">整体</option><option value="media">分媒体</option><option value="agency">分代投公司</option><option value="owner">分负责人</option></select></div>
+</div>
+<div id="revBody"></div>
+</div>
+</div>
+
+<div class="section" id="cards">
+<div class="panel"><h2>开户 / 素材执行卡（16）</h2>
+<div class="tblwrap"><table id="cardTable"></table></div>
+</div>
+</div>
+
+<footer>
+数据来源：IMA 知识库「代投项目」raw/wiki 层 · 全球媒体资源池 https://babai2407.github.io/ · 飞书立项文档与落地表格。<br>
+底层规则：所有记录与更新只在 IMA 中完成并留痕（见 00-schema.md 第 0 节），不记录到本地。本工作台为只读视图。
+</footer>
+</div>
+<script src="./data.js"></script>
+<script>
+const DATA=window.DAITOU_DATA;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fitPill=f=>({'高':'p-hi','中高':'p-mh','中':'p-mid','中低':'p-lo','低':'p-lo','待核实':'p-na'}[f]||'p-na');
+const accPill=a=>({'需代理':'p-agent','大客户':'p-big','自助':'p-self','待核实':'p-na'}[a]||'p-na');
+
+// KPI
+const needAgent=DATA.media.filter(m=>m.access==='需代理'||m.access==='大客户').length;
+$('kpis').innerHTML=[
+ ['媒体总数',DATA.media.length],['需代投承接',needAgent],['首批候选',DATA.media.filter(m=>m.first).length],
+ ['代投公司备选',DATA.agencies.length+DATA.cardAgents.length],['Check list',DATA.checklist.length],
+ ['已完成',DATA.checklist.filter(c=>c.status==='完成').length]
+].map(x=>'<div class="kpi"><div class="n">'+x[1]+'</div><div class="l">'+x[0]+'</div></div>').join('');
+$('tabMedia').textContent=DATA.media.length;
+
+// Canvas
+const canvas=[
+ ['客户细分','出海短剧 App 用户中大媒体覆盖不到的本土长尾人群；重点 25–45 岁女性情感剧受众；日韩/东南亚/拉美/中东/印度'],
+ ['价值主张','用代投快速接入自营无法开户的本土小媒体，拿到增量用户（不承担主回收）；先跑正再扩编，风险可控'],
+ ['渠道通路','本土信息流/原生/OTT/社区（80 候选，56 需代投）+ 代投公司备选池'],
+ ['客户关系','代投按效果结算 + 小额试跑门槛；内部按媒体/代投/人三维周度复盘'],
+ ['收入来源','短剧 IAP+IAA 变现的用户 LTV；代投跑正后净利润；媒体 coupon/返点'],
+ ['核心资源','剧单（飞星）、素材（大炮）、变现（钧石）、push（阿喜）、归因与达标率数据、研发接口'],
+ ['关键业务','媒体筛选→代投比价签约→开户与像素回传→素材本地化→小额测试→放量→数据复盘'],
+ ['重要合作','蓝标/钛动/易点天下/KoreanAds/Madhouse/MBC Media Solutions 等代理；媒体官方销售；MMP'],
+ ['成本结构','媒体消耗；代投服务费 5%–15%；素材本地化；人力；工具；开户首充门槛']
+];
+$('canvas').innerHTML=canvas.map(c=>'<div class="cbox"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>').join('');
+
+// Filters
+function uniq(k){return [...new Set(DATA.media.map(m=>m[k]).filter(Boolean))]}
+[['fRegion','region'],['fAccess','access'],['fFit','fit']].forEach(([id,k])=>{
+ $(id).innerHTML='<option value="">全部</option>'+uniq(k).map(v=>'<option>'+esc(v)+'</option>').join('');
+});
+function renderMedia(){
+ const r=$('fRegion').value,a=$('fAccess').value,f=$('fFit').value,fo=$('fFirst').value,kw=$('fKey').value.trim().toLowerCase();
+ const list=DATA.media.filter(m=>(!r||m.region===r)&&(!a||m.access===a)&&(!f||m.fit===f)&&(!fo||String(+m.first)===fo)&&(!kw||[m.name,m.country,m.type,m.reason].join(' ').toLowerCase().includes(kw)));
+ $('mediaCount').textContent='显示 '+list.length+' / '+DATA.media.length+' 个媒体';
+ $('mediaTable').innerHTML='<thead><tr><th>编号</th><th>平台</th><th>区域/国家</th><th>类型</th><th>投放方式</th><th>适合度</th><th>首批</th><th>负责人</th><th>判断理由</th></tr></thead><tbody>'+
+ list.map(m=>'<tr><td>'+m.id+'</td><td>'+esc(m.name)+'</td><td>'+esc(m.region)+' / '+esc(m.country)+'</td><td>'+esc(m.type)+'</td><td><span class="pill '+accPill(m.access)+'">'+esc(m.access)+'</span></td><td><span class="pill '+fitPill(m.fit)+'">'+esc(m.fit)+'</span></td><td>'+(m.first?'<span class="pill p-first">首批候选</span>':'—')+'</td><td>'+esc(m.owner)+'</td><td title="'+esc(m.reason)+'">'+esc(m.reason.slice(0,60))+'…</td></tr>').join('')+'</tbody>';
+}
+['fRegion','fAccess','fFit','fFirst'].forEach(id=>$(id).addEventListener('change',renderMedia));
+$('fKey').addEventListener('input',renderMedia);
+$('fReset').addEventListener('click',()=>{['fRegion','fAccess','fFit','fFirst'].forEach(id=>$(id).value='');$('fKey').value='';renderMedia();});
+renderMedia();
+
+// Agency
+$('agencyTable').innerHTML='<thead><tr><th>编号</th><th>公司</th><th>类别</th><th>区域</th><th>能力/授权</th><th>短剧能力</th><th>官网</th></tr></thead><tbody>'+
+ DATA.agencies.map(a=>'<tr><td>'+a.id+'</td><td>'+esc(a.name)+'</td><td>'+esc(a.cat)+'</td><td>'+esc(a.region)+'</td><td>'+esc(a.capability)+'</td><td>'+esc(a.short||'—')+'</td><td>'+(a.site?'<a href="'+esc(a.site)+'" target="_blank">链接</a>':'—')+'</td></tr>').join('')+
+ DATA.cardAgents.map(a=>'<tr><td>补</td><td>'+esc(a.name)+'</td><td>执行卡代理</td><td>'+esc(a.region)+'</td><td>'+esc(a.capability)+'</td><td>'+esc(a.short)+'</td><td>—</td></tr>').join('')+'</tbody>';
+
+// Owner
+$('ownerTable').innerHTML='<thead><tr><th>部门</th><th>花名</th><th>职责</th><th>Check list 归属</th></tr></thead><tbody>'+
+ DATA.owners.map(o=>'<tr><td>'+esc(o[0])+'</td><td>'+esc(o[1])+'</td><td>'+esc(o[2])+'</td><td class="small">'+DATA.checklist.filter(c=>c.owner.includes(o[1])).map(c=>c.id).join('、')+'</td></tr>').join('')+'</tbody>';
+
+// Check
+$('ckDept').innerHTML='<option value="">全部</option>'+[...new Set(DATA.checklist.map(c=>c.dept))].map(v=>'<option>'+esc(v)+'</option>').join('');
+$('ckOwner').innerHTML='<option value="">全部</option>'+[...new Set(DATA.checklist.map(c=>c.owner))].map(v=>'<option>'+esc(v)+'</option>').join('');
+function renderCheck(){
+ const d=$('ckDept').value,o=$('ckOwner').value;
+ const list=DATA.checklist.filter(c=>(!d||c.dept===d)&&(!o||c.owner===o));
+ const done=DATA.checklist.filter(c=>c.status==='完成').length;
+ $('ckStat').textContent=done+' / '+DATA.checklist.length+' 完成（'+Math.round(done/DATA.checklist.length*100)+'%）';
+ $('checkTable').innerHTML='<thead><tr><th>ID</th><th>Check list</th><th>部门</th><th>负责人</th><th>时间节点</th><th>是否完成</th></tr></thead><tbody>'+
+ list.map(c=>'<tr><td>'+c.id+'</td><td>'+esc(c.item)+'</td><td>'+esc(c.dept)+'</td><td>'+esc(c.owner)+'</td><td>'+esc(c.due)+'</td><td class="'+(c.status==='完成'?'done':'todo')+'">'+esc(c.status)+'</td></tr>').join('')+'</tbody>';
+}
+$('ckDept').addEventListener('change',renderCheck);$('ckOwner').addEventListener('change',renderCheck);renderCheck();
+
+// Revenue
+function renderRev(){
+ const dim=$('revDim').value;
+ const cols=['日期','对象','负责人','消耗(USD)','安装','D0收入','D7收入','D0 ROI','D7 ROI','达标率','净利'];
+ let rows=[];
+ if(dim==='overall') rows=[['待录入','整体','待录入']];
+ else if(dim==='media') rows=DATA.media.filter(m=>m.first).map(m=>['待录入',m.name+'（'+m.id+'）',m.owner]);
+ else if(dim==='agency') rows=DATA.agencies.map(a=>['待录入',a.name,a.cat]);
+ else rows=[...new Set(DATA.owners.map(o=>o[1]))].map(o=>['待录入',o,o]);
+ $('revBody').innerHTML='<div class="tblwrap"><table><thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+Array(8).fill('<td class="todo">待录入</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+$('revDim').addEventListener('change',renderRev);renderRev();
+
+// Cards
+$('cardTable').innerHTML='<thead><tr><th>平台</th><th>区域</th><th>关键执行要点</th><th>风险提示</th></tr></thead><tbody>'+
+ DATA.cards.map(c=>'<tr><td>'+esc(c.name)+'</td><td>'+esc(c.region)+'</td><td class="small">'+c.rows.map(r=>'<b>'+esc(r[0])+'：</b>'+esc(r[1])).join('<br>')+'</td><td class="small">'+esc(c.warn||'—')+'</td></tr>').join('')+'</tbody>';
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('.section').forEach(x=>x.classList.remove('on'));
+ t.classList.add('on');$(t.dataset.s).classList.add('on');
+}));
+</script>
+</body>
+</html>
