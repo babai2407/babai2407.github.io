@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麦芽海外投放基建看板 · 组织人效 × 基建量（各层 Leader 版）</title>
+<style>
+:root{
+  --bg:#080d18; --bg2:#0e1526; --panel:#121b2e; --panel2:#162238;
+  --line:#233149; --line2:#2e405d; --txt:#e8eefb; --sub:#93a4c4; --dim:#687b9d;
+  --blue:#4d9cff; --cyan:#22d3ee; --green:#2dd4a0; --red:#ff6b81; --amber:#ffbe55;
+  --purple:#a78bfa; --chip:#1c2942; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;font-size:13px;line-height:1.45}
+body{background:radial-gradient(1200px 600px at 15% -10%,#152746 0%,transparent 60%),radial-gradient(900px 500px at 90% 0%,#1a1c3b 0%,transparent 55%),var(--bg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1680px;margin:0 auto;padding:14px 18px 60px}
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:12px 16px;background:linear-gradient(90deg,#13213c,#111a2e);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#3b82f6,#22d3ee);display:grid;place-items:center;font-weight:800;font-size:17px;color:#061324;box-shadow:0 0 22px rgba(77,156,255,.35)}
+h1{font-size:18px;margin:0;letter-spacing:.3px}
+.sub{color:var(--sub);font-size:11.5px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.tag{padding:4px 9px;border-radius:999px;background:#1b2b49;border:1px solid #2d436b;font-size:11px;color:#b9d2ff}
+.tag.warn{background:#3a2a12;border-color:#6b4b1c;color:#ffd38a}
+.tag.ghost{background:transparent;border-color:var(--line2);color:var(--sub)}
+.btn{border:1px solid var(--line2);background:var(--panel2);color:var(--txt);padding:6px 12px;border-radius:8px;font-size:12px;transition:.15s}
+.btn:hover{border-color:var(--blue);background:#1e3152}
+.btn.primary{background:linear-gradient(135deg,#2f7cf6,#4d9cff);border-color:#5aa8ff;color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(47,124,246,.28)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:4px 9px;font-size:11px}
+.btn.active{background:#1d3a66;border-color:var(--blue);color:#cfe4ff}
+.levelbadge{font-size:10px;padding:2px 7px;border-radius:5px;background:#243b66;color:#9dc4ff;font-weight:700}
+/* filters */
+.filters{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.frow{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end}
+.f{display:flex;flex-direction:column;gap:4px;min-width:118px}
+.f.wide{min-width:160px}
+.f label{font-size:10.5px;color:var(--sub)}
+.f select,.f input{background:#0c1323;border:1px solid var(--line2);border-radius:7px;padding:6px 8px;height:31px;font-size:12px;outline:none;min-width:0}
+.f select:focus,.f input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(77,156,255,.15)}
+.f .date{display:flex;align-items:center;gap:3px}
+.f .date input{width:124px}
+.rangebtns{display:flex;gap:4px}
+.rangebtns .btn{padding:4px 7px;font-size:10.5px;height:24px}
+.factions{display:flex;gap:7px;align-items:center;margin-left:auto;padding-bottom:1px}
+.fnote{margin-top:8px;font-size:11px;color:var(--dim)}
+/* leader banner */
+.banner{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#142745,#122037);border:1px solid #2b4b7d;border-left:3px solid var(--cyan);border-radius:12px;padding:10px 14px}
+.banner .main{font-size:13px;font-weight:700}
+.orgsel{background:#0d172a;border:1px solid #3d74c9;border-radius:7px;padding:5px 9px;height:28px;font-size:12px;min-width:210px;outline:none;color:#e8eefb}
+.banner .desc{font-size:11.5px;color:#a9bee0;margin-top:2px}
+.banner .focus{display:flex;flex-wrap:wrap;gap:6px}
+.focus span{background:#193457;border:1px solid #2d558c;color:#b9d8ff;font-size:10.5px;padding:3px 8px;border-radius:6px}
+/* kpi */
+.kpis{margin-top:12px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--blue))}
+.kpi .k{font-size:11px;color:var(--sub);display:flex;justify-content:space-between;gap:4px;align-items:center}
+.kpi .v{font-size:19px;font-weight:750;margin:5px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.kpi .m{font-size:10.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px}
+.up{color:var(--green)} .down{color:var(--red)} .neutral{color:var(--sub)}
+.pill{border-radius:4px;padding:0 4px;font-size:10px;background:#1b2a45;color:#9fb6da}
+/* panels */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:11px}
+.struct-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start}
+.struct-sub{background:#0d1526;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.struct-sub .st{font-size:12px;font-weight:700;color:#dbe7ff;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.struct-sub .st small{font-size:10px;color:var(--dim);font-weight:400}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px 14px;min-width:0}
+.ph{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ph h2{font-size:13.5px;margin:0;font-weight:700;display:flex;align-items:center;gap:7px}
+.ph h2 .bar{width:3px;height:14px;border-radius:2px;background:var(--blue)}
+.ph .hint{font-size:10.5px;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:10.5px;color:var(--sub)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.compact-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.compact-table th,.compact-table td{padding:7px 8px;border-bottom:1px solid #1d2a42;text-align:right;white-space:nowrap;font-size:11.5px}
+.compact-table th{color:var(--sub);font-weight:600;background:#0f182b;position:sticky;top:0;z-index:1}
+.compact-table th:first-child,.compact-table td:first-child{text-align:left}
+.compact-table tbody tr:hover{background:#1a2a47}
+.compact-table tbody tr{cursor:pointer}
+.scroll{overflow:auto;max-height:440px}
+/* tier table */
+.tier-wrap{overflow:auto}
+table.tier{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;min-width:1320px}
+table.tier th,table.tier td{border-bottom:1px solid #20304b;padding:8px 9px;text-align:right;white-space:nowrap;font-size:11.5px}
+table.tier th{background:#0e1729;color:#a9bcdb;font-weight:600;font-size:11px;line-height:1.3;position:sticky;top:0;z-index:2}
+table.tier th:first-child,table.tier td:first-child{text-align:left;position:sticky;left:0;background:#0e1729;z-index:3;min-width:92px}
+table.tier td:first-child{background:#121b2e;z-index:1;font-weight:600}
+table.tier tr.total td{background:#173057;color:#fff;font-weight:700;border-top:1px solid #3869ad}
+table.tier tr.total td:first-child{background:#173057}
+table.tier tbody tr:hover td{background:#1b2b49;cursor:pointer}
+table.tier tbody tr:hover td:first-child{background:#1b2b49}
+.barcell{position:relative;display:inline-block;width:100%;min-width:62px;text-align:right}
+.barfill{position:absolute;left:0;top:50%;transform:translateY(-50%);height:7px;border-radius:4px;z-index:0;opacity:.75}
+.barcell span{position:relative;z-index:1}
+.b-blue{background:#2b6fd6}.b-amber{background:#b97626}
+/* insights */
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.ins{background:#0e1728;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:11.5px;color:#c6d6f0}
+.ins b{display:block;font-size:10.5px;margin-bottom:3px;letter-spacing:.3px}
+.ins.good b{color:var(--green)}.ins.warn b{color:var(--amber)}.ins.bad b{color:var(--red)}
+/* drawer + modal */
+.overlay{position:fixed;inset:0;background:rgba(3,7,16,.72);z-index:50;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:min(1080px,94vw);background:#0c1323;border-left:1px solid var(--line2);z-index:60;transform:translateX(102%);transition:transform .22s;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.5)}
+.drawer.open{transform:translateX(0)}
+.dh{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dh h3{margin:0;font-size:15px}
+.dbody{padding:14px 18px;overflow:auto;flex:1}
+.dtools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dtools input,.dtools select{background:#0e1729;border:1px solid var(--line2);border-radius:7px;padding:6px 9px;font-size:12px}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.97);width:min(820px,94vw);max-height:86vh;overflow:auto;background:#0d1526;border:1px solid var(--line2);border-radius:14px;z-index:70;display:none;box-shadow:var(--shadow)}
+.modal.open{display:block;transform:translate(-50%,-50%) scale(1)}
+.mbody{padding:14px 18px 20px;font-size:12px;color:#cbd8f0}
+.mbody h4{margin:14px 0 6px;color:var(--cyan);font-size:12.5px}
+.mbody code{background:#182642;padding:1px 5px;border-radius:4px;color:#cfe3ff}
+.mbody li{margin:4px 0}
+.hcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hcrow{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#101b30;border:1px solid var(--line);border-radius:7px;padding:5px 8px;font-size:11px}
+.hcrow input{width:48px;background:#091222;border:1px solid var(--line2);border-radius:5px;padding:3px 5px;text-align:right}
+.foot{margin-top:12px;font-size:10.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.tiny{font-size:10px;color:var(--dim)}
+@media(max-width:1280px){.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.insights{grid-template-columns:1fr}.struct-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.factions{margin-left:0;width:100%}.hcgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">麦</div>
+    <div>
+      <h1>麦芽海外投放基建看板 <span style="color:var(--cyan);font-weight:500">· 组织人效 × 基建量</span></h1>
+      <div class="sub">三级组织穿透（大部 → 部门 → 小组）｜各层 Leader 视角｜沿用广告系列消耗分层与 D0 口径</div>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag warn">示例数据（稳定可复现）</span>
+    <span class="tag">USD · 美元</span>
+    <span class="tag">UTC+8</span>
+    <span class="tag ghost" id="cutoffTag">数据截止 —</span>
+    <button class="btn sm" id="btnSpec">指标口径</button>
+    <button class="btn sm" id="btnOrg">组织 / 编制配置</button>
+    <button class="btn sm primary" id="btnExportTop">导出 CSV</button>
+  </div>
+</header>
+
+<section class="filters">
+  <div class="frow" id="filterRow">
+    <div class="f wide"><label>日期（UTC+8）</label><div class="date"><input type="date" id="fStart"><span class="tiny">~</span><input type="date" id="fEnd"></div></div>
+    <div class="f"><label>快捷区间</label><div class="rangebtns"><button class="btn" data-range="7">近7日</button><button class="btn" data-range="14">近14日</button><button class="btn" data-range="30">近30日</button></div></div>
+    <div class="f"><label>端类型</label><select id="fPlatform"></select></div>
+    <div class="f"><label>应用名称</label><select id="fApp"></select></div>
+    <div class="f wide"><label>用户 / 团队</label><select id="fOwner"></select></div>
+    <div class="f"><label>媒体</label><select id="fMedia"></select></div>
+    <div class="f"><label>投放链路</label><select id="fFunnel"></select></div>
+    <div class="f"><label>业务类型</label><select id="fBiz"></select></div>
+    <div class="f"><label>语言</label><select id="fLang"></select></div>
+    <div class="f"><label>广告定向</label><select id="fTarget"></select></div>
+    <div class="f"><label>剧本编号（可搜索）</label><input id="fScript" list="scriptList" placeholder="如 SC0012 / 清空为全部"><datalist id="scriptList"></datalist></div>
+    <div class="factions">
+      <button class="btn primary" id="btnQuery">查询</button>
+      <button class="btn" id="btnReset">重置</button>
+      <button class="btn" id="btnExport">导出 CSV</button>
+    </div>
+  </div>
+  <div class="fnote">编辑条件暂存，点【查询】才应用；【重置】立即恢复默认条件与结果；导出按当前已查询结果（组织人效摘要 + 7 档分层 + 系列明细）。</div>
+</section>
+
+<div class="banner" id="banner"></div>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="panel">
+  <div class="ph"><h2><i class="bar" style="background:var(--cyan)"></i>大盘结构 · 组织盘子 × 消耗分层 × 人效/基建对齐</h2>
+    <div class="legend"><span><i style="background:#2dd4a0"></i>达标率 ≥100%</span><span><i style="background:#4d9cff"></i>90%~100%</span><span><i style="background:#ff6b81"></i>&lt;90%</span><span class="tiny">矩形面积=消耗，点击可下钻</span></div>
+  </div>
+  <div class="struct-grid">
+    <div class="struct-sub"><div class="st">组织消耗结构（面积=消耗，嵌套=上下级）<small id="treeNote"></small></div><div id="structTree"></div></div>
+    <div class="struct-sub"><div class="st">7 档消耗构成与产出分流<small>按每系列累计消耗</small></div><div id="structMix"></div></div>
+  </div>
+  <div class="struct-sub" style="margin-top:11px"><div class="st">人效 × 基建量对齐对比<small>虚线 = 全组织基线 1.0×，双侧同刻度</small></div><div id="structAlign"></div></div>
+</section>
+
+<div class="grid2">
+  <section class="panel">
+    <div class="ph"><h2><i class="bar" style="background:var(--cyan)"></i>人效趋势 · 人均消耗 / 人均新建系列</h2>
+      <div class="legend"><span><i style="background:var(--blue)"></i>人均消耗($/人/日)</span><span><i style="background:var(--green)"></i>人均新建系列(个/人/日)</span><span><i style="background:var(--amber)"></i>达标率</span></div>
+    </div>
+    <div id="chartEff"></div>
+  </section>
+  <section class="panel">
+    <div class="ph"><h2><i class="bar" style="background:var(--purple)"></i>基建量构成与日趋势</h2>
+      <div class="legend"><span><i style="background:var(--purple)"></i>新建系列</span><span><i style="background:var(--blue)"></i>在投系列</span><span><i style="background:var(--cyan)"></i>新建项目</span><span><i style="background:var(--amber)"></i>素材产出</span></div>
+    </div>
+    <div id="chartInfra"></div>
+  </section>
+</div>
+
+<div class="grid2">
+  <section class="panel">
+    <div class="ph"><h2><i class="bar" style="background:var(--amber)"></i>人效 × 基建量四象限（下属单元定位）</h2>
+      <div class="hint">X=人均新建系列/日 ｜ Y=人均消耗/人/日 ｜ 气泡大小=总消耗 ｜ 点击下钻</div>
+    </div>
+    <div id="chartQuad"></div>
+  </section>
+  <section class="panel">
+    <div class="ph"><h2><i class="bar" style="background:var(--green)"></i>人效排行 · 对标组织基线</h2>
+      <div class="hint">虚线=当前视角基线（消耗加权均值）</div>
+    </div>
+    <div id="chartRank"></div>
+  </section>
+</div>
+
+<section class="panel">
+  <div class="ph"><h2><i class="bar"></i>组织层级明细 <span class="tiny" id="subTitle"></span></h2>
+    <div class="hint" id="subHint">点击行可下钻 / 打开明细</div>
+  </div>
+  <div class="scroll"><table class="compact-table" id="subTable"></table></div>
+  <div class="insights" id="insights"></div>
+</section>
+
+<section class="panel">
+  <div class="ph"><h2><i class="bar" style="background:var(--cyan)"></i>广告系列消耗分层 · 13 列 7 档（USD）</h2>
+    <div class="hint">按当前筛选与组织的每系列累计美元消耗分档 ｜ 左闭右开 ｜ 点击合计或任意档位打开系列明细</div>
+  </div>
+  <div class="tier-wrap"><table class="tier" id="tierTable"></table></div>
+</section>
+
+<div class="foot">
+  <span>口径：内部 D0 达标率严格 &gt;90% 记为达标；空耗=区间内有消耗且 D0 收入为 0；示例数据按原生 USD 生成，不做汇率换算。</span>
+  <span id="footMeta"></span>
+</div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="dh"><div><h3 id="dTitle">系列明细</h3><div class="tiny" id="dSub"></div></div><button class="btn" id="dClose">关闭 ✕</button></div>
+  <div class="dbody">
+    <div class="dtools">
+      <input id="dSearch" placeholder="搜索系列ID / 名称 / 用户 / 团队 / 剧本编号" style="min-width:290px">
+      <select id="dTier"></select>
+      <select id="dSort"><option value="spend_desc">按消耗降序</option><option value="spend_asc">按消耗升序</option><option value="rate_desc">按达标率降序</option><option value="rate_asc">按达标率升序</option><option value="new_desc">按新建系列降序</option></select>
+      <button class="btn sm" id="dExport">导出明细 CSV</button>
+      <span class="tiny" id="dCount"></span>
+    </div>
+    <div class="scroll" style="max-height:none"><table class="compact-table" id="dTable"></table></div>
+  </div>
+</aside>
+
+<div class="modal" id="specModal">
+  <div class="dh"><h3>指标口径与看板设计说明</h3><button class="btn" data-close="specModal">关闭 ✕</button></div>
+  <div class="mbody">
+    <h4>一、组织架构与 Leader 分层视角</h4>
+    <ul>
+      <li><b>三级组织</b>（按图 2 级联）：L1 大部（投放素材一部 / 海外社媒部 / 投放素材二部）→ L2 部门（投放一部、投放三部、素材一部、海外素材二部、素材三部、海外素材五部等）→ L3 小组（投放一部一组 ~ 六组等）。</li>
+      <li><b>映射说明</b>：图 2 中仅「投放素材一部 → 投放一部 → 一组~六组」完整可见；图 1 出现的部门名（投放二/四/五部、九部、剪辑一/二部）已补入其余大部作为组织映射，<code>组织 / 编制配置</code> 中可核对与调整，本版按示例组织树计算。</li>
+      <li><b>L1 大部 Leader</b>：跨部门人效差、基建投入产出四象限、扩编/控量对象识别；<b>L2 部门 Leader</b>：小组人效分化、组均基建负荷、空耗异常；<b>L3 小组 Leader</b>：个人产能、系列分层、单系列健康度。</li>
+    </ul>
+    <h4>二、人效指标（分母 = 在岗人数 HC，可在组织配置中维护）</h4>
+    <ul>
+      <li><code>人均消耗 = 区间总消耗 / HC</code>；<code>人均新建系列 = 新建系列数 / HC</code>；<code>人均在投系列 = 在投系列数 / HC</code>；<code>人均 D0 收入 = D0 收入 / HC</code>；<code>人均新建项目 = 新建项目数 / HC</code>。</li>
+      <li><code>人效指数 = 0.5 × 人均消耗 / 全组织基线 + 0.3 × 人均新建系列 / 全组织基线 + 0.2 × 加权达标率 / 全组织基线</code>（×100，基线=当前筛选下全组织消耗加权均值）。</li>
+      <li>环比 = 当前区间 vs 紧邻等长上一区间；卡片中「对比基线」= 当前单元相对全组织基线倍率。</li>
+    </ul>
+    <h4>三、基建量指标</h4>
+    <ul>
+      <li><b>投放基建</b>：新建系列（创建日在区间去重，含零消耗归「50以下」）、在投系列（区间消耗 &gt;0 去重）、新建广告数、新建项目数（全域）、在投/空耗广告组数、活跃账户数。</li>
+      <li><b>内容基建</b>：素材产出数、有效素材数、爆量素材数（素材/剪辑类小组贡献主要增量）。</li>
+      <li><b>健康度</b>：系列存活率 = 在投系列 / 新建系列（同批创建口径下示例估算）；空耗系列占比 = 区间正消耗且零收入系列数 / 在投系列数；空耗组占比 = 空耗广告组数 / 在投广告组数。</li>
+    </ul>
+    <h4>四、消耗分层与收益口径（沿用原应用）</h4>
+    <ul>
+      <li>7 档按所选条件下<b>每系列累计美元消耗</b>划分：<code>50以下</code> [0,50)、<code>50-100</code>、<code>100-200</code>、<code>200-500</code>、<code>500-1000</code>、<code>1000-2000</code>、<code>2000+</code> ≥2000，空档保留。合计按底层重算，不累加各档比率。</li>
+      <li>金额统一 <code>$</code> 前缀、千分位、两位小数，CSV 保留数值；不做虚假汇率换算。</li>
+      <li><code>内部 D0 达标率 = D0 收入 / (消耗 × 目标系数)</code>（示例目标系数=1.00），严格 <code>&gt;90%</code> 记为达标系列；末列达标率按有评估系列消耗加权，非 BID 达成率、非达标系列数占比。</li>
+      <li><code>ARPU = 对应集合 D0 收入合计 / 归因新增用户合计</code>；<code>空耗 = 区间内有消耗且 D0 收入为 0 的系列消耗</code>；<code>利润 = D0 收入 − 消耗 × 1.02</code>（含 2% 平台/服务成本示例）。零分母显示 <code>—</code>。</li>
+      <li>示例数据：固定种子生成近 60 天广告系列日明细，默认近 7 日 TikTok 七档均有系列，不接真实数据。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="modal" id="orgModal">
+  <div class="dh"><h3>组织架构与在岗编制（HC）配置</h3><button class="btn" data-close="orgModal">关闭 ✕</button></div>
+  <div class="mbody">
+    <div class="tiny" style="margin-bottom:10px">人效计算以小组 HC 为分母。修改后点【保存并重算】即时生效（仅本次会话内有效，不写回原应用）。</div>
+    <div class="hcgrid" id="hcGrid"></div>
+    <div style="margin-top:14px;display:flex;gap:8px"><button class="btn primary" id="btnHcSave">保存并重算</button><button class="btn" id="btnHcReset">恢复默认编制</button></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="view.js"></script>
+</body>
+</html>
